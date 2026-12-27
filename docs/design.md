@@ -7,7 +7,9 @@
 ## Rekkefølge
 1. **v0.15 (ferdig): tempo og start.** Mål per tidsalder, aktiv spiller: 15, 28, 54, 100, 190, 360, 690, 1300 min.
 2. **v0.17 (ferdig): faner** nederst, gamle tidsaldre som korte oppsummeringer. v0.16: app på hjemskjermen og sikkerhetskopier.
-3. Sent spill: valg i Ekko, særpreg i Moderne tid, ordentlig slutt.
+3. **v0.18 (ferdig): Bærerne.** Ett kapittel per runde fra runde 2 (24 stk. i fire bolker), 24 løse blader fra Renessansen og utover, og 12 korte tekster etterpå. Dette er slutten på fortellingen, og man kan spille videre etter den. Telleren er `s.kap`, uavhengig av `s.resets`. Tekstene ligger i `Content.bear`, `Content.leaves` og `Content.afterBear`.
+   - Tegnene på skinnet: ti først, så ett per bærer. Bærer nummer n gir tegn 10 + n. Hold tallene like i nye tekster.
+   - Gjenstår: valg i Ekko, særpreg i Moderne tid. Mulig: spilleren tar et valg på slutten av hver bolk.
 4. Finpuss: «mens du var borte», PC-visning, installering på mobil.
 5. Mer innhold (avtales).
 
@@ -15,3 +17,4 @@
 - `node tools/tempo.js index.html [0 | sek mellom besøk] [antall tidsaldre] [runder]` måler tempo.
 - `node tools/tune.js <fil uten TEMPO-tabell>` finner faktorer. Den må kjøres mot v0.14, ellers ganges faktorene dobbelt.
 - `node tools/ui.js <mappe>` tester start, gammel lagring og nullstilling.
+- `node tools/story.js <mappe>` tester Bærerne gjennom 38 runder.
