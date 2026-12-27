@@ -1339,6 +1339,7 @@ Engine.on('stage',d=>{ const g=Content.goals[d.id]; if(g&&!g.m2&&d.k===2) tell('
 
 /* ===== Versjonsliste ===== */
 Content.versions=[
+ {v:'0.20',n:'Følget, nettverk og valg',l:['Ekko: etter hvert Ekko velger du en bærer som følger deg for alltid. Hver av dem gir sin egen fordel. Har du alt et Ekko, kan du velge nå.','Moderne tid har fått et særpreg: Nettverk. Koble byggene sammen, så styrker de hverandre.','Fire steder i Bærerne kan du ta et valg. Svaret ditt blir en del av fortellingen.']},
  {v:'0.19',n:'Roligere utseende',l:['Tekst og knapper er lettere å lese, i lys og mørk modus.','Byggkortene er roligere, og sparemål-knappen har fast plass.','Knappene er større og lettere å treffe.','En liten glo viser at noe er klart i en fane.','Knappene følger tidsalderens farge overalt.']},
  {v:'0.18',n:'Bærerne',l:['En ny hovedfortelling fra og med andre runde: 24 kapitler, ett per runde. Hvert kapittel følger én av dem som bærer skinnet.','Løse blader: når du kommer til Renessansen eller lenger, kan du finne biter av et brev.','Fortellingen har en slutt, og bålet brenner videre etterpå.','Kapittelet du er i, står øverst i fanen Krønike, og alt samles i Krøniken.','Har du allerede startet på nytt noen ganger, begynner du på første kapittel nå.','Lange meldinger blir stående lenger, og venter til du er ferdig med overgangsvinduet.']},
  {v:'0.17',n:'Faner',l:['Fem faner nederst: Bygg, Monumenter, Arv, Krønike og Mer. Slutt på den lange siden.','Gamle tidsaldre foldes sammen når du går videre, og overskriften viser hvor mange bygg du har og hvor mange du har råd til.','Monumenter, prosjekter, særpreg og oppdrag er samlet i én fane.','En prikk på fanen viser når noe er klart.','«Neste steg» tar deg til riktig fane, og rett til bygget du mangler.']},
@@ -2290,6 +2291,17 @@ const rm0=E.resMult; E.resMult=function(k){ let m=rm0.call(this,k); const s=this
   if(buffOn('phil_k')&&k==='knowledge') m*=2; if(buffOn('phil_p')) m*=1.25; if(buffOn('feast')) m*=1.3; if(buffOn('plague')&&C.resources[k]&&C.resources[k].cat==='Mat') m*=0.6;
   const I=s.inv||[]; if(I.includes('inv_k')&&k==='knowledge') m*=1.3; if(I.includes('inv_m')&&k==='metal') m*=1.3; if(I.includes('inv_l')&&k==='lens') m*=1.3; if(I.includes('inv_p')&&k==='paper') m*=1.3; if(I.includes('inv_a')) m*=1.1;
   if(!window.__bot&&s.age==='industry'&&s.smog>0) m*=1-s.smog; if(s.ekko) m*=1+0.05*s.ekko; return m; };
+// Nettverk: en kabel gir begge bygg +15 %, og hvert bygg får +5 % per bygg i samme nett. Høyst to kabler per bygg.
+let netA=null;
+const cab=()=>S().net||[], cabOf=id=>cab().filter(x=>x.includes(id)), cabMax=()=>2+projDone('modern');
+function netBonus(id){ const n=cabOf(id).length; if(!n) return 0; const N=new Set([id]); N.forEach(a=>cabOf(a).forEach(x=>x.forEach(b=>N.add(b)))); return .15*n+.05*N.size; }
+const bn0=E.buildingMult; E.buildingMult=function(b,n){ return bn0.call(this,b,n)*(1+netBonus(b.id)); };
+const on0=E.outMult; E.outMult=function(b){ return on0.call(this,b)*(1+netBonus(b.id)); };
+function netActs(){ const s=S(), nm=id=>C.buildings[id].name, B=C.ages.modern.buildings.filter(b=>(s.b[b.id]||{}).n>0).map(b=>b.id), pc=id=>netBonus(id)?' +'+Math.round(netBonus(id)*100)+' %':'';
+  if(!netA||!B.includes(netA)){ netA=null; return B.length<2?[]:B.map(id=>[nm(id)+pc(id),{},()=>{ netA=id; },'net',0]); }
+  const a=netA, r=rate(), free=cab().length<cabMax()&&cabOf(a).length<2;
+  return B.filter(id=>id!==a).map(id=>{ const on=cab().find(x=>x.includes(a)&&x.includes(id));
+    return on?['Koble fra '+nm(id),{},()=>{ s.net=cab().filter(x=>x!==on); netA=null; },'net',0]:free&&cabOf(id).length<2?['Koble til '+nm(id),{data:Math.max(1,Math.ceil((r.data||0)*60))},()=>{ s.net=cab().concat([[a,id]]); netA=null; },'net',0]:null; }).filter(Boolean).concat([['Avbryt',{},()=>{ netA=null; },'net',0]]); }
 const MECH={
  bronze:{name:'Handelsruter',txt:()=>'Send en karavane med varer og få noe annet tilbake. Ny karavane hvert 5. minutt.',acts:()=>{ const r=rate(), K=['metal','tin','cu2','berries','wood'].filter(k=>r[k]>0); if(K.length<2) return []; const a=K[0], b=K[1], c=K[2]||K[0];
    return [[ 'Gi '+lc(a)+' → få '+lc(b), {[a]:r[a]*45}, ()=>{ S().res[b]+=r[b]*120; } ],[ 'Gi '+lc(b)+' → få '+lc(c), {[b]:r[b]*45}, ()=>{ S().res[c]+=r[c]*120; } ]].map(x=>x.concat('trade',300)); }},
@@ -2297,6 +2309,7 @@ const MECH={
  medieval:{name:'Høstfest og pest',txt:()=>(buffOn('plague')?'Pesten herjer: mat ×0,6. ':'')+(buffOn('feast')?'Festen pågår: +30 % produksjon.':'Hold høstfest: koster ett minutts mat, gir +30 % produksjon i 5 minutter. Fest holder pesten borte.'),acts:()=>{ const r=rate(); return [['Hold høstfest',{berries:r.berries*60},()=>{ setBuff('feast',300); const s=S(); if(s.buff) delete s.buff.plague; },'feast',600]]; }},
  renaissance:{name:'Oppfinnelser',txt:()=>{ const n=(S().inv||[]).length; return 'Hvert monumenttrinn gir én oppfinnelse du velger. Valgt: '+(n?(S().inv||[]).map(i=>INV.find(x=>x[0]===i)[1]).join(', '):'ingen ennå')+'.'; },acts:()=>{ const s=S(); if(!s.invPick) return []; return s.invPick.map(id=>{ const I=INV.find(x=>x[0]===id); return [I[1]+' – '+I[2],{},()=>{ s.inv=(s.inv||[]).concat(id); s.invPick=null; },'inv',0]; }); }},
  industry:{name:'Forurensning',txt:()=>{ const sm=S().smog||0; return 'Røyken fra fabrikkene legger seg over byen: produksjon −'+Math.round(sm*100)+' %. Rydd opp for å fjerne den.'; },acts:()=>{ const r=rate(); return [['Rydd opp',{coal:Math.max(1,r.coal*90)},()=>{ S().smog=0; },'smog',0]]; }},
+ modern:{name:'Nettverk',txt:()=>{ const L=cab(), nm=id=>C.buildings[id].name; return (netA?'<b>'+nm(netA)+'</b> er valgt. Hva skal det kobles til?':'Trykk på et bygg for å koble det til et annet. Kabelen styrker begge, og store nett styrker alle i nettet.')+'<br>Kabler: '+L.length+' av '+cabMax()+' (én til per prosjekt). Høyst to per bygg.'+(L.length?'<br>'+L.map(x=>nm(x[0])+' – '+nm(x[1])).join(', '):''); },acts:netActs},
  space:{name:'Oppskytinger',txt:()=>{ const L=S().launch; return L&&L>now()?'Raketten er på vei. Landing om '+Math.ceil(L-now())+' s.':'Skyt opp en rakett: koster to minutter energi, gir ti minutter stjernekreditt når den er fremme.'; },acts:()=>{ const r=rate(); if(S().launch&&S().launch>now()) return []; return [['Skyt opp',{energy:Math.max(1,r.energy*120)},()=>{ S().launch=now()+30; S().launchGain=(r.cu8||0)*600; },'launch',300]]; }}};
 setInterval(()=>{ const s=S(); if(!s||window.__bot) return; const dt=1;
   if(s.age==='industry'){ let n=0; C.ages.industry.buildings.forEach(b=>{ n+=(s.b[b.id]||{}).n||0; }); s.smog=Math.min(0.3,(s.smog||0)+dt*0.00004*n); }
@@ -2334,15 +2347,23 @@ function achPage(){ const s=S(), A=s.ach||{}, n=ACH.filter(x=>A[x[0]]).length; l
   o.innerHTML='<div class="achb"><h3>Prestasjoner · '+n+' av '+ACH.length+'</h3><div class="achl">'+ACH.map(([id,name])=>'<div class="'+(A[id]?'on':'')+'">'+(A[id]?'✓':'○')+' '+name+'</div>').join('')+'</div><h4>Samling</h4><p class="sub">Terreng åpne: '+(E.fx.unl||[]).length+' av '+terr+' · Hemmeligheter: '+eg+' · Klovnerunder: '+(s.clownN||0)+' · Oppdrag fullført: '+(s.qDoneAll||0)+' · Ekko: '+(s.ekko||0)+'</p><div class="row"><button class="achx">Lukk</button></div></div>'; o.classList.add('on'); }
 const row=$('#sysmenu .row'); if(row&&!$('#achb')){ const b=document.createElement('button'); b.id='achb'; b.textContent='Prestasjoner'; b.onclick=achPage; row.append(b); }
 // ---------- Ekko: et lag over Arv etter 25 nullstillinger ----------
+// Følget: én bærer per Ekko, for alltid. [bærer i Content.bear, fordel, virkning]
+const FOL=[['Siv','Kunnskap ×1,25',f=>f.res.knowledge=(f.res.knowledge||1)*1.25],['Falk','Produksjonen mens du er borte +10 prosentpoeng',f=>f.offRate+=.1],['Stein','Produksjonen går 4 timer lenger mens du er borte',f=>f.offCap+=4],
+ ['Ylva','All mat ×1,25',f=>f.cat.Mat=(f.cat.Mat||1)*1.25],['Svale','Arv ×1,15',f=>f.arvGain*=1.15],['Odd','Alle materialer ×1,2',f=>f.cat.Materialer=(f.cat.Materialer||1)*1.2],
+ ['Hauk','Alle verdier ×1,2',f=>f.cat.Verdier=(f.cat.Verdier||1)*1.2],['Una','Monumenter og gjennombrudd koster 10 % mindre',f=>f.goalCost*=.9],['Sol','Hvert trykk gir ×3',f=>f.click*=3]];
+const folChap=n=>C.bear.findIndex(b=>b.n===n)+1;
+// tre av dem du har møtt i fortellingen, og som ikke alt er med
+const folPick=()=>S().ekPick>0?FOL.filter(x=>!(S().fol||[]).includes(x[0])&&folChap(x[0])<=(S().kap||0)).slice(0,3):[];
+const cf0=E.calcFx; E.calcFx=function(){ cf0.call(this); (this.s.fol||[]).forEach(n=>{ const x=FOL.find(y=>y[0]===n); if(x) x[2](this._fx); }); };
 const ekkoGain=()=>Math.floor(Math.sqrt((S().arvTotal||0)/100));
 const ag=E.arvGain; E.arvGain=function(){ return Math.round(ag.call(this)*(1+0.1*(this.s.ekko||0))); };
 function renderEkko(){ const s=S(), m=$('#arvmore'); if(!m) return; let el=$('#ekko'); if(s.resets<25){ if(el) el.remove(); return; } if(!el){ el=document.createElement('div'); el.id='ekko'; const a=$('#arvsum'); if(a) a.after(el); else m.prepend(el); }
-  const g=ekkoGain(), h='<div class="card"><b>Ekko</b> <span class="sub">'+(s.ekko||0)+' Ekko: Arv +'+10*(s.ekko||0)+' %, produksjon +'+5*(s.ekko||0)+' %</span><p class="sub">Glem hele Arv-treet og all Arv. Du får '+g+' Ekko (kvadratroten av all Arv / 100), og runden starter på nytt. Ekko blir værende for alltid.</p><button id="ekkob" '+(g>=1?'':'disabled')+'>Glem alt (+'+g+' Ekko)</button></div>';
-  if(el._h===h) return; el._h=h; el.innerHTML=h; $('#ekkob').onclick=()=>{ if(!confirmEk()) return; }; }
+  if(s.ekko&&s.ekPick===undefined) s.ekPick=1; const P=folPick(), F=s.fol||[], g=ekkoGain(), h=(P.length?'<div class="card"><b>Hvem følger deg videre?</b><p class="sub">Den du velger, blir med for alltid. De andre kan bli med ved et senere Ekko.</p>'+P.map(x=>'<button data-fol="'+x[0]+'" style="display:block;width:100%;text-align:left;margin-top:8px"><b>'+x[0]+'</b> '+C.bear[folChap(x[0])-1].u+'<br><span class="sub">'+x[1]+'</span></button>').join('')+'</div>':'')+(F.length?'<div class="card"><b>Følget ditt</b>'+F.map(n=>'<p class="sub" style="margin:4px 0 0">'+n+': '+FOL.find(x=>x[0]===n)[1]+'</p>').join('')+'</div>':'')+'<div class="card"><b>Ekko</b> <span class="sub">'+(s.ekko||0)+' Ekko: Arv +'+10*(s.ekko||0)+' %, produksjon +'+5*(s.ekko||0)+' %</span><p class="sub">Glem hele Arv-treet og all Arv. Du får '+g+' Ekko (kvadratroten av all Arv / 100), og runden starter på nytt. Etterpå velger du en bærer som følger deg. Ekko og følget blir værende for alltid.</p><button id="ekkob" '+(g>=1?'':'disabled')+'>Glem alt (+'+g+' Ekko)</button></div>';
+  if(el._h===h) return; el._h=h; el.innerHTML=h; el.querySelectorAll('[data-fol]').forEach(b=>b.onclick=()=>{ const s=S(), n=b.dataset.fol; if(!folPick().some(x=>x[0]===n)) return; s.fol=(s.fol||[]).concat(n); s.ekPick--; E._fxs=null; toast(n+' følger deg nå.',4000); renderNodes(); update(); E.save(); }); $('#ekkob').onclick=()=>{ if(!confirmEk()) return; }; }
 function confirmEk(){ const s=S(), g=ekkoGain(); let o=$('#ekm'); if(!o){ o=document.createElement('div'); o.id='ekm'; document.body.append(o); }
   o.innerHTML='<div class="achb"><h3>Glemme alt?</h3><p>Alle '+s.nodes.length+' Arv-noder og '+s.arv+' Arv forsvinner. Du får '+g+' Ekko, og en ny runde starter i samme terreng.</p><div class="row"><button class="p" id="eky">Glem alt</button><button id="ekn">Avbryt</button></div></div>'; o.classList.add('on');
-  $('#ekn').onclick=()=>o.classList.remove('on'); $('#eky').onclick=()=>{ o.classList.remove('on'); const s=S(); s.ekko=(s.ekko||0)+g; s.nodes=[]; s.arv=0; s.arvTotal=0; E._fxs=null; doReset(s.terrain); const n=S(); n.arv=0; n.arvTotal=0; n.nodes=[]; E._fxs=null; renderNodes(); update(); E.save(); toast('Alt er glemt. Ekkoet blir igjen: '+n.ekko+' Ekko.',6000); }; return false; }
-const dr=window.doReset; window.doReset=function(t){ const s=S(), keep={ekko:s.ekko,ach:s.ach,qDoneAll:s.qDoneAll}; dr(t); for(const k in keep) if(keep[k]!==undefined) Engine.s[k]=keep[k]; };
+  $('#ekn').onclick=()=>o.classList.remove('on'); $('#eky').onclick=()=>{ o.classList.remove('on'); const s=S(); s.ekPick=(s.ekPick===undefined&&s.ekko?1:s.ekPick||0)+1; s.ekko=(s.ekko||0)+g; s.nodes=[]; s.arv=0; s.arvTotal=0; E._fxs=null; doReset(s.terrain); const n=S(); n.arv=0; n.arvTotal=0; n.nodes=[]; E._fxs=null; renderNodes(); update(); E.save(); toast('Alt er glemt. Ekkoet blir igjen: '+n.ekko+' Ekko.',6000); if(folPick().length) setTab('arv'); }; return false; }
+const dr=window.doReset; window.doReset=function(t){ const s=S(), keep={ekko:s.ekko,ach:s.ach,qDoneAll:s.qDoneAll,fol:s.fol,ekPick:s.ekPick}; dr(t); for(const k in keep) if(keep[k]!==undefined) Engine.s[k]=keep[k]; E._fxs=null; };
 // ---------- oppdatering ----------
 const up=update; update=function(){ up(); try{ renderX(); renderEkko(); }catch(e){} };
 update();
@@ -2432,8 +2453,8 @@ const dr=window.doReset; window.doReset=function(t){ dr(t); const n=Engine.s; n.
 // --- prikker ---
 function dots(){ const s=S(); if(!s) return; const st=window.startStep?startStep():3, arv=s.test||E.canReset()||s.resets>0||s.arvTotal>0, D={};
   if(st>=2) D.mon=C.ages[s.age].goals.some(g=>!s.done.includes(g.id)&&!(g.requires||[]).some(r=>!s.done.includes(r))&&(g.stages?E.stageInfo(g).ok:E.canPay(E.goalCost(g))))||!!s.invPick||!!$('#xbox [data-x="proj"]:not(:disabled)');
-  if(arv) D.arv=C.arvNodes.some(n=>!s.nodes.includes(n.id)&&n.cost<=s.arv&&n.mr<=s.resets&&(!n.req||s.nodes.includes(n.req))&&(!n.ex||!s.nodes.includes(n.ex))&&(n.br!=='last'||(s.fin||0)>=1));
-  if(s.logSeen==null) s.logSeen=s.seen.length; D.kron=tab!=='kron'&&s.seen.length>s.logSeen; if(tab==='kron') s.logSeen=s.seen.length; D.mer=!!$('#newv');
+  if(arv) D.arv=C.arvNodes.some(n=>!s.nodes.includes(n.id)&&n.cost<=s.arv&&n.mr<=s.resets&&(!n.req||s.nodes.includes(n.req))&&(!n.ex||!s.nodes.includes(n.ex))&&(n.br!=='last'||(s.fin||0)>=1))||!!$('#ekko [data-fol]');
+  if(s.logSeen==null) s.logSeen=s.seen.length; D.kron=tab!=='kron'&&s.seen.length>s.logSeen||!!$('#kapbox [data-v]'); if(tab==='kron') s.logSeen=s.seen.length; D.mer=!!$('#newv');
   $$('#tabbar button').forEach(b=>{ const k=b.dataset.tab2; b.classList.toggle('dot',!!D[k]); if(k==='arv') b.style.display=arv?'':'none'; }); }
 setInterval(()=>{ if(document.hidden||!S()||window.__bot) return; try{ dots(); sums(); mst(); }catch(e){} },1000);
 if(!S().tabv){ foldOld(); S().tabv=1; }
@@ -2515,6 +2536,25 @@ Content.afterBear=[
 (function(){
 const C=Content, E=Engine, S=()=>Engine.s, $=q=>document.querySelector(q), N=C.bear.length;
 C.bear.forEach((b,i)=>b.t.forEach((t,j)=>C.story['br'+(i+1)+'_'+j]=t)); C.leaves.forEach((t,i)=>C.story['lv'+(i+1)]=t); C.afterBear.forEach((t,i)=>C.story['ep'+(i+1)]=t);
+// Valg på slutten av hver bolk. Endrer bare tekst: [svar, føyes til slutten av kapittelet, [historie-id, føyes til der]]
+C.bearVal=[
+{k:6,q:'Det er plass til én ting til i krukken. Hva legger Dag nedi?',a:[
+ ['En kullbit fra bålet','Ved siden av skinnene legger han en kullbit fra bålet.',['br7_2','Der ligger også en kullbit. Den sverter fingrene som om den var ny.']],
+ ['Et blankt skinn','Ved siden av skinnene legger han et tredje, helt blankt.',['br7_2','Der ligger også et blankt skinn. Det kjennes som en invitasjon.']]]},
+{k:12,q:'Ask har plass til én setning ved siden av bildene. Hva skriver han?',a:[
+ ['«De var her»','Ved siden av bildene skriver han: «De var her.»',['br13_1','Under tegnet står det: «De var her.» Han leser det to ganger.']],
+ ['«Hvem er neste?»','Ved siden av bildene skriver han: «Hvem er neste?»',['br13_1','Under tegnet står det: «Hvem er neste?» Han later som han ikke ser det.']]]},
+{k:18,q:'Sol rekker å spørre de andre om én ting før flammen tar. Hva spør hun om?',a:[
+ ['Om de har det godt','Rett før flammen tar, spør hun om de har det godt. Stein nikker.',['br21_1','De som setter seg ved siden av den, går derfra litt lettere enn de kom.']],
+ ['Om de er redde','Rett før flammen tar, spør hun om de er redde. «Ikke siden vi ble mange», sier Falk.',['br21_1','Barna som er redde for mørket, vil helst sitte ved siden av den.']]]},
+{k:24,q:'Hun ser på deg og venter. Hva svarer du?',a:[
+ ['Ja, én gang til','Du svarer ja. Hun legger på en kubbe, som om hun visste det fra før.',['ep1','«Du kom», sier hun.']],
+ ['La oss sitte litt først','Dere blir sittende litt til. Ingen har det travelt, og bålet minst av alle.',['ep1','Det står to kopper på benken, og den ene er din.']]]}];
+const base=Object.assign({},C.story);
+// legger svarene inn i tekstene, så kort, meldinger og Krøniken viser det samme
+function applyVal(){ const T={}; C.bearVal.forEach(v=>{ const x=v.a[(S().val||{})[v.k]]; if(x){ T['br'+v.k+'_3']=x[1]; T[x[2][0]]=x[2][1]; } });
+  C.bearVal.forEach(v=>['br'+v.k+'_3',v.a[0][2][0]].forEach(id=>{ const t=C.story[id]=base[id]+(T[id]?' '+T[id]:''), m=id.match(/^br(\d+)_(\d)/); if(m) C.bear[m[1]-1].t[m[2]]=t; else C.afterBear[id.slice(2)-1]=t; })); }
+const openVal=()=>C.bearVal.find(v=>has('br'+v.k+'_3')&&(S().val||{})[v.k]===undefined);
 const has=id=>S().seen.includes(id), AO=a=>C.ages[a].order;
 // legger teksten i Krøniken uten melding
 const add=id=>{ const s=S(); if(!C.story[id]||has(id)) return; s.seen.push(id); (s.seenT=s.seenT||{})[id]=Math.round(s.played); (s.seenA=s.seenA||{})[id]=s.age; };
@@ -2524,8 +2564,8 @@ const partOf=k=>C.bearParts[Math.floor((k-1)/6)];
 const leafN=()=>S().seen.filter(x=>/^lv\d/.test(x)).length;
 function kapWin(b,k){ const o=document.createElement('div'); o.className='kapw'; o.innerHTML='<small>'+partOf(k)+' · kapittel '+k+' av '+N+'</small><h2>'+b.n+'</h2><em>'+b.u+'</em><p>'+b.t[0]+'</p><button>Videre</button>'; document.body.append(o); const x=o.querySelector('button'); x.onclick=()=>o.remove(); x.focus({preventScroll:true}); }
 // ny runde: kapittelet avsluttes, og det neste begynner
-const dr=window.doReset; window.doReset=function(t){ const win=window.__kapW&&S().epWin!==false; [0,1,2,3].forEach(j=>beat(j,true)); const k=(S().kap||0)+1; dr(t); const s=S(); s.kap=k; const b=cur();
-  if(b){ if(win){ beat(0,true); kapWin(b,k); } else beat(0); } else if(k-N<=C.afterBear.length) tell('ep'+(k-N)); renderLog(); box(); E.save(); };
+const dr=window.doReset; window.doReset=function(t){ const win=window.__kapW&&S().epWin!==false; [0,1,2,3].forEach(j=>beat(j,true)); const k=(S().kap||0)+1, val=S().val; dr(t); const s=S(); s.kap=k; if(val) s.val=val; const b=cur();
+  if(b){ if(win){ beat(0,true); kapWin(b,k); } else beat(0); } else if(k-N<=C.afterBear.length) tell('ep'+(k-N)); if(openVal()) toast('Fortellingen venter på et valg. Du finner det i fanen Krønike.',6000); renderLog(); box(); E.save(); };
 const sr=window.startReset; window.startReset=function(seen){ sr(seen); const b=cur(); if(b) $('#mb').insertAdjacentHTML('afterbegin','<div class="kapend"><span class="sub">'+b.n+', '+b.u+'</span><p>'+b.t[3]+'</p></div>'); };
 E.on('goal',d=>{ const g=C.goals[d.id], a=g&&g.unlocks; if(!a||!C.ages[a]||!S().kap) return; if(a==='bronze') beat(1); else if(a==='antique') beat(2); else if(AO(a)>=AO('renaissance')){ const n=leafN(); if(n<Math.min(S().kap,C.leaves.length)) tell('lv'+(n+1)); } box(); });
 // spill som allerede har nullstilt, begynner på første kapittel
@@ -2535,13 +2575,14 @@ function box(){ const el=$('#kapbox'), s=S(); if(!el) return; const b=cur(), k=s
   if(b){ const T=[0,1,2].filter(j=>has('br'+k+'_'+j)), next=T.length<3?'Fortsetter når du når '+['','Bronsealder','Antikken'][T.length]+'.':'Kapittelet slutter når sivilisasjonen går under.';
     h='<div class="card"><span class="sub">Bærerne · '+partOf(k)+' · kapittel '+k+' av '+N+'</span><h3>'+b.n+'</h3><em>'+b.u+'</em>'+T.map(j=>'<p>'+b.t[j]+'</p>').join('')+'<p class="nxt">'+next+'<br>Løse blader: '+l+' av '+C.leaves.length+(l<k?'. Det ligger '+(k-l===1?'et blad':k-l+' blader')+' og venter i Renessansen eller senere.':'.')+'</p></div>'; }
   else if(k>N) h='<div class="card"><span class="sub">Bærerne</span><h3>Bålet brenner videre</h3>'+(has('ep'+(k-N))?'<p>'+C.story['ep'+(k-N)]+'</p>':'')+'<p class="nxt">Alle kapitlene står i Krøniken. Løse blader: '+l+' av '+C.leaves.length+'.</p></div>';
-  if(h===sig) return; sig=h; el.innerHTML=h; }
+  const v=openVal(); if(v) h='<div class="card"><span class="sub">'+C.bear[v.k-1].n+' · et valg</span><p>'+C.story['br'+v.k+'_3']+'</p><p><b>'+v.q+'</b></p><div class="row" style="margin-top:12px">'+v.a.map((a,i)=>'<button data-v="'+i+'">'+a[0]+'</button>').join('')+'</div><p class="nxt">Valget endrer fortellingen, ikke produksjonen.</p></div>'+h;
+  if(h===sig) return; sig=h; el.innerHTML=h; el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ const s=S(); (s.val=s.val||{})[v.k]=+b.dataset.v; applyVal(); toast(v.a[b.dataset.v][1],readMs(v.a[b.dataset.v][1])); renderLog(); box(); E.save(); }); }
 // Krøniken: egne deler for Bærerne og bladene
 window.bearBook=function(P,head){ let h=''; C.bear.forEach((b,i)=>{ const T=b.t.filter((_,j)=>has('br'+(i+1)+'_'+j)); if(T.length) h+=head(i%6===0?'BÆRERNE · '+C.bearParts[i/6].toUpperCase():'BÆRER '+(i+1),b.n+', <i style="font-weight:400">'+b.u+'</i>')+T.map(P).join(''); });
   const L=C.leaves.filter((_,i)=>has('lv'+(i+1))); if(L.length) h+=head('FUNNET I '+L.length+' BITER','Løse blader')+L.map(P).join(''); const A=C.afterBear.filter((_,i)=>has('ep'+(i+1))); if(A.length) h+=head('BÅLET BRENNER VIDERE','Etterpå')+A.map(P).join(''); return h; };
 const up=update; update=function(){ up(); if(document.body.dataset.tab==='kron') box(); };
-const re=E.restore; E.restore=function(raw){ const x=re.call(this,raw); setTimeout(()=>{ init(); box(); },0); return x; };
-init(); box();
+const re=E.restore; E.restore=function(raw){ const x=re.call(this,raw); setTimeout(()=>{ applyVal(); init(); box(); },0); return x; };
+applyVal(); init(); box();
 })();
 
 try{ build(); applyPalette(); renderLog(); renderNodes(); update(); }catch(e){ showErr(e); }

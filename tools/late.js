@@ -1,0 +1,28 @@
+// Tester Ekko-følget, Nettverk og valgene i Bærerne. node tools/late.js <mappe>
+const {chromium}=require('playwright'),O=process.argv[2]||'/tmp';let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FEIL ')+m);if(!c)bad++;};
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:844}}),er=[];p.on('pageerror',e=>er.push(e.message));await p.goto('file://'+__dirname+'/../index.html');await p.waitForTimeout(500);
+await p.evaluate(()=>{const s=Engine.s;s.epWin=false;s.hints={mon:1,arv:1,quest:1,gear:1,ws:1,ev:1};s.resets=30;s.arvTotal=900;s.arv=50;s.kap=8;s.nodes=['p0'];doReset('plains');});
+await p.evaluate(()=>{setTab('arv');update()});await p.click('#ekkob');await p.click('#eky');await p.waitForTimeout(400);
+const c=await p.evaluate(()=>({n:[...document.querySelectorAll('[data-fol]')].map(x=>x.dataset.fol),e:Engine.s.ekko,p:Engine.s.ekPick}));ok(c.n.join()==='Siv,Falk,Stein'&&c.e===3&&c.p===1,'tre bærere etter Ekko '+JSON.stringify(c));
+await p.screenshot({path:O+'/la_ekko.png'});await p.click('[data-fol=Falk]');
+ok(await p.evaluate(()=>Engine.fx.offRate===.1&&Engine.s.fol.join()==='Falk'&&!document.querySelector('[data-fol]')&&/Følget ditt/.test(document.querySelector('#ekko').textContent)),'valget virker, og kan bare tas én gang');
+ok(await p.evaluate(()=>{doReset('plains');return Engine.s.fol[0]==='Falk'&&Engine.fx.offRate===.1}),'følget overlever nullstilling');
+ok(await p.evaluate(()=>{Engine.s.ekPick=1;Engine.s.kap=24;const g=[];for(let i=0;i<8;i++){setTab('arv');update();document.querySelector('[data-fol]').click();Engine.s.ekPick=1;g.push(1)}update();const f=Engine.fx;return new Set(Engine.s.fol).size===9&&!document.querySelector('[data-fol]')&&f.click===3&&f.cat.Mat===1.25&&f.offCap===4&&Object.values(f.cat).every(isFinite)}),'alle ni kan samles, så er listen tom');
+ok(await p.evaluate(()=>{const s=Engine.s;s.ekko=2;delete s.ekPick;s.fol=['Siv'];s.kap=9;update();return document.querySelectorAll('[data-fol]').length===3}),'gammelt Ekko gir ett valg i etterkant');
+// Nettverk
+await p.evaluate(()=>{const s=Engine.s;s.age='modern';for(const x of [...Content.ages.modern.buildings,...Content.ages.industry.buildings,...Content.ages.stone.buildings])if(!x.terr){s.b[x.id]={n:30,lv:2};s.vis['b_'+x.id]=1}for(const k in s.res)s.res[k]=1e12;s.fold={};build();update();setTab('mon');window.r0=Engine.rates(true).cu7});
+const klikk=t=>p.locator('#xbox .xw button',{hasText:t}).first().click();
+await klikk('Kontorbygg');await klikk('Serverrom');await p.waitForTimeout(200);
+ok(await p.evaluate(()=>JSON.stringify(Engine.s.net)==='[["office","server"]]'&&Engine.rates(true).cu7>r0*1.1),'kabel øker produksjonen');
+await klikk('Serverrom');await klikk('Universitet');ok(await p.evaluate(()=>Engine.s.net.length===2&&/2 av 2/.test(document.querySelector('#xbox').textContent)),'to kabler');await p.locator('#xbox').scrollIntoViewIfNeeded();await p.screenshot({path:O+'/la_nett.png'});
+await klikk('Laboratorium');ok(await p.locator('#xbox .xw button',{hasText:'Koble til'}).count()===0,'ikke flere kabler enn lov');await klikk('Avbryt');
+await klikk('Kontorbygg');await klikk('Koble fra');ok(await p.evaluate(()=>Engine.s.net.length===1),'koble fra');
+ok(await p.evaluate(()=>{doReset('plains');return !Engine.s.net}),'nettet nullstilles med runden');
+// valg
+const v=await p.evaluate(()=>{const s=Engine.s,o=[];s.seen=s.seen.filter(x=>!/^(br|ep|lv)/.test(x));s.kap=0;delete s.val;setTab('kron');for(let i=1;i<=26;i++){doReset('plains');setTab('kron');update();const q=document.querySelectorAll('#kapbox [data-v]');if(q.length){o.push([i,q.length]);if(i===7)continue;q[1].click()}}return{o,val:Engine.s.val,t7:Content.story.br7_2,b:Content.bear[6].t[2],ep:Content.story.ep1,igjen:document.querySelectorAll('#kapbox [data-v]').length}});
+ok(v.o.map(x=>x[0]).join()==='7,8,13,19,25'&&v.val[6]===1&&v.val[24]===1&&v.igjen===0,'valg etter hver bolk, og de venter til du svarer '+JSON.stringify(v.o));
+ok(/blankt skinn/.test(v.t7)&&v.t7===v.b&&/to kopper/.test(v.ep),'svaret står i fortellingen');
+await p.evaluate(()=>{Engine.save()});await p.reload();await p.waitForTimeout(500);
+ok(await p.evaluate(()=>/blankt skinn/.test(Content.story.br7_2)&&(Content.story.br7_2.match(/blankt/g)||[]).length===1&&Engine.s.fol.length===1),'valg og følge lagres');
+await p.evaluate(()=>{delete Engine.s.val[18];setTab('kron');update();document.querySelector('#toast').style.display='none';scrollTo(0,0)});await p.waitForTimeout(200);await p.screenshot({path:O+'/la_valg.png'});
+ok(!er.length,'ingen feil '+er);await b.close();console.log(bad?bad+' feil':'Alt grønt');process.exit(bad?1:0)})().catch(e=>{console.error('STOPP',e.message.slice(0,600));process.exit(1)})
