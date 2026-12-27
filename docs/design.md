@@ -15,6 +15,7 @@
    - Glo (`--ember`) betyr «klart». Mønster hører til overskriftene, ikke bak tekst. Hjørneradius følger terrenget (`--rad`) med vilje.
    - Gjenstår: «mens du var borte».
 5. **v0.21 (ferdig): hendelser med valg** (`VAL`, `s.valEv`). De venter på svar og straffer aldri fravær.
+   **v0.22:** rettelser. Følget (`Content.fol`) ligger i `calcFx`, og midlertidige bonuser er ikke med i lagret fart.
    Resten av innholdet: Eieren vil ha alt dette: hendelser med valg, flere terreng, flere bygg og monumenter, og en ny tidsalder etter Romalder.
 6. **Tempo i starten (justert i v0.21).** Eierens lagring: Steinalder 12 min, Bronsealder 18 min, altså ca. 20 % raskere enn boten, og det føltes litt for fort. Boten bruker nå ca. 22, 35, 53, 97 og 194 min på de fem første. Første bygg må alltid ha råd fra start (13 bær).
 
