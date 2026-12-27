@@ -14,7 +14,8 @@
    - `fillOf()` mørkner knappefarger til hvit tekst har kontrast 4,5. Bruk `--agef`/`--acf` som fyll, `--agec`/`--ac` til streker og ikoner.
    - Glo (`--ember`) betyr «klart». Mønster hører til overskriftene, ikke bak tekst. Hjørneradius følger terrenget (`--rad`) med vilje.
    - Gjenstår: «mens du var borte».
-5. Mer innhold. Eieren vil ha alt dette: hendelser med valg, flere terreng, flere bygg og monumenter, og en ny tidsalder etter Romalder.
+5. **v0.21 (ferdig): hendelser med valg** (`VAL`, `s.valEv`). De venter på svar og straffer aldri fravær.
+   Resten av innholdet: Eieren vil ha alt dette: hendelser med valg, flere terreng, flere bygg og monumenter, og en ny tidsalder etter Romalder.
 6. Tempo: eieren synes de første 20–30 minuttene går litt for fort. Justeres ut fra en ekte lagring.
 
 ## Verktøy
@@ -23,3 +24,6 @@
 - `node tools/ui.js <mappe>` tester start, gammel lagring og nullstilling.
 - `node tools/story.js <mappe>` tester Bærerne gjennom 38 runder.
 - `node tools/late.js <mappe>` tester følget, Nettverk og valgene.
+
+## Den gamle designbibelen (v0.9–v0.11)
+Eieren har sendt den som en pekepinn, ikke en fasit. Nyttig derfra: Steinalder var tenkt til 20–30 min (v0.15 gir ca. 15), terrengene har rytme (rolig, aktiv, optimerende, risiko), hver tidsalder har egen valuta, 1–3 nye ressurser, verksted, monument i fem trinn og gjennombrudd. Tonen er rolig og litt mystisk.

@@ -301,6 +301,8 @@ h2{font-size:15px;margin:24px 0 8px}#mb h4,#rcard h4,#quests .qh,.cat{font-size:
 .tgt,.tgt.on{width:44px;height:44px;margin:0;padding:0;border:0;background:none}.tgt.on{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--agec)}
 .card.goal .top{align-items:center!important}.card.goal .top .st{margin-left:auto}
 @media(max-width:360px){#res .r{padding:6px 4px}#res .r span{font-size:10px}#blds .card:not(.goal){grid-template-columns:minmax(0,1fr) 104px;padding:8px}#blds .card:not(.goal) .row,#blds .card:not(.goal) .row button{width:104px}#blds .card:not(.goal) .bi{width:32px}#blds .card:not(.goal) .top>div>b{font-size:14px}}
+/* v0.21 */
+#valbox .card{padding:16px;margin:16px 0 0;border-left:4px solid var(--ember)}#valbox p{margin:0 0 12px;line-height:1.5}#valbox button{display:block;width:100%;text-align:left;margin-top:8px;min-height:52px}
 </style>
 </head>
 <body>
@@ -1339,6 +1341,7 @@ Engine.on('stage',d=>{ const g=Content.goals[d.id]; if(g&&!g.m2&&d.k===2) tell('
 
 /* ===== Versjonsliste ===== */
 Content.versions=[
+ {v:'0.21',n:'Noen trenger et svar',l:['24 nye hendelser der du velger hva som skal skje, tre i hver tidsalder.','De dukker opp øverst i Bygg mens du spiller, og venter til du har tid. Du taper ingenting på å være borte.','Hvert svar har sin egen fordel, og den står på knappen.']},
  {v:'0.20',n:'Følget, nettverk og valg',l:['Ekko: etter hvert Ekko velger du en bærer som følger deg for alltid. Hver av dem gir sin egen fordel. Har du alt et Ekko, kan du velge nå.','Moderne tid har fått et særpreg: Nettverk. Koble byggene sammen, så styrker de hverandre.','Fire steder i Bærerne kan du ta et valg. Svaret ditt blir en del av fortellingen.']},
  {v:'0.19',n:'Roligere utseende',l:['Tekst og knapper er lettere å lese, i lys og mørk modus.','Byggkortene er roligere, og sparemål-knappen har fast plass.','Knappene er større og lettere å treffe.','En liten glo viser at noe er klart i en fane.','Knappene følger tidsalderens farge overalt.']},
  {v:'0.18',n:'Bærerne',l:['En ny hovedfortelling fra og med andre runde: 24 kapitler, ett per runde. Hvert kapittel følger én av dem som bærer skinnet.','Løse blader: når du kommer til Renessansen eller lenger, kan du finne biter av et brev.','Fortellingen har en slutt, og bålet brenner videre etterpå.','Kapittelet du er i, står øverst i fanen Krønike, og alt samles i Krøniken.','Har du allerede startet på nytt noen ganger, begynner du på første kapittel nå.','Lange meldinger blir stående lenger, og venter til du er ferdig med overgangsvinduet.']},
@@ -2289,7 +2292,7 @@ const setCd=(k,sec)=>{ const s=S(); s.cdn=s.cdn||{}; s.cdn[k]=now()+sec; };
 const INV=[['inv_k','Trykkpresse for alle','Kunnskap ×1,3 resten av runden'],['inv_m','Masovn','Metall ×1,3 resten av runden'],['inv_a','Klokkeverk','All produksjon +10 % resten av runden'],['inv_l','Linsesliping','Linser ×1,3 resten av runden'],['inv_p','Papirpresse','Papir ×1,3 resten av runden']];
 const rm0=E.resMult; E.resMult=function(k){ let m=rm0.call(this,k); const s=this.s; if(!s) return m;
   if(buffOn('phil_k')&&k==='knowledge') m*=2; if(buffOn('phil_p')) m*=1.25; if(buffOn('feast')) m*=1.3; if(buffOn('plague')&&C.resources[k]&&C.resources[k].cat==='Mat') m*=0.6;
-  const I=s.inv||[]; if(I.includes('inv_k')&&k==='knowledge') m*=1.3; if(I.includes('inv_m')&&k==='metal') m*=1.3; if(I.includes('inv_l')&&k==='lens') m*=1.3; if(I.includes('inv_p')&&k==='paper') m*=1.3; if(I.includes('inv_a')) m*=1.1;
+  const I=s.inv||[]; if(I.includes('inv_k')&&k==='knowledge') m*=1.3; if(I.includes('inv_m')&&k==='metal') m*=1.3; if(I.includes('inv_l')&&k==='lens') m*=1.3; if(I.includes('inv_p')&&k==='paper') m*=1.3; if(I.includes('inv_a')) m*=1.1; if(buffOn('v_glow')) m*=1.2; if(buffOn('v_pay')) m*=1.3; if(buffOn('v_know')&&k==='knowledge') m*=2;
   if(!window.__bot&&s.age==='industry'&&s.smog>0) m*=1-s.smog; if(s.ekko) m*=1+0.05*s.ekko; return m; };
 // Nettverk: en kabel gir begge bygg +15 %, og hvert bygg får +5 % per bygg i samme nett. Høyst to kabler per bygg.
 let netA=null;
@@ -2328,6 +2331,47 @@ function renderX(){ const s=S(), a=s.age, body=els.b&&Object.values(els.b).find(
   box.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{ const k=b.dataset.x; if(k==='proj'){ const p=curProj(); if(!p||!E.canPay(p.P.c)) return; E.pay(p.P.c); p.P.n++; p.P.c=null; toast('Prosjekt fullført: '+p.name+'. +10 % produksjon i '+C.ages[a].name+'.',4000); window.sfx&&sfx('ms'); E.emit('contrib',{}); }
     else { const x=M.acts()[+k.slice(1)]; if(!x||cd(x[3])||!E.canPay(x[1])) return; E.pay(x[1]); x[2](); if(x[4]) setCd(x[3],x[4]); window.sfx&&sfx('buy'); E.emit('contrib',{}); }
     sigX=''; update(); E.save(); }); }
+// ---------- hendelser med valg: venter til du svarer, og går aldri ut ----------
+// [tekst, [svar, det som skjer, virkning], [svar, det som skjer, virkning]]
+const VAL={
+stone:[['To jegere har funnet hvert sitt spor. Det ene er ferskt, det andre er stort.',['Følg det ferske','De er hjemme før kvelden, med nok til alle.','now'],['Følg det store','Sporet går inn i tåka.','luck']],
+ ['En fremmed fryser utenfor leiren og våger ikke å spørre.',['Gi fra dere av maten','Hun spiser i stillhet. Neste morgen viser hun dere en bedre måte å flette på.','pay'],['Lag plass ved bålet','Hun forteller til langt på natt, og ingen sover, men alle er lettere til sinns.','glow']],
+ ['Barna har dekket en hel steinvegg med hender i oker.',['La dem fortsette','Snart har alle en hånd på veggen.','glow'],['Spør hva det betyr','De forklarer det i en hel dag. Det er mer i det enn noen trodde.','know']]],
+bronze:[['En smed vil blande noe nytt i smelten.',['La smeden prøve','Røyken får en farge ingen har sett før.','luck'],['Be om flere økser først','Øksene blir gode. Smeden sukker litt.','now']],
+ ['Elven har flyttet seg i løpet av natten.',['Flytt åkrene etter','Det er tungt arbeid, og jorden er bedre enn før.','pay'],['Bruk det gamle elveleiet','Bunnen er full av ting folk har mistet.','now']],
+ ['En handelsmann tegner tegn i leire for å huske hvem som skylder hva.',['Lær av ham','Snart husker leiren mer enn de gamle gjør.','know'],['Inviter ham til å bli','Boden hans blir et sted folk møtes.','glow']]],
+antique:[['To byer krever samme brønn og ber dere dømme.',['Del brønnen','Ingen er helt fornøyd, og begge kommer tilbake for å handle.','glow'],['Grav en til','Det koster, men nå er det to brønner.','pay']],
+ ['Et skip ligger på bunnen av bukta. Det kan være fullt, eller tomt.',['Send dykkere','De holder pusten lenge.','luck'],['Selg vrakretten','Kjøperen betaler med en gang og smiler litt for mye.','now']],
+ ['En lærer underviser gratis på torget og stopper all trafikk.',['Bygg benker','Trafikken finner en annen vei.','know'],['Be ham gå mens han snakker','Halve byen går etter, og kommer forbi arbeidet sitt på veien.','glow']]],
+medieval:[['Klokkeren vil ringe en ekstra gang hver kveld, for dem som er på vei hjem.',['La klokken ringe','Folk begynner å gå hjem sammen.','glow'],['Støp en større klokke','Den høres helt til neste dal.','pay']],
+ ['Bak en vegg i klosteret er det et rom ingen har tegnet inn.',['Åpne veggen','Steinene er lette, som om noen ville at de skulle flyttes.','luck'],['Les i arkivet først','Rommet er ikke nevnt. Det er mye annet.','know']],
+ ['Kornet ble bedre enn ventet i år.',['Fyll lagrene','Låvedøren går så vidt igjen.','now'],['Hold gjestebud','Det synges til lysene er brent ned.','glow']]],
+renaissance:[['En maler ber om betaling på forskudd for et bilde ingen har sett.',['Betal','Bildet henger skjevt, og ingen vil rette på det.','pay'],['Be om en skisse','Skissen er bedre enn de fleste bilder.','know']],
+ ['Et kart viser en øy der andre kart viser hav.',['Send et skip','Seilet blir borte bak horisonten.','luck'],['Selg kopier av kartet','Alle vil eie en øy som kanskje finnes.','now']],
+ ['Studentene har flyttet undervisningen til et vertshus.',['Bli med dem','Diskusjonen er høylytt og overraskende god.','know'],['La dem være','Vertshuset har aldri hatt så mange gjester.','glow']]],
+industry:[['Arbeiderne ber om en fridag midt i uken.',['Gi dem fri','Dagen etter går alt litt lettere.','glow'],['Betal for en ekstra dag','Maskinene får ikke hvile, men lagrene blir fulle.','now']],
+ ['En oppfinner vil låne en hel fabrikk i en uke.',['Lån den bort','Det smeller to ganger, og så blir det stille.','luck'],['Gi henne et verksted','Hun vil ha bedre lys, og det får hun.','pay']],
+ ['En gammel arbeider kan alle maskinene utenat, og skal snart slutte.',['Skriv ned det han vet','Det blir tre bøker, og han retter på alle.','know'],['Gi ham en lærling','De to snakker nesten ikke. Det går helt fint.','glow']]],
+modern:[['Alle skjermene i byen blir svarte samtidig.',['La dem være svarte en stund','Folk ser opp. Noen hilser.','glow'],['Få dem på igjen','Det tar ti minutter, og ingen snakker om det etterpå.','now']],
+ ['Et arkiv skal kastes for å gi plass til et nyere arkiv.',['Les gjennom det først','Det nyeste i det er femti år gammelt, og svaret på noe fra i går.','know'],['Lagre begge','Det koster plass, og plassen er verdt det.','pay']],
+ ['Et program har begynt å svare på spørsmål ingen har stilt.',['Still et spørsmål','Det blir stille lenge før det svarer.','luck'],['Les svarene','De handler mest om vær, og litt om deg.','know']]],
+space:[['En sonde som ble regnet som tapt, sender igjen.',['Svar den','Svaret bruker elleve timer på å komme fram.','luck'],['Last ned alt den har sett','Det meste er mørke. Resten er verdt turen.','know']],
+ ['Mannskapet har dyrket en tomat. Én.',['Del den','Alle får en bit, og ingen sier noe på en stund.','glow'],['Plant frøene','Det tar lang tid, men tid har de.','pay']],
+ ['To stasjoner kan nå hverandre med lys for første gang.',['Send en hilsen','De svarer med den samme hilsenen.','glow'],['Send varer','Pakken bruker en uke, og den kommer hel fram.','now']]]};
+const VT={now:'Tre minutters produksjon med en gang',glow:'+20 % produksjon i 15 min',pay:'Koster ett minutts produksjon, gir +30 % i 15 min',know:'Kunnskap ×2 i 15 min',luck:'Sju minutters produksjon, eller ingenting'};
+const giveSec=t=>{ const c=secCost(S().age,t); for(const k in c) S().res[k]+=c[k]; };
+// ny hendelse etter 25–40 minutter med spillet åpent, hver høyst én gang per runde
+function valTick(){ const s=S(); if(s.valEv||!document.body||(window.startStep&&startStep()<3)) return; if(!(s.valT>0)) s.valT=1500+Math.random()*900; if(--s.valT>0) return;
+  const L=VAL[s.age].map((_,i)=>s.age+i).filter(x=>!(s.valD||[]).includes(x)); s.valT=0; if(L.length){ s.valEv=L[Math.floor(Math.random()*L.length)]; renderVal(); toast('Noen trenger et svar fra deg. Det haster ikke.',5000); } }
+function renderVal(){ let el=$('#valbox'); if(!el){ el=document.createElement('div'); el.id='valbox'; $('#blds').before(el); }
+  const id=S().valEv||'', V=id&&VAL[id.slice(0,-1)][id.slice(-1)], ok=!V||E.canPay(secCost(S().age,60)), g=id+ok; if(el._g===g) return; el._g=g;
+  el.innerHTML=V?'<div class="card"><p>'+V[0]+'</p>'+[1,2].map(i=>'<button data-ve="'+i+'" '+(V[i][2]==='pay'&&!ok?'disabled':'')+'><b>'+V[i][0]+'</b><br><span class="sub">'+VT[V[i][2]]+'</span></button>').join('')+'</div>':'';
+  el.querySelectorAll('[data-ve]').forEach(b=>b.onclick=()=>valPick(V[b.dataset.ve])); }
+function valPick(o){ const s=S(), k=o[2]; let t=o[1]; if(!s.valEv) return;
+  if(k==='now') giveSec(180); else if(k==='luck'){ const w=Math.random()<.5; if(w) giveSec(420); t+=w?' Det var verdt det.':' Det ble ingenting av det denne gangen.'; }
+  else { if(k==='pay'){ const c=secCost(s.age,60); if(!E.canPay(c)) return; E.pay(c); } setBuff('v_'+k,900); }
+  s.valD=(s.valD||[]).concat(s.valEv); s.valEv=null; toast(t,readMs(t)); window.sfx&&sfx('buy'); E.emit('contrib',{}); renderVal(); update(); E.save(); }
+setInterval(()=>{ if(S()&&!window.__bot&&!document.hidden) valTick(); },1000);
 // ---------- prestasjoner ----------
 const AGES=Object.values(C.ages).sort((x,y)=>x.order-y.order);
 const tot=()=>Object.values(S().b||{}).reduce((a,o)=>a+(o.n||0),0);
@@ -2365,7 +2409,7 @@ function confirmEk(){ const s=S(), g=ekkoGain(); let o=$('#ekm'); if(!o){ o=docu
   $('#ekn').onclick=()=>o.classList.remove('on'); $('#eky').onclick=()=>{ o.classList.remove('on'); const s=S(); s.ekPick=(s.ekPick===undefined&&s.ekko?1:s.ekPick||0)+1; s.ekko=(s.ekko||0)+g; s.nodes=[]; s.arv=0; s.arvTotal=0; E._fxs=null; doReset(s.terrain); const n=S(); n.arv=0; n.arvTotal=0; n.nodes=[]; E._fxs=null; renderNodes(); update(); E.save(); toast('Alt er glemt. Ekkoet blir igjen: '+n.ekko+' Ekko.',6000); if(folPick().length) setTab('arv'); }; return false; }
 const dr=window.doReset; window.doReset=function(t){ const s=S(), keep={ekko:s.ekko,ach:s.ach,qDoneAll:s.qDoneAll,fol:s.fol,ekPick:s.ekPick}; dr(t); for(const k in keep) if(keep[k]!==undefined) Engine.s[k]=keep[k]; E._fxs=null; };
 // ---------- oppdatering ----------
-const up=update; update=function(){ up(); try{ renderX(); renderEkko(); }catch(e){} };
+const up=update; update=function(){ up(); try{ renderX(); renderVal(); renderEkko(); }catch(e){} };
 update();
 })();
 
@@ -2454,7 +2498,7 @@ const dr=window.doReset; window.doReset=function(t){ dr(t); const n=Engine.s; n.
 function dots(){ const s=S(); if(!s) return; const st=window.startStep?startStep():3, arv=s.test||E.canReset()||s.resets>0||s.arvTotal>0, D={};
   if(st>=2) D.mon=C.ages[s.age].goals.some(g=>!s.done.includes(g.id)&&!(g.requires||[]).some(r=>!s.done.includes(r))&&(g.stages?E.stageInfo(g).ok:E.canPay(E.goalCost(g))))||!!s.invPick||!!$('#xbox [data-x="proj"]:not(:disabled)');
   if(arv) D.arv=C.arvNodes.some(n=>!s.nodes.includes(n.id)&&n.cost<=s.arv&&n.mr<=s.resets&&(!n.req||s.nodes.includes(n.req))&&(!n.ex||!s.nodes.includes(n.ex))&&(n.br!=='last'||(s.fin||0)>=1))||!!$('#ekko [data-fol]');
-  if(s.logSeen==null) s.logSeen=s.seen.length; D.kron=tab!=='kron'&&s.seen.length>s.logSeen||!!$('#kapbox [data-v]'); if(tab==='kron') s.logSeen=s.seen.length; D.mer=!!$('#newv');
+  if(s.logSeen==null) s.logSeen=s.seen.length; D.kron=tab!=='kron'&&s.seen.length>s.logSeen||!!$('#kapbox [data-v]'); if(tab==='kron') s.logSeen=s.seen.length; D.mer=!!$('#newv'); D.bygg=tab!=='bygg'&&!!s.valEv;
   $$('#tabbar button').forEach(b=>{ const k=b.dataset.tab2; b.classList.toggle('dot',!!D[k]); if(k==='arv') b.style.display=arv?'':'none'; }); }
 setInterval(()=>{ if(document.hidden||!S()||window.__bot) return; try{ dots(); sums(); mst(); }catch(e){} },1000);
 if(!S().tabv){ foldOld(); S().tabv=1; }
