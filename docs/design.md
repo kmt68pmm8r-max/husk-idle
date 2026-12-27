@@ -10,7 +10,10 @@
 3. **v0.18 (ferdig): Bærerne.** Ett kapittel per runde fra runde 2 (24 stk. i fire bolker), 24 løse blader fra Renessansen og utover, og 12 korte tekster etterpå. Dette er slutten på fortellingen, og man kan spille videre etter den. Telleren er `s.kap`, uavhengig av `s.resets`. Tekstene ligger i `Content.bear`, `Content.leaves` og `Content.afterBear`.
    - Tegnene på skinnet: ti først, så ett per bærer. Bærer nummer n gir tegn 10 + n. Hold tallene like i nye tekster.
    - Gjenstår: valg i Ekko, særpreg i Moderne tid. Mulig: spilleren tar et valg på slutten av hver bolk.
-4. Finpuss: «mens du var borte», PC-visning, installering på mobil.
+4. **v0.19: roligere utseende.** Retning: lun, håndlaget og stille; skinn, aske og bål. Scenen og Bærerne får skinne, resten er rolig.
+   - `fillOf()` mørkner knappefarger til hvit tekst har kontrast 4,5. Bruk `--agef`/`--acf` som fyll, `--agec`/`--ac` til streker og ikoner.
+   - Glo (`--ember`) betyr «klart». Mønster hører til overskriftene, ikke bak tekst. Hjørneradius følger terrenget (`--rad`) med vilje.
+   - Gjenstår: «mens du var borte».
 5. Mer innhold (avtales).
 
 ## Verktøy
