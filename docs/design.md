@@ -6,7 +6,7 @@
 
 ## Rekkefølge
 1. **v0.15 (ferdig): tempo og start.** Mål per tidsalder, aktiv spiller: 15, 28, 54, 100, 190, 360, 690, 1300 min.
-2. Struktur: faner nederst (Bygg, Monumenter, Arv, Krønike, Mer), gamle tidsaldre som korte oppsummeringer.
+2. **v0.17 (ferdig): faner** nederst, gamle tidsaldre som korte oppsummeringer. v0.16: app på hjemskjermen og sikkerhetskopier.
 3. Sent spill: valg i Ekko, særpreg i Moderne tid, ordentlig slutt.
 4. Finpuss: «mens du var borte», PC-visning, installering på mobil.
 5. Mer innhold (avtales).
