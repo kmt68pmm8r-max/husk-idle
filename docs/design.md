@@ -12,6 +12,6 @@
 5. Mer innhold (avtales).
 
 ## Verktøy
-- `node tools/tempo.js husk.html [0 | sek mellom besøk] [antall tidsaldre] [runder]` måler tempo.
+- `node tools/tempo.js index.html [0 | sek mellom besøk] [antall tidsaldre] [runder]` måler tempo.
 - `node tools/tune.js <fil uten TEMPO-tabell>` finner faktorer. Den må kjøres mot v0.14, ellers ganges faktorene dobbelt.
 - `node tools/ui.js <mappe>` tester start, gammel lagring og nullstilling.

@@ -1,0 +1,11 @@
+# Husk
+
+Et rolig idle-spill om en stamme, et bål og et ord som ikke blir glemt. Hele spillet ligger i `index.html`.
+
+## Ny versjon
+1. Endre `index.html`, og legg versjonen øverst i `Content.versions`.
+2. Sett samme versjon i `version.json`, så åpne apper sier fra.
+3. Test: `node tools/ui.js <mappe>` og `node tools/app.js <mappe>`.
+4. Push til `main`. GitHub Pages legger ut spillet.
+
+Design og veien videre: `docs/design.md`.

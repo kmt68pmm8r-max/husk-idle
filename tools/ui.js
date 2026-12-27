@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),O=process.argv[2]||'/tmp';let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FEIL ')+m);if(!c)bad++;};
-const srv=require('http').createServer((q,r)=>{r.setHeader('content-type','text/html; charset=utf-8');r.end(fs.readFileSync(__dirname+'/../husk.html'))}).listen(0,'127.0.0.1');let url;
+const srv=require('http').createServer((q,r)=>{r.setHeader('content-type','text/html; charset=utf-8');r.end(fs.readFileSync(__dirname+'/../index.html'))}).listen(0,'127.0.0.1');let url;
 (async()=>{await new Promise(r=>srv.listening?r():srv.on('listening',r));const org='http://127.0.0.1:'+srv.address().port;url=org+'/';const b=await chromium.launch();
 async function fresh(init){const c=await b.newContext({viewport:{width:390,height:844},storageState:init?{cookies:[],origins:[{origin:org,localStorage:[{name:'husk_v14',value:JSON.stringify(init)}]}]}:undefined});const p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));await p.goto(url);await p.waitForTimeout(1200);return p;}
 const shot=(p,n)=>p.screenshot({path:O+'/'+n+'.png'});const overlap=p=>p.evaluate(()=>{const d=document.querySelector('#dock');return ['toast','qtyb','guide'].every(i=>d.contains(document.getElementById(i)))&&[...document.querySelectorAll('.hk-hint')].every(h=>d.contains(h))});
