@@ -16,11 +16,13 @@ const r=await p.evaluate(()=>{const E=Engine,o={},st=t=>{doReset(t);const s=E.s;
  s.t=Date.now()-3600e3;E.offline();o.stiBorte=s.sti; s.chal='quiet';s.sti=0;E.click();o.quiet=s.sti;s.chal=null;
  s=st('plains');E.click();o.annet=s.sti||0;
  s=st('terrace');const t0=E.terrMult(),id=Object.keys(Content.buildings);s.b[id[0]]={n:24,lv:0};o.t24=E.terrMult()/t0;s.b[id[0]].n=25;o.t25=E.terrMult()/t0;id.slice(0,70).forEach(i=>s.b[i]={n:30,lv:0});o.tmax=E.terrMult()/t0;
+ s=st('plains');s.b.gather={n:20,lv:0};const p0=E.terrMult();s.b.gather.n=500;o.slette=[E.terrMult()/p0];s.b.gather.n=9000;o.slette.push(E.terrMult()/p0,E.terrStatus());
  s=st('storm');o.gap=(()=>{let a=0;for(let i=0;i<4000;i++)a+=E.evGap();return a/4000})()/gap;const ev=Object.values(Content.events).find(e=>e.terr==='storm'&&e.mods.all<1);s.ev={id:ev.id,end:1e9};o.vond=[E.evMods().all,ev.mods.all];const g=Object.keys(ev.mods.res)[0];o.god=[E.evMods().res[g],ev.mods.res[g]];o.desc=Content.evDesc(ev);s=st('plains');s.ev={id:ev.id,end:1e9};o.vanlig=E.evMods().all===ev.mods.all;return o});
 const n=(a,b)=>Math.abs(a-b)<.002;
 ok(n(r.bog[0],.25)&&n(r.bog[1],8)&&n(r.bogUt,0),'Myrland: mer mens du er borte, og bare der '+r.bog);
 ok(n(r.sti,1.5)&&n(r.stiOff,1)&&n(r.stiHalv,.25)&&r.stiNull===0&&r.stiBorte===0&&/Stier: all produksjon \+30 %/.test(r.status)&&r.annet===0&&r.quiet===0,'Jungel: klikk rydder stier, de gror igjen, og teller ikke offline '+JSON.stringify([r.sti,r.stiOff,r.stiHalv,r.stiNull,r.status]));
 ok(n(r.t24,1)&&n(r.t25,1.02)&&n(r.tmax,2),'Terrasseland: byggslag med 25 teller, tak på +100 % '+[r.t24,r.t25,r.tmax]);
+ok(n(r.slette[0],1.2)&&n(r.slette[1],3)&&/\+200 %/.test(r.slette[2]),'Slette: +1 % per 25 bygg, halvparten etter +40 % '+r.slette);
 ok(n(r.vond[0],r.vond[1]**2)&&n(r.god[0],1+(r.god[1]-1)*1.5)&&r.gap>.45&&r.gap<.55&&r.vanlig,'Stormland: dobbelt så ofte, sterkere begge veier '+JSON.stringify([r.gap,r.vond,r.god,r.desc]));
 // kjøp i Arv-treet, nullstilling og lagring
 const k=await p.evaluate(ny=>{const s=Engine.s;s.nodes=[];s.resets=40;s.arv=1e6;ny.forEach(t=>s.nodes.push('u_'+t));Engine._fxs=null;const u=ny.every(t=>Engine.fx.unl.includes(t));s.done=['monument_stone','tech_fire','monument_bronze','tech_bronze','monument_antique'];s.age='antique';startReset(1);return u&&ny.every(t=>document.querySelector('#mb').innerText.includes(Content.terrains[t].name))},NY);ok(k,'åpnes i Arv-treet og kan velges ved nullstilling');

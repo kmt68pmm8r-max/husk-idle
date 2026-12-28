@@ -464,7 +464,7 @@ Content.story.end='Kunnskapen går tapt, slik den alltid har gjort. Men noen fin
 
 /* ===== Terrenger: styrker, svakheter og mekanikk ===== */
 (function(){ const T=Content.terrains;
- Object.assign(T.plains,{expand:1,desc:'Styrke: +1 % produksjon per 25 bygg. Svakhet: ingen, men heller ingen spesialitet.'});
+ Object.assign(T.plains,{expand:.4,desc:'Styrke: +1 % produksjon per 25 bygg, og halvparten så mye etter +40 %. Svakhet: ingen, men heller ingen spesialitet.'});
  Object.assign(T.river,{desc:'Styrke: flom (kommer uten forvarsel) gir mat og drikke ×3 mens den varer, og mer fisk og vann. Svakhet: tørke og lite stein.'});
  Object.assign(T,{
   mountain:{name:'Fjellrike',tag:'«Dypt og tungt»',acc:'#7a7a86',rad:'4px',w:{stone:1.4,metal:1.4,berries:0.6,meat:0.6,fish:0.6,water:0.8},depth:1,desc:'Styrke: mer stein og metall, og gruvedybde gir materialer +5 % hvert 5. minutt (opptil +100 %). Svakhet: lite mat og vann.'},
@@ -827,17 +827,18 @@ const Engine = {
   // hendelsens virkning her: monumentbonus gjør skattefunn og utbrudd større, og Stormland forsterker alt begge veier
   evEff(E){ const w=this.terr().wild; if(!E.boost&&!w) return E.mods; const f=(1+(this.mp().pulse||0)*this.mc())*(w?1.5:1), b=x=>x>1?1+(x-1)*f:w?x*x:x, m={res:{},cat:{}};
     for(const k in E.mods.res||{}) m.res[k]=b(E.mods.res[k]); for(const k in E.mods.cat||{}) m.cat[k]=b(E.mods.cat[k]); if(E.mods.all) m.all=b(E.mods.all); if(E.mods.cur) m.cur=b(E.mods.cur); return m; },
+  expN(){ let n=0; for(const id in this.s.b) n+=this.s.b[id].n; const x=.01*Math.floor(n/25), k=this.terr().expand; return x>k?k+(x-k)/2:x; },
   stepN(){ let n=0; for(const id in this.s.b) if(this.s.b[id].n>=25) n++; return Math.min(1,n*.02); },
   resMult(k){ const t=this.terr(), f=this.fx, c=Content.resources[k].cat, d=this.dyn(); const R=Content.resources[k]; return (t.w[k]||(R.cur?t.w.wealth:0)||1)*(f.cat[c]||1)*(f.res[k]||1)*(d[c]||1)*((d.r||{})[k]||1)*((R.cur&&d.cur)||1)*this.perkRes(k,c); },
   terrMult(){ const t=this.terr(), s=this.s, f=this.fx; let m=(t.prod||1)*(this.dyn().all||1)*(f.tb[s.terrain]||1)*(1+(this.mp().all||0)*this.mc());
-    if(t.expand){ let n=0; for(const id in s.b) n+=s.b[id].n; m*=1+0.01*Math.floor(n/25); }
+    if(t.expand) m*=1+this.expN();
     if(t.steps) m*=1+this.stepN();
     const mc=s.mast[s.terrain]||0, dist=Object.keys(s.mast).filter(k=>s.mast[k]>0).length;
     m*=(1+f.exp*mc)*(1+f.trav*dist); if(f.spec) m*=1+0.05*Math.min(20,mc); if(f.gen) m*=1+0.08*dist; if((s.star||{})[s.terrain]) m*=1.1; return m; },
   terrStatus(){ const t=this.terr(), s=this.s, r=s.runT||0, w=this.fx.wx||0, out=[];
     if(t.depth) out.push('Gruvedybde: materialer +'+Math.round(Math.min(1,Math.floor(r/300)*0.05)*100)+' %');
     if(t.ramp) out.push('Skogvekst: all produksjon +'+Math.round(Math.min(t.ramp.max,r/60*t.ramp.perMin)*100)+' %');
-    if(t.expand){ let n=0; for(const id in s.b) n+=s.b[id].n; out.push('Åkerbonus: +'+Math.floor(n/25)+' % produksjon'); }
+    if(t.expand) out.push('Åkerbonus: +'+Math.round(this.expN()*100)+' % produksjon');
     if(t.trail) out.push('Stier: all produksjon +'+Math.round((s.sti||0)*100)+' %');
     if(t.steps) out.push('Trinn: all produksjon +'+Math.round(this.stepN()*100)+' %');
     const E=s.ev&&Content.events&&Content.events[s.ev.id];
@@ -1395,7 +1396,7 @@ Engine.on('stage',d=>{ const g=Content.goals[d.id]; if(g&&!g.m2&&d.k===2) tell('
 
 /* ===== Versjonsliste ===== */
 Content.versions=[
- {v:'0.25',n:'Fire nye terreng',l:['Myrland for deg som er mye borte, Jungel der klikk rydder stier, Terrasseland der du vil ha litt av alt, og Stormland der været bestemmer.','Hvert terreng har egne monumenter, tre egne bygg, to naturhendelser og egne tekster. De åpnes i Arv-treet.','Naturhendelser viser nå den virkelige styrken der monumentene gjør dem større.']},
+ {v:'0.25',n:'Fire nye terreng',l:['Myrland for deg som er mye borte, Jungel der klikk rydder stier, Terrasseland der du vil ha litt av alt, og Stormland der været bestemmer.','Hvert terreng har egne monumenter, tre egne bygg, to naturhendelser og egne tekster. De åpnes i Arv-treet.','Slette er vanskeligere: bonusen for mange bygg vokser halvparten så fort etter +40 %. Starten går omtrent som før, men resten av runden tar lengre tid.','Naturhendelser viser nå den virkelige styrken der monumentene gjør dem større.']},
  {v:'0.24',n:'Riktig Arv',l:['Fire oppdrag om beste tid gjorde at Arv ved nullstilling sto som «NaN». Nå viser knappen riktig tall, og oppdrag du alt har fullført, teller med.']},
  {v:'0.23',n:'Varden',l:['Varden: legg en stein for hvert hovedmonument du fullfører. Den står igjen når alt annet går under, og gir mer produksjon for alltid. Du finner den i Monumenter.','Åtte nye bygg, ett i hver tidsalder. De lager ingen varer, men endrer en regel, for eksempel hva du tjener mens du er borte.','De nye byggene kjøpes ikke automatisk. Det er du som velger.']},
  {v:'0.22',n:'Rettelser',l:['Følget etter Ekko virker også når spillet startes på nytt, og mens du er borte.','Midlertidige bonuser gjelder bare mens du spiller.','«Slett alt» fjerner også valgene dine fra fortellingen.']},
