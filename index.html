@@ -303,6 +303,8 @@ h2{font-size:15px;margin:24px 0 8px}#mb h4,#rcard h4,#quests .qh,.cat{font-size:
 @media(max-width:360px){#res .r{padding:6px 4px}#res .r span{font-size:10px}#blds .card:not(.goal){grid-template-columns:minmax(0,1fr) 104px;padding:8px}#blds .card:not(.goal) .row,#blds .card:not(.goal) .row button{width:104px}#blds .card:not(.goal) .bi{width:32px}#blds .card:not(.goal) .top>div>b{font-size:14px}}
 /* v0.21 */
 #valbox .card{padding:16px;margin:16px 0 0;border-left:4px solid var(--ember)}#valbox p{margin:0 0 12px;line-height:1.5}#valbox button{display:block;width:100%;text-align:left;margin-top:8px;min-height:52px}
+/* v0.23 */
+#varde .card{display:flex;gap:12px;align-items:center;padding:12px 16px;margin:12px 0 0}#varde svg{flex:none}#varde p{margin:4px 0 0}#varde button{margin-top:8px;min-height:44px;text-align:left}#varde small{display:block}
 </style>
 </head>
 <body>
@@ -750,6 +752,22 @@ Content.arvNodes=[]; Content.arvById={};
 })();
 
 /* ============ 2. MOTOR ============ */
+// Bygg med egen rolle: [grense, tekst, virkning]. Virkningen er grense × n/(n+12), så hvert nytt bygg gir litt mindre.
+const pcT=v=>(v*100).toFixed(1).replace('.',',');
+Content.roles={
+ smokery:[.15,v=>'+'+pcT(v)+' prosentpoeng produksjon mens du er borte',(f,v)=>f.offRate+=v],
+ caravan:[.3,v=>'+'+pcT(v)+' % til byggene i forrige tidsalder',(f,v)=>f.near=v],
+ oracle:[1,v=>'Hendelser kommer '+pcT(v)+' % raskere, og kan komme igjen',(f,v)=>f.ev=v],
+ lodge:[.15,v=>'Monumenter og gjennombrudd −'+pcT(v)+' %',(f,v)=>f.goalCost*=1-v],
+ wsschool:[.2,v=>'Verkstedene lager '+pcT(v)+' % mer',(f,v)=>f.ws=v],
+ upkeep:[.04,v=>'Hvert nivå gir +'+pcT(v)+' prosentpoeng mer',(f,v)=>f.lvl+=v],
+ archive:[1,v=>'Midlertidige bonuser varer '+pcT(v)+' % lenger',(f,v)=>f.buff=v],
+ seedbank:[.15,v=>'+'+pcT(v)+' % Arv når runden er slutt',(f,v)=>f.arvGain*=1+v]};
+Content.roleV=(id,n)=>Content.roles[id][0]*n/(n+12);
+// Varden: antall steiner hvert trinn krever. +3 % per trinn, og +50 % når den er ferdig.
+Content.vardeN=[3,7,13,22,34,50,72,100,135,180,240,320];
+Content.vardeK=n=>Content.vardeN.filter(x=>n>=x).length;
+Content.vardeB=n=>{ const k=Content.vardeK(n); return k===12?.5:k*.03; };
 // Følget: én bærer per Ekko, for alltid. [bærer i Content.bear, fordel, virkning]
 Content.fol=[['Siv','Kunnskap ×1,25',f=>f.res.knowledge=(f.res.knowledge||1)*1.25],['Falk','Produksjonen mens du er borte +10 prosentpoeng',f=>f.offRate+=.1],['Stein','Produksjonen går 4 timer lenger mens du er borte',f=>f.offCap+=4],
  ['Ylva','All mat ×1,25',f=>f.cat.Mat=(f.cat.Mat||1)*1.25],['Svale','Arv ×1,15',f=>f.arvGain*=1.15],['Odd','Alle materialer ×1,2',f=>f.cat.Materialer=(f.cat.Materialer||1)*1.2],
@@ -781,7 +799,7 @@ const Engine = {
   levelMult(lv){ return 1+(this.LVL+this.fx.lvl)*lv; },
   W:{berries:1,meat:1,fish:1,water:1,wine:1.5,wood:1,stone:1.5,hide:3,metal:4,wealth:3,knowledge:5,energy:6,data:8,dust:10,tin:3,marble:2,iron:4,faith:5,paper:5,lens:6,coal:6,steel:8,silicon:9,isotope:12,cu2:3,cu3:4,cu4:5,cu5:6,cu6:7,cu7:8,cu8:10},
   calcFx(){ const f={wx:0,prod:1,cat:{},res:{},costG:0,ms:0,lvl:0,offCap:0,offRate:0,speed:1,start:{},mon:0,goalCost:1,arvGain:1,click:1,exp:0,trav:0,tb:{},spec:false,gen:false,autoBuy:0,autoUp:0,autoGoal:0,autoReset:0,autoRot:0,autoInt:10,autoSmart:0,autoN:1,unl:['plains','river']};
-    for(const id of this.s.nodes){ const n=Content.arvById[id]; if(n) n.fx(f); } (this.s.fol||[]).forEach(n=>{ const x=Content.fol.find(y=>y[0]===n); if(x) x[2](f); }); f.autoInt=Math.max(0.2,f.autoInt); this._fx=f; this._fxs=this.s; this._fxn=this.s.nodes.length; },
+    for(const id of this.s.nodes){ const n=Content.arvById[id]; if(n) n.fx(f); } (this.s.fol||[]).forEach(n=>{ const x=Content.fol.find(y=>y[0]===n); if(x) x[2](f); }); for(const id in Content.roles){ const n=(this.s.b[id]||{}).n; if(n) Content.roles[id][2](f,Content.roleV(id,n)); } f.prod*=1+Content.vardeB(this.s.varde||0); f.autoInt=Math.max(0.2,f.autoInt); this._fx=f; this._fxs=this.s; this._fxn=this.s.nodes.length; },
   get fx(){ if(this._fxs!==this.s||this._fxn!==this.s.nodes.length) this.calcFx(); return this._fx; },
   terr(){ return Content.terrains[this.s.terrain]||Content.terrains.plains; },
   G(){ return Math.max(1.07,this.COST_GROWTH-this.fx.costG+(this.terr().cg||0)-(this.mp().cg||0)*this.mc()); },
@@ -816,7 +834,7 @@ const Engine = {
   evList(){ const s=this.s; return Object.values(Content.events).filter(e=>e.terr===s.terrain||e.age===s.age).map(e=>e.id); },
   val(r){ let s=0; for(const k in r) s+=r[k]*(this.W[k]||1); return s; },
   autoPick(kind){ const s=this.s, f=this.fx, V=s.vis, ao=Content.ages[s.age].order, base=this.val(this.rates()), glob=this.globalMult(); let best=null, bs=-1;
-    for(const id in Content.buildings){ const b=Content.buildings[id]; if(Content.ages[b.age].order>ao||!V['b_'+id]||(b.terr&&b.terr!==s.terrain)||(this.isLocked&&this.isLocked(b))) continue; const o=this.own(id);
+    for(const id in Content.buildings){ const b=Content.buildings[id]; if(Content.ages[b.age].order>ao||!V['b_'+id]||b.role||(b.terr&&b.terr!==s.terrain)||(this.isLocked&&this.isLocked(b))) continue; const o=this.own(id);
       let c,gain; if(kind==='buy'){ c=this.bulkCost(b,o.n,1); gain=b.prod?this.val(b.prod)*((o.n+1)*this.buildingMult(b,o.n+1)-o.n*(o.n?this.buildingMult(b):0))*glob:this.ageVal(b.age)*b.amp.perUnit*this.levelMult(o.lv)*0.9; }
       else { if(!o.n) continue; c=this.upgCost(b); const cur=this.levelMult(o.lv); gain=(b.prod?this.val(b.prod)*o.n*this.buildingMult(b)*glob:this.ageVal(b.age)*b.amp.perUnit*o.n*cur)*(this.levelMult(o.lv+1)/cur-1); }
       if(b.use&&this.outMult) gain*=this.outMult(b)/Math.max(1e-9,this.buildingMult(b)); if(!this.canPay(c)) continue; let cv=0; for(const r in c) cv+=c[r]*(this.W[r]||1); cv=cv||1;
@@ -848,8 +866,8 @@ const Engine = {
     return r; } finally{ if(steady) this._noEv=0; } },
   // --- handlinger ---
   buy(id,qty){ const b=Content.buildings[id], o=this.own(id); let k=qty==='max'?this.maxAfford(b):qty; if(k<1) k=1;
-    const c=this.bulkCost(b,o.n,k); if(!this.canPay(c)) return false; this.pay(c); o.n+=k; this.emit('buy',{id,k}); return true; },
-  upgrade(id){ const b=Content.buildings[id], o=this.own(id), c=this.upgCost(b); if(!o.n||!this.canPay(c)) return false; this.pay(c); o.lv++; this.emit('upgrade',{id}); return true; },
+    const c=this.bulkCost(b,o.n,k); if(!this.canPay(c)) return false; this.pay(c); o.n+=k; if(b.role) this._fxs=null; this.emit('buy',{id,k}); return true; },
+  upgrade(id){ const b=Content.buildings[id], o=this.own(id), c=this.upgCost(b); if(b.role||!o.n||!this.canPay(c)) return false; this.pay(c); o.lv++; this.emit('upgrade',{id}); return true; },
   complete(id){ const g=Content.goals[id]; if(g.stages) return this.stage(id); const gc=this.goalCost(g); if(this.s.done.includes(id)||!this.canPay(gc)) return false;
     if((g.requires||[]).some(r=>!this.s.done.includes(r))) return false; this.pay(gc); this.s.done.push(id); this.emit('goal',{id}); return true; },
   click(){ this.s.res.berries+=1*this.globalMult()*this.fx.click; this.s.clicks++; },
@@ -1106,6 +1124,7 @@ function update(){
   for(const id in els.b){ const b=Content.buildings[id], o=Engine.own(id), d=els.b[id]; if(!V['b_'+id]&&(o.n>0||half(Engine.bulkCost(b,o.n,1)))) V['b_'+id]=1; d.style.display=V['b_'+id]?'':'none'; if(!V['b_'+id]) continue; if(window.__skipCard&&__skipCard(id)) continue;
     let k=qty==='max'?Math.max(1,Engine.maxAfford(b)):qty; const c=Engine.bulkCost(b,o.n,k), uc=Engine.upgCost(b), nm=Engine.nextMilestone(o.n);
     d.querySelector('.n').textContent='×'+o.n+' · nivå '+o.lv; d.dataset.tier=o.lv>=10?4:o.lv>=6?3:o.lv>=3?2:o.lv>=1?1:0; { const lv=d.querySelector('.lvs'); if(lv) lv.textContent=o.lv?'★'.repeat(Math.min(5,o.lv)):''; }
+    if(b.role){ const T=Content.roles[id], k1=qty==='max'?k:qty; d.querySelector('.n').textContent='×'+o.n; d.querySelector('.eff').textContent=T[1](Content.roleV(id,o.n)); d.querySelector('.up').style.display=d.querySelector('.bar').style.display='none'; d.querySelector('.buy').innerHTML='Kjøp '+k1+'<small>til '+pcT(Content.roleV(id,o.n+k1))+(id==='smokery'||id==='upkeep'?'':' %')+'</small>'; d.querySelector('.buy').disabled=!Engine.canPay(c); d.querySelector('.info').innerHTML='Pris: '+costHtml(c); continue; }
     const prod=b.prod?Object.keys(b.prod).map(x=>'+'+fmt(b.prod[x]*Engine.buildingMult(b)*Engine.globalMult())+' '+Content.resources[x].name.toLowerCase()+'/s hver').join(', '):'+'+fmt(b.amp.perUnit*o.n*Engine.levelMult(o.lv)*100)+' % til produsentene i tidsalderen';
     let pr=prod; if(b.use){ const gm=Engine.globalMult(), bm=(Engine.outMult?Engine.outMult(b):Engine.buildingMult(b))*(Engine.stgMult?Engine.stgMult(b.age):1), m=bm*gm, lc=x=>Content.resources[x].name.toLowerCase(), ef=EF[b.id], u0=Object.keys(b.use)[0], p0=Object.keys(b.prod)[0]; pr='Tar '+Object.keys(b.use).map(x=>fmt(b.use[x]*gm)+' '+lc(x)).join(', ')+' → gir '+Object.keys(b.prod).map(x=>fmt(b.prod[x]*m*Engine.resMult(x))+' '+lc(x)).join('')+'/s hver · 1 '+lc(u0)+' → '+fmt(b.prod[p0]*bm/b.use[u0])+' '+lc(p0)+(o.n&&ef&&ef.e<0.99?' · <b class="no">Mangler '+lc(ef.lack)+(ef.e>0.01?' ('+Math.round(ef.e*100)+' % fart)':'')+'</b>':''); } d.querySelector('.eff').innerHTML=pr;
     const prev=[0,...Engine.MILESTONES.map(m=>m[0])].filter(x=>x<=o.n).pop(); d.querySelector('.bar i').style.width=(nm?(o.n-prev)/(nm-prev)*100:100)+'%'; d.querySelector('.bar').classList.toggle('near',!!nm&&(o.n-prev)/(nm-prev)>=0.8);
@@ -1128,7 +1147,7 @@ function tell(id){ if(!Content.story[id]||Engine.s.seen.includes(id)) return; co
 function renderLog(){ const s=Engine.s, st=Content.story, L=s.seen.filter(id=>st[id]), open=!!s.logOpen, n=L.length, rd=s.logRead||0, nw=Math.max(0,n-rd);
   const meta=id=>{ let a=(s.seenA||{})[id]||'stone', ty='Fortelling', big=false, m; if(!Content.ages[a]) a='stone';
     if(id==='intro'){ ty='Begynnelsen'; big=true; } else if(id==='end'){ ty='Slutten'; big=true; } else if(id==='fin1'){ ty='Det siste ordet'; big=true; } else if(id.indexOf('egg_')===0) ty='Funnet under asken';
-    else if(/^k_/.test(id)){ ty='Skinnet'; big=true; } else if(/^gl_/.test(id)){ ty='Glimt'; } else if(m=id.match(/^br(\d+)_/)){ ty='Bærerne · '+Content.bear[m[1]-1].n; big=true; } else if(/^lv\d/.test(id)){ ty='Løst blad '+id.slice(2); big=true; } else if(/^ep\d/.test(id)) ty='Etterpå'; else if(/^iv_/.test(id)){ const T=Content.terrains[id.split('_')[2]]; ty='Ny tidsalder'+(T?' · '+T.name:''); } else if(id.indexOf('b_')===0){ const b=Content.buildings[id.slice(2)]; if(b) ty='Bygg · '+b.name; }
+    else if(/^k_/.test(id)){ ty='Skinnet'; big=true; } else if(/^gl_/.test(id)){ ty='Glimt'; } else if(m=id.match(/^br(\d+)_/)){ ty='Bærerne · '+Content.bear[m[1]-1].n; big=true; } else if(/^vd\d/.test(id)){ ty='Varden'; big=true; } else if(/^lv\d/.test(id)){ ty='Løst blad '+id.slice(2); big=true; } else if(/^ep\d/.test(id)) ty='Etterpå'; else if(/^iv_/.test(id)){ const T=Content.terrains[id.split('_')[2]]; ty='Ny tidsalder'+(T?' · '+T.name:''); } else if(id.indexOf('b_')===0){ const b=Content.buildings[id.slice(2)]; if(b) ty='Bygg · '+b.name; }
     else if(m=id.match(/^g_(monument2?|tech)_/)){ ty=m[1]!=='tech'?'Monument':'Gjennombrudd'; big=true; }
     else if(/^s2?_[a-z]+[0-9]$/.test(id)) ty='Byggetrinn'; else if(/^e_[a-z]+[0-9]$/.test(id)) ty='Hendelse';
     else if(id.indexOf('i_')===0){ ty='Ny tidsalder'; big=true; } else if(id.indexOf('t_')===0){ const T=Content.terrains[id.slice(2)]; ty='Terreng'+(T?' · '+T.name:''); }
@@ -1345,6 +1364,7 @@ Engine.on('stage',d=>{ const g=Content.goals[d.id]; if(g&&!g.m2&&d.k===2) tell('
 
 /* ===== Versjonsliste ===== */
 Content.versions=[
+ {v:'0.23',n:'Varden',l:['Varden: legg en stein for hvert hovedmonument du fullfører. Den står igjen når alt annet går under, og gir mer produksjon for alltid. Du finner den i Monumenter.','Åtte nye bygg, ett i hver tidsalder. De lager ingen varer, men endrer en regel, for eksempel hva du tjener mens du er borte.','De nye byggene kjøpes ikke automatisk. Det er du som velger.']},
  {v:'0.22',n:'Rettelser',l:['Følget etter Ekko virker også når spillet startes på nytt, og mens du er borte.','Midlertidige bonuser gjelder bare mens du spiller.','«Slett alt» fjerner også valgene dine fra fortellingen.']},
  {v:'0.21',n:'Noen trenger et svar',l:['24 nye hendelser der du velger hva som skal skje, tre i hver tidsalder.','De dukker opp øverst i Bygg mens du spiller, og venter til du har tid. Du taper ingenting på å være borte.','Hvert svar har sin egen fordel, og den står på knappen.','Steinalder og Bronsealder går litt roligere.','Ressurslinjen tar mindre plass når du har mange varer.']},
  {v:'0.20',n:'Følget, nettverk og valg',l:['Ekko: etter hvert Ekko velger du en bærer som følger deg for alltid. Hver av dem gir sin egen fordel. Har du alt et Ekko, kan du velge nå.','Moderne tid har fått et særpreg: Nettverk. Koble byggene sammen, så styrker de hverandre.','Fire steder i Bærerne kan du ta et valg. Svaret ditt blir en del av fortellingen.']},
@@ -2291,7 +2311,7 @@ const sm0=E.stgMult; E.stgMult=function(a){ return sm0.call(this,a)*(1+0.1*projD
 // ---------- særpreg per tidsalder ----------
 const now=()=>S().runT||0;
 const buffOn=k=>{ const b=(S().buff||{})[k]; return !E._noEv&&b&&b>now(); };
-const setBuff=(k,sec)=>{ const s=S(); s.buff=s.buff||{}; s.buff[k]=now()+sec; };
+const setBuff=(k,sec)=>{ const s=S(); s.buff=s.buff||{}; s.buff[k]=now()+sec*(k==='plague'?1:1+(E.fx.buff||0)); }; window.setBuff=setBuff;
 const cd=k=>Math.max(0,((S().cdn||{})[k]||0)-now());
 const setCd=(k,sec)=>{ const s=S(); s.cdn=s.cdn||{}; s.cdn[k]=now()+sec; };
 const INV=[['inv_k','Trykkpresse for alle','Kunnskap ×1,3 resten av runden'],['inv_m','Masovn','Metall ×1,3 resten av runden'],['inv_a','Klokkeverk','All produksjon +10 % resten av runden'],['inv_l','Linsesliping','Linser ×1,3 resten av runden'],['inv_p','Papirpresse','Papir ×1,3 resten av runden']];
@@ -2303,9 +2323,10 @@ const rm0=E.resMult; E.resMult=function(k){ let m=rm0.call(this,k); const s=this
 let netA=null;
 const cab=()=>S().net||[], cabOf=id=>cab().filter(x=>x.includes(id)), cabMax=()=>2+projDone('modern');
 function netBonus(id){ const n=cabOf(id).length; if(!n) return 0; const N=new Set([id]); N.forEach(a=>cabOf(a).forEach(x=>x.forEach(b=>N.add(b)))); return .15*n+.05*N.size; }
-const bn0=E.buildingMult; E.buildingMult=function(b,n){ return bn0.call(this,b,n)*(1+netBonus(b.id)); };
-const on0=E.outMult; E.outMult=function(b){ return on0.call(this,b)*(1+netBonus(b.id)); };
-function netActs(){ const s=S(), nm=id=>C.buildings[id].name, B=C.ages.modern.buildings.filter(b=>(s.b[b.id]||{}).n>0).map(b=>b.id), pc=id=>netBonus(id)?' +'+Math.round(netBonus(id)*100)+' %':'';
+const bn0=E.buildingMult; E.buildingMult=function(b,n){ return bn0.call(this,b,n)*(1+netBonus(b.id))*near(b); };
+const on0=E.outMult; E.outMult=function(b){ return on0.call(this,b)*(1+netBonus(b.id))*near(b)*(b.ws?1+(E.fx.ws||0):1); };
+const near=b=>AO(b.age)===AO(S().age)-1?1+(E.fx.near||0):1;
+function netActs(){ const s=S(), nm=id=>C.buildings[id].name, B=C.ages.modern.buildings.filter(b=>!b.role&&(s.b[b.id]||{}).n>0).map(b=>b.id), pc=id=>netBonus(id)?' +'+Math.round(netBonus(id)*100)+' %':'';
   if(!netA||!B.includes(netA)){ netA=null; return B.length<2?[]:B.map(id=>[nm(id)+pc(id),{},()=>{ netA=id; },'net',0]); }
   const a=netA, r=rate(), free=cab().length<cabMax()&&cabOf(a).length<2;
   return B.filter(id=>id!==a).map(id=>{ const on=cab().find(x=>x.includes(a)&&x.includes(id));
@@ -2366,8 +2387,8 @@ space:[['En sonde som ble regnet som tapt, sender igjen.',['Svar den','Svaret br
 const VT={now:'Tre minutters produksjon med en gang',glow:'+20 % produksjon i 15 min',pay:'Koster ett minutts produksjon, gir +30 % i 15 min',know:'Kunnskap ×2 i 15 min',luck:'Sju minutters produksjon, eller ingenting'};
 const giveSec=t=>{ const c=secCost(S().age,t); for(const k in c) S().res[k]+=c[k]; };
 // ny hendelse etter 25–40 minutter med spillet åpent, hver høyst én gang per runde
-function valTick(){ const s=S(); if(s.valEv||!document.body||(window.startStep&&startStep()<3)) return; if(!(s.valT>0)) s.valT=1500+Math.random()*900; if(--s.valT>0) return;
-  const L=VAL[s.age].map((_,i)=>s.age+i).filter(x=>!(s.valD||[]).includes(x)); s.valT=0; if(L.length){ s.valEv=L[Math.floor(Math.random()*L.length)]; renderVal(); toast('Noen trenger et svar fra deg. Det haster ikke.',5000); } }
+window.valTick=valTick; function valTick(){ const s=S(); if(s.valEv||!document.body||(window.startStep&&startStep()<3)) return; if(!(s.valT>0)) s.valT=1500+Math.random()*900; s.valT-=1+(E.fx.ev||0); if(s.valT>0) return;
+  const A=VAL[s.age].map((_,i)=>s.age+i); let L=A.filter(x=>!(s.valD||[]).includes(x)); if(!L.length&&E.fx.ev) L=A; s.valT=0; if(L.length){ s.valEv=L[Math.floor(Math.random()*L.length)]; renderVal(); toast('Noen trenger et svar fra deg. Det haster ikke.',5000); } }
 function renderVal(){ let el=$('#valbox'); if(!el){ el=document.createElement('div'); el.id='valbox'; $('#blds').before(el); }
   const id=S().valEv||'', V=id&&VAL[id.slice(0,-1)][id.slice(-1)], ok=!V||E.canPay(secCost(S().age,60)), g=id+ok; if(el._g===g) return; el._g=g;
   el.innerHTML=V?'<div class="card"><p>'+V[0]+'</p>'+[1,2].map(i=>'<button data-ve="'+i+'" '+(V[i][2]==='pay'&&!ok?'disabled':'')+'><b>'+V[i][0]+'</b><br><span class="sub">'+VT[V[i][2]]+'</span></button>').join('')+'</div>':'';
@@ -2377,6 +2398,29 @@ function valPick(o){ const s=S(), k=o[2]; let t=o[1]; if(!s.valEv) return;
   else { if(k==='pay'){ const c=secCost(s.age,60); if(!E.canPay(c)) return; E.pay(c); } setBuff('v_'+k,900); }
   s.valD=(s.valD||[]).concat(s.valEv); s.valEv=null; toast(t,readMs(t)); window.sfx&&sfx('buy'); E.emit('contrib',{}); renderVal(); update(); E.save(); }
 setInterval(()=>{ if(S()&&!window.__bot&&!document.hidden) valTick(); },1000);
+// ---------- Varden: én stein per ferdig hovedmonument i runden, for alltid ----------
+['Tre steiner, lagt oppå hverandre. Ingen har bestemt hva de betyr. Alle går en omvei for ikke å velte dem.',
+ 'En reisende spør hvem som ligger under. Ingen, sier dere. Den er til dem som går forbi.',
+ 'Snøen dekker alt den vinteren, bortsett fra toppen. Tre familier finner hjem etter den.',
+ 'Et barn finner et håndavtrykk i en av de nederste steinene. Hånden passer nesten.',
+ 'Noen har flyttet landsbyen i natt, sier de gamle. Men landsbyen er ny. Det er varden som er gammel.',
+ 'Den står på alle kartene nå, også på dem som ellers ikke er enige om noe.',
+ 'En vitenskapsmann regner ut alderen og får feil svar hver gang. Den nederste steinen er eldre enn bålet.',
+ 'Dere river en vei for å slippe å røre den. Ingen husker at noen foreslo det motsatte.',
+ 'Fuglene bruker den når de skal sørover. De svinger alltid til venstre etter den.',
+ 'Sett fra lufta er skyggen en lang strek som går rundt én gang om dagen. Den peker på alle etter tur.',
+ 'Noen har risset et ord nederst, der bare den som legger seg ned kan lese det. Dere vet hvilket.',
+ 'Den siste steinen legges uten taler. Etterpå blir alle stående. Hver av dere kjenner igjen en stein som ikke er deres egen.'].forEach((t,i)=>C.story['vd'+(i+1)]=t);
+const vNext=()=>{ const s=S(); return (s.varde||0)>=320?null:Object.keys(C.ages).sort((a,b)=>AO(a)-AO(b)).find(a=>s.done.includes('monument_'+a)&&!(s.vardeR||[]).includes(a)); };
+// prisen er ti minutters produksjon, og står fast til steinen er lagt
+const vCost=()=>{ const s=S(); if(!s.vardeP){ let c={}; for(const a of [s.age,...Object.keys(C.ages)]){ c=secCost(a,600); if(Object.keys(c).length) break; } if(!Object.keys(c).length) return null; s.vardeP=c; } return s.vardeP; };
+const vSvg=k=>{ let o=''; for(let i=0;i<12;i++) o+='<ellipse cx="'+(32+(i%2?1.5:-1.5))+'" cy="'+(74-i*6)+'" rx="'+(26-i*1.7).toFixed(1)+'" ry="4" '+(i<k?'fill="var(--mute)"':'fill="none" stroke="var(--mute)" stroke-opacity=".35" stroke-dasharray="2 3"')+'/>'; return '<svg viewBox="0 0 64 80" width="64" height="80" aria-hidden="true">'+o+'</svg>'; };
+function renderVarde(){ let el=$('#varde'); if(!el){ el=document.createElement('div'); el.id='varde'; $('#monrow').after(el); }
+  const s=S(), n=s.varde||0, a=vNext(), c=a&&vCost(), k=C.vardeK(n); let h='';
+  if(n||a) h='<div class="card">'+vSvg(k)+'<div><b>Varden</b><p class="sub">'+(k===12?'Varden er ferdig: +50 % produksjon for alltid.':n+' steiner · neste trinn ved '+C.vardeN[k]+(k?' · +'+k*3+' % produksjon for alltid':''))+'</p>'+(c?'<button '+(E.canPay(c)?'':'disabled')+'>Legg en stein for '+C.ages[a].name+' <small>'+costTxt(c)+'</small></button>':k===12?'':'<p class="sub">Fullfør et hovedmonument, så kan du legge en ny stein. Varden står når alt annet går under.</p>')+'</div></div>';
+  if(el._h===h) return; el._h=h; el.innerHTML=h; const b=el.querySelector('button'); if(b) b.onclick=vLay; }
+function vLay(){ const s=S(), a=vNext(), c=a&&vCost(); if(!c||!E.canPay(c)) return; E.pay(c); s.vardeP=null; s.varde=(s.varde||0)+1; s.vardeR=(s.vardeR||[]).concat(a); E._fxs=null; window.sfx&&sfx('ms');
+  if(C.vardeN.includes(s.varde)) tell('vd'+C.vardeK(s.varde)); else toast('Du legger en stein. Den blir liggende.',3500); E.emit('contrib',{}); update(); E.save(); }
 // ---------- prestasjoner ----------
 const AGES=Object.values(C.ages).sort((x,y)=>x.order-y.order);
 const tot=()=>Object.values(S().b||{}).reduce((a,o)=>a+(o.n||0),0);
@@ -2389,7 +2433,7 @@ const ACH=[...AGES.slice(1).map(A=>['age_'+A.id,'Nå '+A.name,()=>AO(S().age)>=A
  ['clown','En klovnerunde',()=>(S().clownN||0)>=1||!!S().clown],['eggs5','Fem hemmeligheter funnet',()=>Object.keys(S().eggs||{}).length>=5],
  ['terr5','Fem terreng åpne',()=>(E.fx.unl||[]).length>=5],['lv10','Et bygg på nivå 10',()=>Object.values(S().b||{}).some(o=>o.lv>=10)],
  ['n1000','1 000 av ett bygg',()=>Object.values(S().b||{}).some(o=>o.n>=1000)],['proj','Alle prosjektene i en tidsalder',()=>Object.values(S().proj||{}).some(p=>p.n>=3)],
- ['ekko','Første Ekko',()=>(S().ekko||0)>=1],['tree','50 Arv-noder',()=>(S().nodes||[]).length>=50],['bear','Alle bærerne',()=>(S().kap||0)>24],['leaves','Alle de løse bladene',()=>(S().seen||[]).includes('lv24')]];
+ ['ekko','Første Ekko',()=>(S().ekko||0)>=1],['tree','50 Arv-noder',()=>(S().nodes||[]).length>=50],['bear','Alle bærerne',()=>(S().kap||0)>24],['leaves','Alle de løse bladene',()=>(S().seen||[]).includes('lv24')],['varde','Varden er ferdig',()=>(S().varde||0)>=320]];
 setInterval(()=>{ const s=S(); if(!s||window.__bot) return; s.ach=s.ach||{}; ACH.forEach(([id,name,f])=>{ if(s.ach[id]) return; try{ if(f()){ s.ach[id]=Date.now(); toast('Prestasjon: '+name,4500); } }catch(e){} }); },2000);
 function achPage(){ const s=S(), A=s.ach||{}, n=ACH.filter(x=>A[x[0]]).length; let o=$('#achm'); if(!o){ o=document.createElement('div'); o.id='achm'; document.body.append(o); o.onclick=e=>{ if(e.target===o||e.target.closest('.achx')) o.classList.remove('on'); }; }
   const terr=Object.keys(C.terrains).length, eg=Object.keys(s.eggs||{}).length;
@@ -2408,9 +2452,9 @@ function renderEkko(){ const s=S(), m=$('#arvmore'); if(!m) return; let el=$('#e
 function confirmEk(){ const s=S(), g=ekkoGain(); let o=$('#ekm'); if(!o){ o=document.createElement('div'); o.id='ekm'; document.body.append(o); }
   o.innerHTML='<div class="achb"><h3>Glemme alt?</h3><p>Alle '+s.nodes.length+' Arv-noder og '+s.arv+' Arv forsvinner. Du får '+g+' Ekko, og en ny runde starter i samme terreng.</p><div class="row"><button class="p" id="eky">Glem alt</button><button id="ekn">Avbryt</button></div></div>'; o.classList.add('on');
   $('#ekn').onclick=()=>o.classList.remove('on'); $('#eky').onclick=()=>{ o.classList.remove('on'); const s=S(); s.ekPick=(s.ekPick===undefined&&s.ekko?1:s.ekPick||0)+1; s.ekko=(s.ekko||0)+g; s.nodes=[]; s.arv=0; s.arvTotal=0; E._fxs=null; doReset(s.terrain); const n=S(); n.arv=0; n.arvTotal=0; n.nodes=[]; E._fxs=null; renderNodes(); update(); E.save(); toast('Alt er glemt. Ekkoet blir igjen: '+n.ekko+' Ekko.',6000); if(folPick().length) setTab('arv'); }; return false; }
-const dr=window.doReset; window.doReset=function(t){ const s=S(), keep={ekko:s.ekko,ach:s.ach,qDoneAll:s.qDoneAll,fol:s.fol,ekPick:s.ekPick}; dr(t); for(const k in keep) if(keep[k]!==undefined) Engine.s[k]=keep[k]; E._fxs=null; };
+const dr=window.doReset; window.doReset=function(t){ const s=S(), keep={ekko:s.ekko,ach:s.ach,qDoneAll:s.qDoneAll,fol:s.fol,ekPick:s.ekPick,varde:s.varde}; dr(t); for(const k in keep) if(keep[k]!==undefined) Engine.s[k]=keep[k]; E._fxs=null; };
 // ---------- oppdatering ----------
-const up=update; update=function(){ up(); try{ renderX(); renderVal(); renderEkko(); }catch(e){} };
+const up=update; update=function(){ up(); try{ renderX(); renderVal(); renderVarde(); renderEkko(); }catch(e){} };
 update();
 })();
 
@@ -2423,6 +2467,16 @@ const TEMPO=C.tempo={stone:[.13,1.3],bronze:[1.9,.6],antique:[4.2,.25],medieval:
 const W=[.03,.07,.15,.28,.47]; // hvor stor del av monumentprisen hvert trinn koster
 const mul=(o,f)=>{ for(const k in o) o[k]*=f; };
 for(const a in TEMPO){ const [g,b]=TEMPO[a]; C.ages[a].goals.forEach(x=>{ mul(x.cost,g); if(x.stages) x.stages.forEach((st,i)=>st.w=W[i]); }); C.ages[a].buildings.forEach(x=>{ mul(x.cost,b); mul(x.upg,b); }); }
+// --- bygg med egen rolle, én per tidsalder. Prisen er halvannen gang verkstedets ---
+[['stone','smokery','Røykeri',`<path d='M8 44V24L24 10l16 14v20z'/><path d='M24 8c-4-3 3-4 0-8' fill='none' stroke='currentColor' stroke-width='3'/><path d='M16 28v10M24 28v10M32 28v10' stroke='#fff' stroke-opacity='.7' stroke-width='3'/>`,'Kjøttet henger i røyken til det tåler vinteren. Endelig kan alle sove samtidig.'],
+ ['bronze','caravan','Karavaneleir',`<path d='M4 40L18 14l14 26z'/><path d='M22 40l11-19 11 19z' fill-opacity='.6'/><path d='M18 40l0-12 5 12z' fill='#fff' fill-opacity='.7'/>`,'Teltene slås opp der veiene møtes. De som kjenner de gamle stedene, får god betaling for det.'],
+ ['antique','oracle','Orakel',`<path d='M4 24c10-16 30-16 40 0-10 16-30 16-40 0z'/><circle cx='24' cy='24' r='8' fill='#fff' fill-opacity='.8'/><circle cx='24' cy='24' r='4'/>`,'Folk går langt for å få et svar. De fleste går hjem med et bedre spørsmål.'],
+ ['medieval','lodge','Byggehytte',`<path d='M6 22L24 8l18 14z'/><path d='M10 24h28v20H10z' fill-opacity='.7'/><path d='M24 26v14M17 40l7-14 7 14' fill='none' stroke='#fff' stroke-opacity='.8' stroke-width='3'/>`,'Her tegnes buene i sand før noen løfter en stein. Det spares mange steiner på sand.'],
+ ['renaissance','wsschool','Verkstedskole',`<rect x='6' y='8' width='36' height='24' rx='2'/><path d='M14 26l6-10 6 10 8-10' fill='none' stroke='#fff' stroke-opacity='.8' stroke-width='3'/><path d='M12 44l4-10h16l4 10z' fill-opacity='.6'/>`,'Mesteren sier ingenting det første året. Lærlingene lærer mest av det.'],
+ ['industry','upkeep','Vedlikeholdshall',`<path d='M30 6a11 11 0 0 0-10 15L6 35l7 7 14-14a11 11 0 0 0 14-14l-7 6-6-6z'/>`,'Noen må høre etter når maskinene lyder feil. Hun har hørt etter i tretti år.'],
+ ['modern','archive','Minnearkiv',`<rect x='8' y='6' width='32' height='11' rx='2'/><rect x='8' y='19' width='32' height='11' rx='2' fill-opacity='.8'/><rect x='8' y='32' width='32' height='11' rx='2' fill-opacity='.6'/><path d='M20 11.5h8M20 24.5h8M20 37.5h8' stroke='#fff' stroke-opacity='.8' stroke-width='3'/>`,'Ingenting slettes her. Noen dager blir folk bare sittende og lese om gode dager.'],
+ ['space','seedbank','Frøbank',`<path d='M24 44V22' stroke='currentColor' stroke-width='4'/><path d='M24 24C10 24 8 14 8 8c12 0 16 8 16 16z'/><path d='M24 28c12 0 16-8 16-14-10 0-16 6-16 14z' fill-opacity='.7'/><rect x='12' y='40' width='24' height='5' rx='2'/>`,'Ett frø av alt som har vokst. Hyllen nederst er merket med et ord i stedet for et navn.']].forEach(([age,id,name,ico,story])=>{ const L=C.ages[age].buildings, i=L.findIndex(b=>b.ws), cost={}; for(const k in L[i].cost) cost[k]=L[i].cost[k]*1.5;
+  const b=C.buildings[id]={id,name,age,role:1,cls:'role',shape:'r',prod:{},cost,upg:{}}; L.splice(i+1,0,b); C.icoB[id]=ico; C.story['b_'+id]=story; });
 // --- første runde: ett system om gangen. 0: bygg, 1: nivåer, 2: monument, 3: alt ---
 window.startStep=function(){ const s=S(); if(s.resets||s.test||s.age!=='stone'||s.done.length) return 3; if((s.stg||{}).monument_stone) return 3;
   let n=0; for(const id in s.b) n+=s.b[id].n; return n>=6?2:n>=3?1:0; };
@@ -2497,7 +2551,7 @@ E.on('goal',d=>{ const g=C.goals[d.id]; if(g&&g.unlocks&&C.ages[g.unlocks]){ fol
 const dr=window.doReset; window.doReset=function(t){ dr(t); const n=Engine.s; n.fold={}; n.tabv=1; pos={}; tab=''; build(); update(); setTab('bygg'); E.save(); };
 // --- prikker ---
 function dots(){ const s=S(); if(!s) return; const st=window.startStep?startStep():3, arv=s.test||E.canReset()||s.resets>0||s.arvTotal>0, D={};
-  if(st>=2) D.mon=C.ages[s.age].goals.some(g=>!s.done.includes(g.id)&&!(g.requires||[]).some(r=>!s.done.includes(r))&&(g.stages?E.stageInfo(g).ok:E.canPay(E.goalCost(g))))||!!s.invPick||!!$('#xbox [data-x="proj"]:not(:disabled)');
+  if(st>=2) D.mon=C.ages[s.age].goals.some(g=>!s.done.includes(g.id)&&!(g.requires||[]).some(r=>!s.done.includes(r))&&(g.stages?E.stageInfo(g).ok:E.canPay(E.goalCost(g))))||!!s.invPick||!!$('#xbox [data-x="proj"]:not(:disabled)')||!!$('#varde button:not(:disabled)');
   if(arv) D.arv=C.arvNodes.some(n=>!s.nodes.includes(n.id)&&n.cost<=s.arv&&n.mr<=s.resets&&(!n.req||s.nodes.includes(n.req))&&(!n.ex||!s.nodes.includes(n.ex))&&(n.br!=='last'||(s.fin||0)>=1))||!!$('#ekko [data-fol]');
   if(s.logSeen==null) s.logSeen=s.seen.length; D.kron=tab!=='kron'&&s.seen.length>s.logSeen||!!$('#kapbox [data-v]'); if(tab==='kron') s.logSeen=s.seen.length; D.mer=!!$('#newv'); D.bygg=tab!=='bygg'&&!!s.valEv;
   $$('#tabbar button').forEach(b=>{ const k=b.dataset.tab2; b.classList.toggle('dot',!!D[k]); if(k==='arv') b.style.display=arv?'':'none'; }); }

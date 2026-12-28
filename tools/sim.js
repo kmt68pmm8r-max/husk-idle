@@ -15,6 +15,7 @@ window.SIM=(function(){for(let i=1;i<9999;i++){clearInterval(i);clearTimeout(i);
     if(g){const k=g.stages?E.stageInfo(g).k+1:'T';if(E.complete(g.id)){did=1;marks.push((g.m2?'b':'')+k+':'+Math.round(el/60));gap=Math.max(gap,el-lastEv);lastEv=el;if(g.type==='tech')return{from,min:el/60,marks,n,gap:gap/60};}
      const g2=next(),i=g2.stages?E.stageInfo(g2):null,c=i?i.cost:E.goalCost(g2),r=E.rates();let T=0;for(const k in c)if(c[k]>s.res[k])T=Math.max(T,r[k]>0?(c[k]-s.res[k])/r[k]:1e9);
      if(T<Math.max(45,Math.min(1800,el*.1),visit)&&(!i||i.have>=i.st.gate)){if(did)continue;break;}}
+    if(window.__roles)for(const id in C.roles){const b=C.buildings[id];if(C.ages[b.age].order<=ao){const c=E.bulkCost(b,E.own(id).n,1);for(const k in c)c[k]*=2;if(E.canPay(c)){E.buy(id,1);n++;did=1;}}}
     if(g2x()){n++;did=1;}
     for(let i=0;i<(visit?80:6);i++){const id=E.autoPick('buy');if(!id)break;E.buy(id,1);n++;did=1;}
     for(let i=0;i<(visit?10:2);i++){const u=E.autoPick('up');if(!u)break;E.upgrade(u);n++;did=1;}

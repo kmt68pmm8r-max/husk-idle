@@ -16,6 +16,7 @@
    - Gjenstår: «mens du var borte».
 5. **v0.21 (ferdig): hendelser med valg** (`VAL`, `s.valEv`). De venter på svar og straffer aldri fravær.
    **v0.22:** rettelser. Følget (`Content.fol`) ligger i `calcFx`, og midlertidige bonuser er ikke med i lagret fart.
+   **v0.23 (ferdig): bygg med egen rolle og Varden.** `Content.roles` har grense, tekst og virkning, og virkningen er grense × n/(n+12). De har `prod:{}` og `role:1`, ingen nivåer, og automatisk kjøp hopper over dem. Mål med testspilleren: høyst 10 % kortere tid per tidsalder. Varden (`s.varde`, `s.vardeR`, `Content.vardeN`) får én stein per hovedmonument og nullstilles aldri.
    Resten av innholdet: Eieren vil ha alt dette: hendelser med valg, flere terreng, flere bygg og monumenter, og en ny tidsalder etter Romalder.
 6. **Tempo i starten (justert i v0.21).** Eierens lagring: Steinalder 12 min, Bronsealder 18 min, altså ca. 20 % raskere enn boten, og det føltes litt for fort. Boten bruker nå ca. 22, 35, 53, 97 og 194 min på de fem første. Første bygg må alltid ha råd fra start (13 bær).
 
@@ -25,6 +26,7 @@
 - `node tools/ui.js <mappe>` tester start, gammel lagring og nullstilling.
 - `node tools/story.js <mappe>` tester Bærerne gjennom 38 runder.
 - `node tools/late.js <mappe>` tester følget, Nettverk og valgene.
+- `node tools/varde.js <mappe>` tester bygg med egen rolle og Varden. `tempo.js` kjøper dem bare med 1 som siste valg.
 
 ## Den gamle designbibelen (v0.9–v0.11)
 Eieren har sendt den som en pekepinn, ikke en fasit. Nyttig derfra: Steinalder var tenkt til 20–30 min (v0.15 gir ca. 15), terrengene har rytme (rolig, aktiv, optimerende, risiko), hver tidsalder har egen valuta, 1–3 nye ressurser, verksted, monument i fem trinn og gjennombrudd. Tonen er rolig og litt mystisk.
