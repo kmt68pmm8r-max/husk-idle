@@ -6,7 +6,7 @@ const R=await p.evaluate(()=>{const C=Content,E=Engine,s=E.s,o={};window.toast=(
  for(const x of C.ages.space.buildings.concat(C.ages.modern.buildings))if(!x.terr&&!x.role){s.b[x.id]={n:30,lv:2};s.vis['b_'+x.id]=1}E.emit('contrib',{});
  const g=C.goals.tech_space,m=()=>{const f=E.fx,ws=C.buildings.ws_space,mo=C.buildings.powerplant;const v=s.valT=5000;valTick();const t=v-s.valT;s.valT=0;s.buff={};setBuff('v_glow',100);const bu=s.buff.v_glow-(s.runT||0);s.buff={};
   return{smokery:f.offRate,caravan:E.buildingMult(mo),oracle:t,lodge:1-E.goalCost(g).dust/g.cost.dust,wsschool:E.outMult(ws),upkeep:f.lvl,archive:bu,seedbank:f.arvGain}};
- const a=m(),max={smokery:.15,caravan:.3,oracle:1,lodge:.15,wsschool:.2,upkeep:.04,archive:1,seedbank:.15},rel={caravan:1,wsschool:1,archive:1};o.feil=[];
+ const a=m(),max={smokery:.15,caravan:.1,oracle:1,lodge:.05,wsschool:.05,upkeep:.01,archive:1,seedbank:.15},rel={caravan:1,wsschool:1,archive:1};o.feil=[];
  for(const i of ids){s.vis['b_'+i]=1;const A=m()[i];if(!E.buy(i,1)){o.feil.push(i+' kjøp');continue}const B=m()[i];s.b[i].n=12;E._fxs=null;const H=m()[i];s.b[i].n=9999;E._fxs=null;const Z=m()[i],d=x=>rel[i]?x/A-1:x-A;if(!(d(B)>0&&Math.abs(d(H)-max[i]/2)<max[i]*.02&&d(Z)<=max[i]*1.0001&&d(Z)>max[i]*.99))o.feil.push([i,d(B),d(H),d(Z)].join());s.b[i].n=12;E._fxs=null;if(E.upgrade(i))o.feil.push(i+' nivå')}
  o.auto=['buy','up'].map(k=>{for(let i=0;i<40;i++){const id=E.autoPick(k);if(!id||C.buildings[id].role)return'FEIL '+id;E[k==='buy'?'buy':'upgrade'](id,1)}return'ok'}).join();s.fold={};window.__skipCard=()=>false;build();update();
  o.kort=ids.map(i=>{const d=document.querySelector('[data-b='+i+']');return[d.querySelector('.eff').textContent,d.querySelector('.buy').textContent,getComputedStyle(d.querySelector('.up')).display].join(' | ')});return o});
@@ -14,7 +14,7 @@ ok(R.n===8&&R.ages===8&&R.story,'ett bygg med rolle, ikon og tekst per tidsalder
 // orakelet: hendelser kan komme igjen
 ok(await p.evaluate(()=>{const s=Engine.s;s.age='antique';s.valEv=null;s.valD=['antique0','antique1','antique2'];s.b.oracle.n=0;Engine._fxs=null;s.valT=.5;valTick();const a=s.valEv;s.b.oracle.n=3;Engine._fxs=null;s.valT=.5;valTick();const b=s.valEv;s.valEv=null;s.age='space';return!a&&/^antique/.test(b||'')}),'med Orakel kan hendelser komme igjen');
 const save=async f=>{await p.evaluate(f||(()=>{}));await p.evaluate(()=>{Engine.save()});await p.reload();await p.waitForTimeout(500);await p.evaluate(()=>{window.toast=()=>{}})};
-await save();ok(await p.evaluate(()=>Math.abs(Engine.fx.offRate-.075)<1e-9&&Engine.fx.near>.1),'rollene virker etter omstart');
+await save();ok(await p.evaluate(()=>Math.abs(Engine.fx.offRate-.075)<1e-9&&Engine.fx.near>.04),'rollene virker etter omstart');
 await p.evaluate(()=>{Engine.save();Engine.save=()=>{};const o=JSON.parse(localStorage.husk_v15);o.t-=20*3600e3;o.res.water=0;localStorage.husk_v15=JSON.stringify(o);localStorage.vf=o.rt.water});await p.reload();await p.waitForTimeout(400);
 const q=await p.evaluate(()=>{window.toast=()=>{};return Engine.s.res.water/localStorage.vf/3600});ok(Math.abs(q-8*.575)<.1,'røykeriet teller for fravær: '+q.toFixed(2)+' t full fart');
 ok(await p.evaluate(()=>{doReset('plains');return Engine.fx.offRate===0&&Engine.fx.goalCost===1}),'rollene nullstilles med runden');

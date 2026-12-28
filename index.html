@@ -756,11 +756,11 @@ Content.arvNodes=[]; Content.arvById={};
 const pcT=v=>(v*100).toFixed(1).replace('.',',');
 Content.roles={
  smokery:[.15,v=>'+'+pcT(v)+' prosentpoeng produksjon mens du er borte',(f,v)=>f.offRate+=v],
- caravan:[.3,v=>'+'+pcT(v)+' % til byggene i forrige tidsalder',(f,v)=>f.near=v],
+ caravan:[.1,v=>'+'+pcT(v)+' % til byggene i forrige tidsalder',(f,v)=>f.near=v],
  oracle:[1,v=>'Hendelser kommer '+pcT(v)+' % raskere, og kan komme igjen',(f,v)=>f.ev=v],
- lodge:[.15,v=>'Monumenter og gjennombrudd −'+pcT(v)+' %',(f,v)=>f.goalCost*=1-v],
- wsschool:[.2,v=>'Verkstedene lager '+pcT(v)+' % mer',(f,v)=>f.ws=v],
- upkeep:[.04,v=>'Hvert nivå gir +'+pcT(v)+' prosentpoeng mer',(f,v)=>f.lvl+=v],
+ lodge:[.05,v=>'Monumenter og gjennombrudd −'+pcT(v)+' %',(f,v)=>f.goalCost*=1-v],
+ wsschool:[.05,v=>'Verkstedene lager '+pcT(v)+' % mer',(f,v)=>f.ws=v],
+ upkeep:[.01,v=>'Hvert nivå gir +'+pcT(v)+' prosentpoeng mer',(f,v)=>f.lvl+=v],
  archive:[1,v=>'Midlertidige bonuser varer '+pcT(v)+' % lenger',(f,v)=>f.buff=v],
  seedbank:[.15,v=>'+'+pcT(v)+' % Arv når runden er slutt',(f,v)=>f.arvGain*=1+v]};
 Content.roleV=(id,n)=>Content.roles[id][0]*n/(n+12);

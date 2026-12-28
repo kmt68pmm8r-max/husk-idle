@@ -16,7 +16,7 @@
    - Gjenstår: «mens du var borte».
 5. **v0.21 (ferdig): hendelser med valg** (`VAL`, `s.valEv`). De venter på svar og straffer aldri fravær.
    **v0.22:** rettelser. Følget (`Content.fol`) ligger i `calcFx`, og midlertidige bonuser er ikke med i lagret fart.
-   **v0.23 (ferdig): bygg med egen rolle og Varden.** `Content.roles` har grense, tekst og virkning, og virkningen er grense × n/(n+12). De har `prod:{}` og `role:1`, ingen nivåer, og automatisk kjøp hopper over dem. Mål med testspilleren: høyst 10 % kortere tid per tidsalder. Varden (`s.varde`, `s.vardeR`, `Content.vardeN`) får én stein per hovedmonument og nullstilles aldri.
+   **v0.23 (ferdig): bygg med egen rolle og Varden.** `Content.roles` har grense, tekst og virkning, og virkningen er grense × n/(n+12). De har `prod:{}` og `role:1`, ingen nivåer, og automatisk kjøp hopper over dem. Mål med testspilleren: ca. 10 % kortere tid per tidsalder. Bonusene legger seg oppå hverandre: med grensene 100/20/50/4 % gikk Industri 23 % raskere eller mer. Målingen svinger ca. 7 % av seg selv, så mål alle åtte tidsaldrene og sammenlign med flere kjøringer uten bonus. Varden (`s.varde`, `s.vardeR`, `Content.vardeN`) får én stein per hovedmonument og nullstilles aldri.
    Resten av innholdet: Eieren vil ha alt dette: hendelser med valg, flere terreng, flere bygg og monumenter, og en ny tidsalder etter Romalder.
 6. **Tempo i starten (justert i v0.21).** Eierens lagring: Steinalder 12 min, Bronsealder 18 min, altså ca. 20 % raskere enn boten, og det føltes litt for fort. Boten bruker nå ca. 22, 35, 53, 97 og 194 min på de fem første. Første bygg må alltid ha råd fra start (13 bær).
 
