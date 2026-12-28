@@ -62,7 +62,7 @@ button:not(:disabled):active{transform:scale(.96)}button{transition:transform .0
 :is(#blds,#monbox) .card.goal{display:block;min-height:0;padding:10px}:is(#blds,#monbox) .card.goal .top{display:flex;flex-direction:row;justify-content:space-between;align-items:baseline;gap:8px}:is(#blds,#monbox) .card.goal .top>*{white-space:normal}.goalbox{margin-bottom:6px}
 .pips{display:flex;gap:4px;margin:6px 0 4px}.pips i{flex:1;height:6px;border-radius:3px;background:var(--line)}.pips i.on{background:var(--ac,var(--acc))}
 :is(#blds,#monbox) .card.goal.gdone{padding:5px 10px;opacity:.75}.card.goal.gdone .gd,.card.goal.gdone .c,.card.goal.gdone .go,.card.goal.gdone .pips{display:none}.card.goal.gdone .st{color:var(--ac)}
-#nodes .card.owned{opacity:.7;padding:6px 10px}
+
 #scene .hk-rain{animation:hk-rain .5s linear infinite}@keyframes hk-rain{from{transform:translate(0,0)}to{transform:translate(-12px,40px)}}
 #scene .hk-snow{animation:hk-snow 6s linear infinite}@keyframes hk-snow{from{transform:translate(0,0)}to{transform:translate(-14px,130px)}}
 #scene .hk-fall{animation:hk-fall 1.4s ease-in infinite}@keyframes hk-fall{from{transform:translate(0,0)}to{transform:translate(4px,120px)}}
@@ -97,9 +97,7 @@ body{background:var(--bg)!important}
 
 #blds .bar i{background:var(--ac,var(--acc));transition:width .45s ease}
 .ageh{position:relative;overflow:hidden;border-radius:10px 10px 0 0;padding:8px 10px;background:linear-gradient(90deg,color-mix(in srgb,currentColor 18%,transparent),transparent 85%)}.ageh .banmot{position:absolute;right:58px;bottom:-6px;width:50px;height:50px;opacity:.22}
-.tree{display:flex;flex-direction:column;gap:12px}.branch{position:relative;padding-left:20px}.branch::before{content:'';position:absolute;left:7px;top:14px;bottom:14px;width:2px;background:color-mix(in srgb,var(--acc) 50%,var(--line));border-radius:1px}
-.tn{position:relative;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin:5px 0}.tn .dot{position:absolute;left:-19px;top:50%;margin-top:-7px;width:14px;height:14px;border-radius:50%;border:2px solid var(--acc);background:var(--bg);box-sizing:border-box}
-.tn.own .dot{background:var(--acc)}.tn.own{opacity:.78}.tn.av{box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent)}.tnb{flex:1;min-width:0;display:flex;flex-direction:column}.tnb .sub{font-size:12px}.tn button{white-space:nowrap}.tn .tk{white-space:nowrap}
+
 .tprev{border-radius:10px;overflow:hidden;margin-top:14px;line-height:0}.tprev svg{width:100%;height:auto;display:block}
 @media(prefers-reduced-motion:reduce){.hk-fly,.hk-film{display:none!important}}
 #sysmenu{position:fixed;inset:0;z-index:18;background:rgba(0,0,0,.55);display:none;overflow:auto;padding:16px}#sysmenu.on{display:block}
@@ -162,25 +160,26 @@ body{background:var(--bg)!important}
 .goalbox.folded{display:none}
 /* Arv */
 #arvsum .bons{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}#arvsum .bons span{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
-#arvtree{position:fixed;inset:0;z-index:44;background:radial-gradient(circle at 50% 50%,#2a2218,#0f0c09 70%);color:#efe6d6;display:none;flex-direction:column}#arvtree.on{display:flex}
+#arvtree{position:fixed;inset:0;z-index:44;background:radial-gradient(circle at 50% 88%,#38261a,#15100c 62%);color:#efe6d6;display:none;flex-direction:column}#arvtree.on{display:flex}#arvtree .sub{color:#b8ab98;font-size:13px}
 body.noscroll{overflow:hidden}
-.ath{display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:rgba(0,0,0,.35)}.ath b{font-size:17px}.ath #atarv{margin-left:auto;color:#f0c060;font-weight:700}.ath button{background:#3a3028;color:#efe6d6;border-color:#5a4c3c}
-#atv{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab}#atw{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
-.als{position:absolute;pointer-events:none;overflow:visible}.al{stroke-width:3;opacity:.35}.al.hub{stroke-width:5;opacity:.25}.al.lit{opacity:.95;stroke-width:4}.al.dim{opacity:.15;stroke-dasharray:4 6}
-.al.flow{opacity:.95;stroke-dasharray:14 10;animation:hk-flow .9s linear 3}.an.lock{border-color:#6a5e50;border-style:dashed;opacity:.7;width:26px;height:26px;margin:-13px 0 0 -13px;font-size:11px;background:#1a1510}.an.grp{width:40px;height:40px;margin:-20px 0 0 -20px;font-size:18px}
-#atw.mv .anl{visibility:hidden}#atw{will-change:transform}
-.agl{max-height:46vh;overflow:auto;margin-top:8px}.agr{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #4a3e32}.agr>span{flex:1;min-width:0}.agr b{font-size:13px}.agr i{font-style:normal;color:#9ac07a}.agr.lock{opacity:.6}.agr button{white-space:nowrap}@keyframes hk-flow{to{stroke-dashoffset:-48}}
-.acore{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#5a3a18,#2a1c10);box-shadow:0 0 40px 10px rgba(240,170,60,.35)}
-.abr{position:absolute;transform:translate(-50%,-50%);font:600 15px Georgia,serif;white-space:nowrap;text-shadow:0 2px 6px #000;pointer-events:none}
-.an{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid var(--c);background:#1a1510;color:#fff;padding:0;font-size:14px;font-weight:700;line-height:1}
-.an.ks{width:46px;height:46px;margin:-23px 0 0 -23px;border-width:4px;border-style:double}
-.an.own{background:var(--c)}
-.an.can{background:color-mix(in srgb,var(--c) 30%,#1a1510)}.an.can::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:3px solid var(--c);opacity:0;animation:hk-ring 1.6s ease-out infinite}@keyframes hk-ring{0%{opacity:.8;transform:scale(.7)}100%{opacity:0;transform:scale(1.15)}}
-.an.av{opacity:.85}.an.sh{border-color:#5a5046;border-style:dashed;opacity:.45;width:22px;height:22px;margin:-11px 0 0 -11px}
-.anl{position:absolute;transform:translateX(-50%);font-size:10px;line-height:1.15;text-align:center;white-space:normal;width:90px;color:#d8ccb8;pointer-events:none;text-shadow:0 1px 3px #000;overflow:hidden;max-height:24px}
-#atcard{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:480px;margin:0 auto;background:#2a2219;border:1px solid #5a4c3c;border-radius:14px;padding:12px 14px;display:none;box-shadow:0 8px 30px rgba(0,0,0,.5)}#atcard.on{display:block;animation:hk-up .2s ease}
-#atcard b{font-size:16px}#atcard p{margin:6px 0 10px;color:#d8ccb8}#atcard .acb{font-size:11px;text-transform:uppercase;letter-spacing:.06em}#atcard .sub{color:#a89a88}
-.athint{position:absolute;top:calc(56px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;color:#8a7f70;font-size:11px;pointer-events:none}
+#arvtree button{min-height:44px;background:#33281e;color:#efe6d6;border:1px solid #55463a;border-radius:12px;font-size:15px}#arvtree button:disabled{opacity:1;color:#a89a88;background:none}#arvtree button:focus-visible,#asok:focus-visible{outline:2px solid #f2c15a;outline-offset:2px}
+.ath{display:flex;align-items:center;gap:10px;padding:10px 14px 6px;padding-top:calc(10px + env(safe-area-inset-top,0px))}.ath b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#atarv{margin-left:auto;color:#f2c15a;font-weight:700;white-space:nowrap}
+.atl{display:flex;gap:8px;padding:4px 14px 8px}#asok{flex:1;min-width:0;height:44px;box-sizing:border-box;font-family:inherit;font-size:16px;padding:0 12px;border-radius:12px;border:1px solid #55463a;background:#1d1610;color:#efe6d6}#asok::placeholder{color:#a89a88}#arvtree #arad{white-space:nowrap}#arvtree #arad.on{background:#f2c15a;border-color:#f2c15a;color:#241a10}
+#abody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:4px 14px 16px;display:flex;flex-direction:column}#abody>*{flex:none;width:100%;max-width:560px;margin-left:auto;margin-right:auto;box-sizing:border-box}#abody h3{font-size:15px;margin:18px 0 6px;margin-inline:auto}#abody>p{margin:0 auto 8px}
+#abody>.tre{position:relative;aspect-ratio:360/560;max-width:430px;margin:auto}.tre svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#arvtree .tb{position:absolute;transform:translateX(-50%);width:31%;min-height:44px;border:0;background:none;padding:0;display:block;border-radius:16px}.tl{display:inline-block;font-size:14px;font-weight:600;line-height:1.2;padding:2px 7px;border-radius:9px;background:rgba(21,16,12,.82);color:color-mix(in srgb,var(--c) 45%,#fff)}.tl i{font-style:normal;font-weight:400;font-size:13px;color:#cfc3b2;white-space:nowrap}.tb.glo .tl{box-shadow:0 0 0 1px var(--c)}
+.ar{display:flex;align-items:stretch;gap:8px;margin:0 0 8px;background:#261d15;border-radius:14px;border-left:4px solid var(--c)}#arvtree .arb{flex:1;min-width:0;text-align:left;background:none;border:0;padding:10px 4px 10px 12px;font-weight:400}.arb b{font-size:16px}.ard{display:block;font-size:14px;line-height:1.35;color:#d8ccb8;margin-top:1px}
+.pr{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}.pr i{width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1.5px solid color-mix(in srgb,var(--c) 65%,#fff);opacity:.55}.pr i.on{background:color-mix(in srgb,var(--c) 80%,#fff);opacity:1}.pr i.mal{border-color:#f2c15a;background:#f2c15a;opacity:1}
+.alk{display:flex;align-items:center;gap:6px;font-size:13px;color:#b8ab98;margin-top:6px}.alk .lk{width:14px;height:14px;flex:none}
+#arvtree .ak{align-self:center;flex:none;min-width:58px;margin-right:10px;background:color-mix(in srgb,var(--c,#c9a227) 55%,#fff);border-color:transparent;color:#1a130c;font-weight:700}#arvtree .ak:disabled{border:1px dashed #6a5a4a}#arvtree .ak.bred{width:100%;margin:4px 0 2px;background:#f2c15a}#arvtree .ak.bred:disabled{background:none}.aok{align-self:center;width:58px;margin-right:10px;text-align:center;color:#a9cf8a;font-size:18px}
+#arvtree .agh{display:flex;align-items:center;gap:8px;text-align:left;margin:4px auto 8px;padding:10px 12px;background:#2f241a}.agh b{font-size:15px;flex:1}.agh .sub{text-align:right}.agh i{font-style:normal}
+.avv{margin-bottom:12px}.avv .ar{margin:0}.ael{display:block;text-align:center;font-size:13px;color:#b8ab98;padding:3px}
+.abot{padding:0 14px calc(10px + env(safe-area-inset-bottom,0px));background:#1b140e;border-top:1px solid #3a2e24}.abot>*{max-width:560px;margin:0 auto}#agoal{padding-top:8px}#abk{display:flex;gap:8px;padding-top:10px}#abk button:first-child{flex:1}#arvtree #abk .ja{background:#f2c15a;border-color:#f2c15a;color:#241a10;font-weight:700}
+.agt{display:flex;gap:8px;align-items:center}.agt .agn,#arvtree .agt .agn{flex:1;min-width:0;min-height:44px;text-align:left;background:none;border:0;padding:0;color:inherit}.agn .sub{margin-right:8px}.agt .agf{min-height:44px}.agb{height:6px;border-radius:3px;background:color-mix(in srgb,currentColor 18%,transparent);overflow:hidden;margin:2px 0 5px}.agb i{display:block;height:100%;border-radius:3px;background:#d99a2b}.agm{margin-top:10px;padding-top:6px;border-top:1px solid var(--line)}
+#atcard{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:560px;max-height:78%;margin:0 auto;background:#2a2018;border:1px solid #5a4c3c;border-radius:18px;padding:12px 14px;display:none;flex-direction:column;box-sizing:border-box;box-shadow:0 8px 40px rgba(0,0,0,.6)}#atcard.on{display:flex}#atcard>*{flex:none}#atcard p{margin:6px 0 8px}
+.act{display:flex;align-items:center;gap:10px}.act>span{flex:1;min-width:0}.act b{display:block;font-size:18px}.adiff{background:#1d1610;border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:14px}.adiff div{display:flex;justify-content:space-between;gap:12px;padding:2px 0}.adiff b{color:#f2c15a}
+#atcard>.agl{flex:0 1 auto;min-height:60px;overflow:auto;overscroll-behavior:contain;margin-top:8px}.agr{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #43362a}.agr>span{flex:1;min-width:0}.agr b,.agr .sub{display:block}.agr b{font-size:15px}.agr i{font-style:normal;color:#a9cf8a;width:44px;text-align:center}#arvtree .agr button{flex:none;font-size:14px}#arvtree .agr button.on{border-color:#f2c15a;color:#f2c15a}
+@media(max-width:350px){.tl{font-size:13px;padding:2px 4px}#arvtree .ath{gap:6px}#atb span{display:none}#arvtree .ath button{padding:0 11px}.pr{gap:3px}.pr i{width:8px;height:8px}}
 /* overgangsvindu */
 .hk-ep2{justify-content:flex-start;padding-top:calc(24px + env(safe-area-inset-top,0px));overflow:auto}
 .ep-scene{width:100%;max-width:560px;aspect-ratio:400/120;border-radius:14px;overflow:hidden;background:#1a1510;box-shadow:0 8px 30px rgba(0,0,0,.5);margin-bottom:18px;flex:none}
@@ -318,7 +317,7 @@ h2{font-size:15px;margin:24px 0 8px}#mb h4,#rcard h4,#quests .qh,.cat{font-size:
   <section class="tab" data-t="mon"><h2>Monumenter</h2><div id="monrow"></div><div id="xhost"></div><div id="monbox"></div><div id="quests"></div></section>
   <section class="tab" data-t="arv">
   <div id="goals" style="display:none"></div>
-  <div id="arvbox" style="display:none"><h2 id="arvh" style="cursor:pointer;user-select:none">Arv <span id="arvfold" style="float:right;text-transform:none;letter-spacing:0"></span></h2><div class="card"><div id="arvinfo"></div><div class="row" style="margin-top:6px"><button class="p" id="goUnder"></button></div></div><div id="arvmore"><div id="autoset"></div><div class="row" id="tabs" style="margin:8px 0"></div><div id="nodes"></div></div></div></section>
+  <div id="arvbox" style="display:none"><h2 id="arvh" style="cursor:pointer;user-select:none">Arv <span id="arvfold" style="float:right;text-transform:none;letter-spacing:0"></span></h2><div class="card"><div id="arvinfo"></div><div class="row" style="margin-top:6px"><button class="p" id="goUnder"></button></div></div><div id="arvmore"><div id="autoset"></div></div></div></section>
   <section class="tab" data-t="kron"><div id="kapbox"></div><h2>Fortellingen</h2><div id="log"></div></section>
   <section class="tab" data-t="mer"><div id="sysmenu"><div class="smb"><div class="smh"><b style="font-size:17px">Innstillinger</b><button id="smx">Lukk</button></div><h2>System</h2><div class="row"><button id="testm">Testmodus</button><button id="save">Lagre</button><button id="export">Eksporter</button><button id="import">Importer</button><button id="reset">Nullstill</button><button id="sndb">Lyd: av</button><button id="vibb">Vibrasjon: av</button></div>
 <div class="sub" id="stat" style="margin-top:8px"></div>
@@ -728,6 +727,8 @@ Content.eggs.forEach(x=>{ Content.story['egg_'+x.id]=x.t; });
 
 /* ===== Arv-treet (generert, 200+ noder) ===== */
 Content.arvNodes=[]; Content.arvById={};
+// mr på en node er en bolk. Tallet her er hvor mye Arv du må ha tjent totalt før bolken åpnes.
+Content.arvAt={1:20,3:60,7:250,12:500,15:800,20:1200,30:2500,40:4500,45:6000,60:12000,80:25000};
 (function(){ const L=Content.arvNodes, R=x=>Math.max(1,Math.round(x));
  const nice=x=>{ if(x<20) return Math.max(1,Math.round(x)); const e=Math.pow(10,Math.floor(Math.log10(x))-1); return Math.round(x/e)*e; };
  const N=(id,br,name,desc,cost,req,mr,fx,ex)=>{ const n={id,br,name,desc,cost:nice(cost),req:req||null,mr:mr||0,fx,ex:ex||null}; L.push(n); Content.arvById[id]=n; return id; };
@@ -780,7 +781,7 @@ Content.arvNodes=[]; Content.arvById={};
  let q2=null; mn.forEach((nm,i)=>{ q2=N('mp'+i,'mon','Pilegrimsvei '+rom[i],'Arv ved nullstilling +5 %',[10,40,160,600,2400,8000,25000,80000][i],q2,[7,7,15,15,30,30,45,60][i],f=>f.arvGain*=1.05); });
  let q3=null; [5,20,80,300,1200,5000].forEach((c,i)=>{ q3=N('mc'+i,'mon','Billigere byggverk '+rom[i],'Monumenter og gjennombrudd koster 8 % mindre',c,q3,[3,7,15,30,45,60][i],f=>f.goalCost*=0.92); });
  let q4=null; [8,30,100,400,1500,6000,20000,70000].forEach((c,i)=>{ q4=N('mv'+i,'mon','Samlet kunnskap '+rom[i],'+10 % verdier (rikdom, kunnskap, energi, data)',c,q4,[0,3,7,15,30,45,60,60][i],f=>f.cat.Verdier=(f.cat.Verdier||1)*1.1); });
- // --- Mysterier (først fra 60 nullstillinger) ---
+ // --- Mysterier ---
  [['Ekko','Arv ved nullstilling ×1,2',20000,f=>f.arvGain*=1.2],['Tidsloop','Spillet går ×1,25 raskere',30000,f=>f.speed*=1.25],['Gamle ruiner','Start hver runde med mye ekstra tre og stein',40000,f=>{f.start.wood=(f.start.wood||0)+1e6;f.start.stone=(f.start.stone||0)+1e6;}],
   ['Dobbeltsyn','All produksjon ×1,5',60000,f=>f.prod*=1.5],['Tidsbrønn','Offline-tak +24 t',80000,f=>f.offCap+=24],['Kosmisk arv','Arv ved nullstilling ×1,3',120000,f=>f.arvGain*=1.3],
   ['Gjenfødelse','All produksjon ×2',200000,f=>f.prod*=2],['Evighetsmotor','Milepælbonuser +50 % sterkere',300000,f=>f.ms+=0.5],['Arvingene','Arv ved nullstilling ×1,5',500000,f=>f.arvGain*=1.5],
@@ -930,7 +931,8 @@ const Engine = {
     catch(e){ this.s=this.fresh(); return false; } },
   offline(){ const sec=Math.min((Date.now()-this.s.t)/1000,this.OFFLINE.capSec+this.fx.offCap*3600); if(sec<30) return null; if(this.s.sti) this.s.sti=Math.max(0,this.s.sti-sec/1200);
     const r=this.s.rt||this.rates(), gain={}; for(const k in r){ gain[k]=(r[k]||0)*sec*Math.min(1,this.OFFLINE.rate+this.fx.offRate); this.s.res[k]=Math.max(0,(this.s.res[k]||0)+gain[k]); } return {sec,gain}; },
-  migrate(){ const s=this.s; if(!s) return; if(s.pAll==null) s.pAll=s.played||0; if(s.cAll==null) s.cAll=s.clicks||0;
+  arvEver(){ return (this.s.arvBase||0)+(this.s.arvTotal||0); },
+  migrate(){ const s=this.s; if(!s) return; if(s.arvBase==null) s.arvBase=Math.max(0,...Object.keys(Content.arvAt).filter(k=>k<=(s.resets||0)).map(k=>Content.arvAt[k]-(s.arvTotal||0))); // før v0.27 åpnet nullstillinger bolkene if(s.pAll==null) s.pAll=s.played||0; if(s.cAll==null) s.cAll=s.clicks||0;
     if(s.age==='space'&&s.done.includes('tech_space')){ s.age='still'; (s.ageAt=s.ageAt||{}).still=s.runT||0; }
     for(const k in Content.resources) if(typeof s.res[k]!=='number'||!isFinite(s.res[k])) s.res[k]=0;
     const R=Content.removedNodes||{}; s.nodes=(s.nodes||[]).filter(id=>{ if(Content.arvById[id]) return true; if(R[id]){ s.arv+=R[id]; } return false; });
@@ -1315,7 +1317,6 @@ function mFill(g,d,done){ const i=Engine.stageInfo(g), s=Engine.s, T=Engine.terr
   d.querySelector('.gn').innerHTML=aico(g.age,18)+Engine.mName(g);
   d.querySelector('.gd').innerHTML=(done?(Content.story['g_'+g.id+'_'+s.terrain]||''):'<i>'+i.st.text+'</i>')+'<br>Bonus: +'+pc+' % produksjon totalt ('+Math.round(k/n*100)+' % åpnet). '+(mp.d?'Terrengbonus: '+mp.d+' per ferdig monument.':'');
   d.querySelector('.st').textContent=done?'Fullført':'Trinn '+k+' av '+n; const pp=d.querySelector('.pips'); if(pp) pp.innerHTML=Array.from({length:n},(_,x)=>'<i class="'+(x<k?'on':'')+'"></i>').join(''); d.querySelector('.go').textContent='Bygg trinn '+(k+1); }
-let arvTab='auto'; const BR=[['auto','Automasjon'],['prod','Produksjon'],['time','Tid'],['terr','Terreng'],['mon','Monumenter'],['myst','Mysterier'],['last','Det siste ordet']];
 /* ===== Pakke: utjevning, ekstra monumenter, Det siste ordet, Ruinene, klovnerunden ===== */
 (function(){
  // Utjevning av kostnader fra Middelalder og oppover (gjennombrudd halveres i tillegg)
@@ -1367,21 +1368,16 @@ let arvTab='auto'; const BR=[['auto','Automasjon'],['prod','Produksjon'],['time'
  Content.eggs.splice(Content.eggs.length-1,0,ce); Content.story.egg_clown=ce.t;
 })();
 
-function nodeVisible(n){ const s=Engine.s; if(s.nodes.includes(n.id)) return false; if(n.fin&&(s.fin||0)<n.fin&&!s.test) return false; if(n.req&&!s.nodes.includes(n.req)) return false; if(n.ex&&s.nodes.includes(n.ex)) return false; if(n.mr>s.resets&&!s.test) return false; return true; }
+function nodeVisible(n){ const s=Engine.s; if(s.nodes.includes(n.id)) return false; if(n.fin&&(s.fin||0)<n.fin&&!s.test) return false; if(n.req&&!s.nodes.includes(n.req)) return false; if(n.ex&&s.nodes.includes(n.ex)) return false; if((Content.arvAt[n.mr]||0)>Engine.arvEver()&&!s.test) return false; return true; }
 function renderAuto(){ const f=Engine.fx, s=Engine.s, a=s.auto=s.auto||{}, it=[];
   if(f.autoBuy) it.push(['buy','Auto-kjøp (hvert '+f.autoInt.toFixed(1)+' s)']); if(f.autoUp) it.push(['up','Auto-nivå']); if(f.autoGoal) it.push(['goal',f.autoGoal>1?'Auto-monument og tidsalder':'Auto-monument']);
   let h=it.map(([k,l])=>'<button data-a="'+k+'" class="'+(a[k]!==false?'p':'')+'">'+l+': '+(a[k]!==false?'på':'av')+'</button>').join('');
   if(f.autoReset) h+='<button data-a="reset">Auto-reset: '+(s.arAt?'ved '+s.arAt+' Arv':'av')+'</button>'+(f.autoRot?' <span class="sub">roterer terreng</span>':'');
   $('#autoset').innerHTML=h?'<h2>Automasjon</h2><div class="row">'+h+'</div>':''; }
-function renderNodes(){ const s=Engine.s; $('#tabs').innerHTML=BR.filter(([k])=>k!=='last'||(s.fin||0)>=1||s.test).map(([k,l])=>'<button data-tab="'+k+'" class="'+(k===arvTab?'p':'')+'">'+l+'</button>').join('');
-  const all=Content.arvNodes.filter(n=>n.br===arvTab), L=all.filter(nodeVisible).sort((a,b)=>a.cost-b.cost), own=all.filter(n=>s.nodes.includes(n.id)).length;
-  $('#nodes').innerHTML='<div class="sub" style="margin:6px 0">'+own+' av '+all.length+' kjøpt · '+(all.length-own-L.length)+' skjult (åpnes av nullstillinger og forgjengere)</div>'+L.slice(0,40).map(n=>'<div class="card"><div class="top"><b>'+n.name+'</b><span class="sub">'+n.desc+'</span></div><button id="nb_'+n.id+'" data-n="'+n.id+'" style="margin-top:6px"></button>'+(n.mr>0?' <span class="sub">Krever '+n.mr+' nullstillinger</span>':'')+'</div>').join('');
-  renderAuto(); }
+function renderNodes(){} // settes av Arv-treet lenger ned
 renderNodes(); Engine.on('pulse',m=>toast(m));
 function autoReset(){ const s=Engine.s, f=Engine.fx; if(!f.autoReset||!s.arAt||!Engine.canReset()||Engine.arvGain()<s.arAt) return; let t=s.terrain; if(f.autoRot){ const u=f.unl; t=u[(u.indexOf(t)+1)%u.length]; } doReset(t); }
-$('#tabs').onclick=e=>{ if(e.target.dataset.tab){ arvTab=e.target.dataset.tab; renderNodes(); } };
 $('#autoset').onclick=e=>{ const k=e.target.dataset.a, s=Engine.s; if(!k) return; if(k==='reset'){ const L=[0,25,50,100,250,500,1000,2500,5000,10000]; s.arAt=L[(L.indexOf(s.arAt)+1)%L.length]; } else { s.auto=s.auto||{}; s.auto[k]=(s.auto[k]===false); } renderAuto(); };
-$('#nodes').onclick=e=>{ const s=Engine.s, n=Content.arvById[e.target.dataset.n]; if(n&&nodeVisible(n)&&s.arv>=n.cost){ s.arv-=n.cost; s.nodes.push(n.id); renderNodes(); update(); Engine.save(); } };
 
 $('#goUnder').onclick=()=>startReset();
 const BTNK=['__never'];
@@ -1432,6 +1428,7 @@ Engine.on('stage',d=>{ const g=Content.goals[d.id]; if(g&&!g.m2&&d.k===2) tell('
 
 /* ===== Versjonsliste ===== */
 Content.versions=[
+ {v:'0.27',n:'Nytt Arv-tre',l:['Arv-treet er tegnet på nytt: et tre som vokser fra bålet og får et blad for hver oppgradering. Trykk på en gren for å åpne den. Alt du har kjøpt, er med.','Søk i oppgraderingene, vis bare det du har råd til, eller kjøp flere på én gang. Du ser hva du har før og etter hvert kjøp.','Sett en oppgradering som mål og spar mot den.','Oppgraderingene åpnes nå av hvor mye Arv du har tjent, ikke av antall nullstillinger.']},
  {v:'0.26',n:'Stillhetens tid',l:['En ny tidsalder etter Romalder, med åtte nye bygg, verksted, Vokterhus, to monumenter og egne tekster. Du får belønningen for Romalderen som før, også om du ikke går videre.','Slukk stjernene: hver stjerne er en tidsalder. Lyset styrker alt som er igjen, men tidsalderen du slukker, blir svakere.','Fullfører du Stillhetens tid, får du +60 Arv til.']},
  {v:'0.25',n:'Fire nye terreng',l:['Myrland for deg som er mye borte, Jungel der klikk rydder stier, Terrasseland der du vil ha litt av alt, og Stormland der været bestemmer.','Hvert terreng har egne monumenter, tre egne bygg, to naturhendelser og egne tekster. De åpnes i Arv-treet.','Slette er vanskeligere: bonusen for mange bygg vokser halvparten så fort etter +40 %. Starten går omtrent som før, men resten av runden tar lengre tid.','Naturhendelser viser nå den virkelige styrken der monumentene gjør dem større.']},
  {v:'0.24',n:'Riktig Arv',l:['Fire oppdrag om beste tid gjorde at Arv ved nullstilling sto som «NaN». Nå viser knappen riktig tall, og oppdrag du alt har fullført, teller med.']},
@@ -1551,7 +1548,6 @@ C.evDesc=function(e){ const m=Engine.evEff(e), P=[], f=x=>'×'+String(Math.round
 // --- Arv: Værtegn ---
 [['wx1','Værtegn','Ser hva en naturhendelse gjør, mens den pågår',10,null,1],['wx2','Tidevannsleser','Ser omtrent hvor lenge hendelsen varer',50,'wx1',3],['wx3','Forvarsel','Varsel 30 sekunder før en hendelse',250,'wx2',7],['wx4','Spåmann','Ser hvilken hendelse som kommer neste gang',1200,'wx3',15]]
  .forEach(([id,name,desc,cost,req,mr],i)=>{ const n={id,br:'wx',name,desc,cost,req,mr,fx:f=>{ f.wx=Math.max(f.wx||0,i+1); },ex:null}; C.arvNodes.push(n); C.arvById[id]=n; });
-BR.splice(BR.findIndex(x=>x[0]==='myst'),0,['wx','Værtegn']);
 C.removedNodes={}; // id -> Arv som gis tilbake hvis en node fjernes i en senere versjon
 })();
 
@@ -1568,11 +1564,6 @@ $('#monrow')&&($('#monrow').onclick=e=>{ const t=e.target.closest('[data-m]'); i
   const n=g.stages?g.stages.length:1, k=s.done.includes(g.id)?n:((s.stg||{})[g.id]||0), pc=Math.round(((g.mod||{}).global||1)*100-100+Engine.fx.mon*100);
   toast(Engine.mName(g)+' ('+A.name+(g.m2?', ekstra':'')+'): '+(k>=n?'ferdig':'trinn '+k+' av '+n)+'. Bonus når ferdig: +'+pc+' % produksjon.',5000); });
 // Arv-visning
-function renderNodes(){ const s=Engine.s; $('#tabs').innerHTML=BR.filter(([k])=>k!=='last'||(s.fin||0)>=1||s.test).map(([k,l])=>'<button data-tab="'+k+'" class="'+(k===arvTab?'p':'')+'">'+l+'</button>').join('');
-  const all=Content.arvNodes.filter(n=>n.br===arvTab), L=all.filter(nodeVisible).sort((a,b)=>a.cost-b.cost), O=all.filter(n=>s.nodes.includes(n.id));
-  const card=(n,own)=>'<div class="card'+(own?' owned':'')+'"><div class="top"><b>'+(own?'✓ ':'')+n.name+'</b><span class="sub">'+n.desc+'</span></div>'+(own?'':'<button id="nb_'+n.id+'" data-n="'+n.id+'" style="margin-top:6px"></button>')+'</div>';
-  $('#nodes').innerHTML='<div class="sub" style="margin:6px 0">'+(L.length?L.length+' tilgjengelig':'Ingenting nytt å kjøpe her ennå')+(O.length?' · '+O.length+' kjøpt':'')+'</div>'+L.slice(0,40).map(n=>card(n,0)).join('')+(O.length?'<div class="sub" style="margin:10px 0 4px">Kjøpt</div>'+O.map(n=>card(n,1)).join(''):'');
-  renderAuto(); }
 $('#arvh')&&($('#arvh').onclick=()=>{ const s=Engine.s; s.arvFold=!s.arvFold; update(); });
 // Lagringsfiler
 let DL=null; try{ if(window.claude&&claude.use) claude.use('downloads').then(x=>{ DL=x; },()=>{}); }catch(e){}
@@ -1674,15 +1665,6 @@ window.renderBg=function(){ const s=Engine.s; if(!s) return; let el=$('#bgsky');
   const sharp=s.terrain==='mountain'||s.terrain==='arctic'||s.terrain==='volcano'; const P=el.querySelectorAll('.bghills path');
   P[0].setAttribute('d',sharp?'M0,60 L0,34 L50,12 L95,36 L150,6 L210,38 L260,14 L320,40 L370,18 L400,30 L400,60Z':'M0,60 L0,36 C60,20 110,40 170,28 S290,14 340,30 S390,34 400,30 L400,60Z'); P[0].setAttribute('fill',G);
   P[1].setAttribute('d','M0,60 L0,46 C70,38 130,52 200,44 S330,36 400,46 L400,60Z'); P[1].setAttribute('fill',G); };
-// --- Arv som tre ---
-window.renderNodes=function(){ const s=Engine.s; $('#tabs').innerHTML=BR.filter(([k])=>k!=='last'||(s.fin||0)>=1||s.test).map(([k,l])=>'<button data-tab="'+k+'" class="'+(k===arvTab?'p':'')+'">'+l+'</button>').join('');
-  const all=Content.arvNodes.filter(n=>n.br===arvTab), ids=new Set(all.map(n=>n.id)), kids={}; all.forEach(n=>{ if(n.req&&ids.has(n.req)) (kids[n.req]=kids[n.req]||[]).push(n); });
-  const roots=all.filter(n=>!n.req||!ids.has(n.req)), own=n=>s.nodes.includes(n.id), vis=n=>own(n)||nodeVisible(n); let nAv=0, nOwn=0;
-  const chain=r=>{ const L=[]; let cur=[r]; while(cur.length){ const n=cur[0]; L.push(n); cur=kids[n.id]||[]; } return L; };
-  const branches=roots.map(r=>chain(r).filter(vis)).filter(L=>L.length);
-  const html=branches.map(L=>'<div class="branch">'+L.map(n=>{ const o=own(n); o?nOwn++:nAv++; return '<div class="tn'+(o?' own':' av')+'"><span class="dot"></span><div class="tnb"><b>'+n.name+'</b><span class="sub">'+n.desc+'</span></div>'+(o?'<span class="sub tk">Kjøpt</span>':'<button id="nb_'+n.id+'" data-n="'+n.id+'"></button>')+'</div>'; }).join('')+'</div>').join('');
-  $('#nodes').innerHTML='<div class="sub" style="margin:6px 0">'+(nAv?nAv+' tilgjengelig':'Ingenting nytt å kjøpe her ennå')+(nOwn?' · '+nOwn+' kjøpt':'')+'</div><div class="tree">'+html+'</div>';
-  renderAuto(); };
 // --- banner for tidsaldrene ---
 window.ageHead=function(h,a){ const s=Engine.s, f=!!(s.fold&&s.fold[a]), A=Content.ages[a]; h.innerHTML=aico(a,26)+'<b style="color:var(--ink)">'+A.name+'</b><svg class="banmot" viewBox="-26 -50 52 52" aria-hidden="true"><g fill="currentColor">'+(MONSH[a]||'')+'</g></svg><span class="sub" style="margin-left:auto;position:relative">'+(f?'▸ vis':'▾ skjul')+'</span>'; };
 document.querySelectorAll('.ageh').forEach(h=>ageHead(h,h.dataset.a));
@@ -2164,75 +2146,84 @@ function bonuses(){ const f=E.fx, s=S(), L=[]; const ap=arvPct(s.arvTotal), np=(
   if(f.costG>0) L.push('Prisvekst −'+(f.costG*100).toFixed(1).replace('.',',')+' %'); if(f.wx) L.push('Værtegn nivå '+f.wx);
   const st=Object.keys(f.start||{}); if(st.length) L.push('Startpakke ('+st.length+')'); L.push(f.unl.length+' terreng åpne');
   return L; }
-const vis=n=>window.nodeVisible?nodeVisible(n):false;
-window.renderNodes=function(){ const s=S(); let el=$('#arvsum'); if(!el){ el=document.createElement('div'); el.id='arvsum'; const m=$('#arvmore'); if(m) m.prepend(el); }
-  const av=C.arvNodes.filter(n=>vis(n)), can=av.filter(n=>s.arv>=n.cost).length, nOwn=s.nodes.length;
-  el.innerHTML='<div class="card"><b>Dine bonuser</b><div class="bons">'+bonuses().map(x=>'<span>'+x+'</span>').join('')+'</div>'+
-    '<div class="row" style="margin-top:8px;align-items:center"><button class="p" id="arvopen">Åpne Arv-treet</button><span class="sub">'+nOwn+' kjøpt'+(can?' · <b style="color:var(--ink)">'+can+' du har råd til</b>':av.length?' · '+av.length+' tilgjengelige':'')+'</span></div></div>';
-  $('#arvopen').onclick=openTree; if(window.renderAuto) renderAuto(); if(tOpen) drawTree(); };
-// --- treet ---
-let tOpen=false, V=null, P=new Map(), lastBuy=null;
-// grupper: mange korte røtter samles i én node med liste
-const GRP=[[/-kunst$/,'Ressurskunst'],[/^Mester av /,'Terrengmestere'],[/^Åpne /,'Nye terreng']];
-function groups(){ const N=C.arvNodes, by=C.arvById, G={}; N.forEach(n=>{ if(n.req&&by[n.req]) return; const g=GRP.find(([re])=>re.test(n.name)); if(!g) return; const id='g_'+n.br+'_'+g[1]; (G[id]=G[id]||{id,br:n.br,name:g[1],roots:[],all:[]}).roots.push(n); });
-  const kids={}; N.forEach(n=>{ if(n.req&&by[n.req]) (kids[n.req]=kids[n.req]||[]).push(n); }); const mem={};
-  Object.values(G).forEach(g=>{ if(g.roots.length<3){ delete G[g.id]; return; } const add=n=>{ g.all.push(n); mem[n.id]=g.id; (kids[n.id]||[]).forEach(add); }; g.roots.forEach(add); });
-  return {G,mem,kids}; }
-let GR=null;
-function layout(){ GR=GR||groups(); const N=C.arvNodes, by=C.arvById, {G,mem,kids}=GR, pos={}, items=[];
-  ORDER.forEach(br=>{ const roots=N.filter(n=>n.br===br&&(!n.req||!by[n.req])&&!mem[n.id]); const gs=Object.values(G).filter(g=>g.br===br);
-    const R=[...roots.filter(n=>!n.name.startsWith('Keystone')),...gs,...roots.filter(n=>n.name.startsWith('Keystone'))]; let slot=0; const loc=[];
-    const walk=(n,d,sl)=>{ loc.push([n.id,d,sl]); (kids[n.id]||[]).filter(k=>k.br===br&&!mem[k.id]).forEach((k,i)=>walk(k,d+1,i===0?sl:++slot)); };
-    R.forEach((r,i)=>{ if(i>0) slot++; if(r.roots) loc.push([r.id,0,slot]); else walk(r,0,slot); });
-    items.push({br,loc,SL:slot+1}); });
-  const TOT=items.reduce((a,x)=>a+x.SL+1.5,0), da=2*Math.PI/TOT, R0=Math.max(240,46*TOT/(2*Math.PI)); let a0=-Math.PI/2;
-  items.forEach(({br,loc,SL})=>{ const mid=a0+(SL+1.5)*da/2; pos['__'+br]={x:Math.cos(mid)*R0*0.55,y:Math.sin(mid)*R0*0.55,a:mid};
-    loc.forEach(([id,d,sl])=>{ const ang=a0+da*(0.75+sl), n=by[id]||G[id], ks=!!(n&&n.name&&n.name.startsWith('Keystone')), r=R0+d*56+(ks?30:0); pos[id]={x:Math.cos(ang)*r,y:Math.sin(ang)*r,ks,grp:!!G[id]}; });
-    a0+=(SL+1.5)*da; });
-  return pos; }
-let POS=null, tSig='';
-const stOf=n=>{ const s=S(), by=C.arvById; if(own(n)) return 'own'; if(n.ex&&s.nodes.includes(n.ex)) return null; if(n.fin&&(s.fin||0)<n.fin&&!s.test) return null; if(vis(n)) return s.arv>=n.cost?'can':'av';
-  const p=n.req&&by[n.req]; if(!p||own(p)||vis(p)) return (n.mr>s.resets&&!s.test)?'lock':'sh'; return null; };
-const gSt=g=>{ const L=g.all.map(stOf); return L.includes('can')?'can':L.includes('av')?'av':L.every(x=>x==='own')?'own':L.some(x=>x==='own')?'av':L.includes('lock')?'lock':L.includes('sh')?'sh':null; };
-function drawTree(force){ const s=S(), w=$('#atw'); if(!w) return; POS=POS||layout(); const by=C.arvById, {G,mem}=GR;
-  const show={}; C.arvNodes.forEach(n=>{ if(mem[n.id]) return; const x=stOf(n); if(x) show[n.id]=x; }); Object.values(G).forEach(g=>{ const x=gSt(g); if(x) show[g.id]=x; });
-  const sg=JSON.stringify(show)+s.arv+'|'+lastBuy; if(sg===tSig&&!force){ $('#atarv').textContent=s.arv+' Arv'; return; } tSig=sg;
-  const brOn=br=>br==='last'?((s.fin||0)>=1||s.test):Object.keys(show).some(id=>((by[id]||G[id]).br===br)&&show[id]!=='sh'&&show[id]!=='lock');
-  let L='', H='', mx=300;
-  ORDER.forEach(br=>{ if(!brOn(br)) return; const c=BRC[br], hub=POS['__'+br]; L+='<line x1="0" y1="0" x2="'+hub.x.toFixed(0)+'" y2="'+hub.y.toFixed(0)+'" class="al hub" style="stroke:'+c+'"/>';
-    H+='<div class="abr" style="left:'+hub.x.toFixed(0)+'px;top:'+hub.y.toFixed(0)+'px;color:'+c+'">'+BRN[br]+'</div>';
-    Object.keys(show).forEach(id=>{ const n=by[id]||G[id]; if(n.br!==br) return; const p=POS[id]; if(!p) return; mx=Math.max(mx,Math.abs(p.x),Math.abs(p.y));
-      const par=n.req&&POS[n.req]&&by[n.req].br===br?POS[n.req]:hub, k=show[id], lit=k==='own'&&(!n.req||own(by[n.req]));
-      L+='<line x1="'+par.x.toFixed(0)+'" y1="'+par.y.toFixed(0)+'" x2="'+p.x.toFixed(0)+'" y2="'+p.y.toFixed(0)+'" class="al '+(lit?'lit':(k==='sh'||k==='lock')?'dim':'')+(lastBuy&&n.req===lastBuy?' flow':'')+'" style="stroke:'+c+'"/>';
-      const lab=G[id]?n.name+' '+n.all.filter(own).length+'/'+n.all.length:n.name.replace('Keystone: ','');
-      H+='<button class="an '+k+(p.ks?' ks':'')+(G[id]?' grp':'')+'" data-an="'+id+'" style="left:'+p.x.toFixed(0)+'px;top:'+p.y.toFixed(0)+'px;--c:'+c+'">'+(k==='own'?'✓':k==='lock'?LOCK:G[id]?'⋯':'')+'</button>'+((k!=='sh'&&k!=='lock')?'<span class="anl" style="left:'+p.x.toFixed(0)+'px;top:'+(p.y+(p.ks||G[id]?28:20)).toFixed(0)+'px">'+lab+'</span>':''); }); });
-  const S2=Math.ceil(mx+200); w.innerHTML='<svg class="als" viewBox="'+(-S2)+' '+(-S2)+' '+(2*S2)+' '+(2*S2)+'" style="left:'+(-S2)+'px;top:'+(-S2)+'px;width:'+(2*S2)+'px;height:'+(2*S2)+'px">'+L+'</svg><div class="acore">'+(C.icoA&&window.svgi?svgi(C.icoA.stone,40,'#f0b040',1):'')+'</div>'+H;
-  $('#atarv').textContent=s.arv+' Arv'; lastBuy=null; }
-let rafA=0; const apply=()=>{ if(rafA) return; rafA=requestAnimationFrame(()=>{ rafA=0; const w=$('#atw'), v=$('#atv'); if(!w||!v) return; w.style.transform='translate3d('+(v.clientWidth/2+V.x)+'px,'+(v.clientHeight/2+V.y)+'px,0) scale('+V.k+')'; }); };
-function openTree(){ const s=S(); tOpen=true; window.__cbTap&&__cbTap('arvtree'); V=Object.assign({x:0,y:0,k:0.7},s.atView||{});
-  let o=$('#arvtree'); if(!o){ o=document.createElement('div'); o.id='arvtree'; o.innerHTML='<div class="ath"><b>Arv-treet</b><span id="atarv"></span><button id="atx">Lukk</button></div><div id="atv"><div id="atw"></div></div><div id="atcard"></div><div class="athint sub">Dra for å flytte · knip eller rull for å zoome · dobbelttrykk for å sentrere</div>'; document.body.append(o);
-    $('#atx').onclick=closeTree; const v=$('#atv');
-    v.addEventListener('pointerdown',e=>{ v.setPointerCapture(e.pointerId); $('#atw').classList.add('mv'); P.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY}); });
-    v.addEventListener('pointermove',e=>{ const p=P.get(e.pointerId); if(!p) return; if(P.size===1){ V.x+=e.clientX-p.x; V.y+=e.clientY-p.y; }
-      else if(P.size===2){ const [a,b]=[...P.values()], d0=Math.hypot(a.x-b.x,a.y-b.y); p.x=e.clientX; p.y=e.clientY; const [c,d]=[...P.values()], d1=Math.hypot(c.x-d.x,c.y-d.y); if(d0>0) zoomAt(d1/d0,(c.x+d.x)/2,(c.y+d.y)/2); }
-      p.x=e.clientX; p.y=e.clientY; apply(); });
-    const end=e=>{ const p=P.get(e.pointerId); P.delete(e.pointerId); if(!P.size) $('#atw').classList.remove('mv'); if(p&&Math.hypot(p.x-p.x0,p.y-p.y0)<8&&P.size===0){ const t=document.elementFromPoint(e.clientX,e.clientY), b=t&&t.closest('[data-an]'); if(b) nodeCard(b.dataset.an); else $('#atcard').classList.remove('on'); } S().atView={x:V.x,y:V.y,k:V.k}; };
-    v.addEventListener('pointerup',end); v.addEventListener('pointercancel',e=>P.delete(e.pointerId));
-    v.addEventListener('wheel',e=>{ e.preventDefault(); zoomAt(Math.exp(-e.deltaY*0.0015),e.clientX,e.clientY); apply(); },{passive:false});
-    v.addEventListener('dblclick',()=>{ V.x=0; V.y=0; V.k=0.7; apply(); }); }
-  o.classList.add('on'); document.body.classList.add('noscroll'); drawTree(true); apply(); }
-function zoomAt(f,cx,cy){ const v=$('#atv'), r=v.getBoundingClientRect(), k=Math.min(2.2,Math.max(0.15,V.k*f)), q=k/V.k, ox=cx-r.left-v.clientWidth/2, oy=cy-r.top-v.clientHeight/2; V.x=ox-(ox-V.x)*q; V.y=oy-(oy-V.y)*q; V.k=k; }
-function closeTree(){ tOpen=false; const o=$('#arvtree'); if(o) o.classList.remove('on'); document.body.classList.remove('noscroll'); $('#atcard')&&$('#atcard').classList.remove('on'); renderNodes(); }
-function buy(n){ const s=S(); if(!nodeVisible(n)||s.arv<n.cost) return false; s.arv-=n.cost; s.nodes.push(n.id); E._fxs=null; lastBuy=n.id; window.__cbTap&&__cbTap('arvnode'); window.sfx&&sfx('ms'); renderNodes(); update(); E.save(); return true; }
-function nodeCard(id){ const s=S(), c=$('#atcard'), G=(GR||groups()).G[id];
-  if(G){ const L=G.all.map(n=>[n,stOf(n)]).filter(([,k])=>k&&k!=='sh'); c.innerHTML='<div class="acb" style="color:'+BRC[G.br]+'">'+BRN[G.br]+'</div><b>'+G.name+'</b> <span class="sub">'+G.all.filter(own).length+' av '+G.all.length+' kjøpt</span><div class="agl">'+
-      L.map(([n,k])=>'<div class="agr '+k+'"><span><b>'+n.name+'</b><br><span class="sub">'+(k==='lock'?'Åpnes etter '+n.mr+' nullstillinger':n.desc)+'</span></span>'+(k==='own'?'<i>✓</i>':k==='lock'?'<i>'+LOCK+'</i>':'<button class="p" data-gb="'+n.id+'" '+(s.arv>=n.cost?'':'disabled')+'>'+fmt(n.cost)+'</button>')+'</div>').join('')+'</div>';
-    c.classList.add('on'); c.querySelectorAll('[data-gb]').forEach(b=>b.onclick=()=>{ if(buy(C.arvById[b.dataset.gb])) nodeCard(id); }); return; }
-  const n=C.arvById[id]; if(!n) return; const k=stOf(n);
-  c.innerHTML=k==='sh'?'<b>Ukjent</b><p class="sub">Kjøp noden før for å se hva som ligger her.</p>':k==='lock'?'<div class="acb" style="color:'+BRC[n.br]+'">'+BRN[n.br]+'</div><b>'+n.name+'</b><p>'+n.desc+'</p><p class="sub">Åpnes etter '+n.mr+' nullstillinger. Du har '+s.resets+'.</p>':
-    '<div class="acb" style="color:'+BRC[n.br]+'">'+BRN[n.br]+'</div><b>'+n.name+'</b><p>'+n.desc+'</p>'+(k==='own'?'<p class="sub">Kjøpt.</p>':'<div class="row"><button class="p" id="abuy" '+(s.arv>=n.cost?'':'disabled')+'>Kjøp for '+fmt(n.cost)+' Arv</button><span class="sub">Du har '+s.arv+'</span></div>');
-  c.classList.add('on'); const b=$('#abuy'); if(b) b.onclick=()=>{ if(buy(n)) nodeCard(id); }; }
-const css=document.createElement('style'); css.textContent='#arvmore #tabs,#arvmore #nodes{display:none}'; document.head.append(css);
+// --- rekker: oppgraderinger som bygger på hverandre ---
+const tal=n=>n<1e5?Math.round(n).toLocaleString('nb-NO'):fmt(n), by=C.arvById, AT=n=>C.arvAt[n.mr]||0, nm=n=>n.name.replace('Keystone: ',''), base=n=>nm(n).replace(/ [IVX]+$/,'');
+const GRP=[[/-kunst$/,'Kunst og mester for hver vare'],[/^Åpne /,'Nye terreng'],[/^Mester av /,'Terrengmestere']], RW={};
+function rows(br){ if(RW[br]) return RW[br]; const N=C.arvNodes.filter(n=>n.br===br), kids={}, R=[]; N.forEach(n=>{ if(!n.ex&&n.req&&by[n.req].br===br) (kids[n.req]=kids[n.req]||[]).push(n); });
+  const walk=r=>{ const L=[], side=[]; for(let n=r;n;){ L.push(n); const K=kids[n.id]||[]; side.push(...K.slice(1)); n=K[0]; } const g=GRP.find(([re])=>re.test(r.name)); R.push({br,L,grp:g?g[1]:'',name:L.length>1&&L.every(x=>base(x)===base(r))?base(r):''}); side.forEach(walk); };
+  N.filter(n=>!n.ex&&(!n.req||by[n.req].br!==br)).forEach(walk); N.filter(n=>n.ex).forEach(n=>R.push({br,L:[n],grp:'',ex:1,name:nm(n)}));
+  return RW[br]=R; }
+const next=r=>r.L.find(n=>!own(n)), can=n=>nodeVisible(n)&&S().arv>=n.cost;
+function lockTxt(n){ const s=S(); if(n.ex&&s.nodes.includes(n.ex)) return 'Du valgte '+nm(by[n.ex]); if(n.fin&&(s.fin||0)<n.fin&&!s.test) return n.fin===1?'Åpnes når du har fullført Romalder':'Åpnes når du har fullført Romalder '+n.fin+' ganger';
+  if(AT(n)>E.arvEver()&&!s.test) return 'Åpnes ved '+tal(AT(n))+' Arv tjent totalt'; if(n.req&&!s.nodes.includes(n.req)) return 'Krever '+nm(by[n.req]); return ''; }
+// --- før og etter ---
+const x2=v=>v>=10?'×'+fmt(v):'×'+v.toFixed(2).replace('.',','), pr=v=>'+'+String(+(v*100).toFixed(1)).replace('.',',')+' %';
+function facts(f){ const F={'All produksjon':x2(f.prod),'Klikk':x2(f.click),'Tempo':x2(f.speed),'Arv ved nullstilling':x2(f.arvGain),'Fart mens du er borte':Math.round(Math.min(1,E.OFFLINE.rate+f.offRate)*100)+' %','Lengste fravær':Math.round(E.OFFLINE.capSec/3600+f.offCap)+' t',
+   'Pris på monumenter':Math.round(f.goalCost*100)+' %','Ekstra per monument':pr(f.mon),'Sterkere milepæler':pr(f.ms),'Ekstra per nivå':pr(f.lvl),'Lavere prisvekst':pr(f.costG),'Per runde i samme terreng':pr(f.exp),'Per terreng du har fullført':pr(f.trav)};
+  if(f.autoBuy) F.Hjelperen='hvert '+String(+f.autoInt.toFixed(1)).replace('.',',')+'. s'; if(f.autoN>1) F['Bygg per kjøp']=''+f.autoN; for(const c in f.cat) F[c]=x2(f.cat[c]); for(const k in f.res) F[C.resources[k].name]=x2(f.res[k]);
+  for(const k in f.start) F['Ved start: '+C.resources[k].name.toLowerCase()]=fmt(f.start[k]); for(const t in f.tb) F['Produksjon i '+C.terrains[t].name]=x2(f.tb[t]); F['Åpne terreng']=''+new Set(f.unl).size; return F; }
+function diff(n){ const s=S(), N=s.nodes, a=facts(E.fx); s.nodes=N.concat(n.id); let b; try{ E.calcFx(); b=facts(E._fx); } finally{ s.nodes=N; E._fxs=null; }
+  return Object.keys(b).filter(k=>a[k]!==b[k]).map(k=>[k,a[k]||(b[k][0]==='×'?'×1,00':'–'),b[k]]); }
+// --- kjøp og mål ---
+function buyMany(L){ const s=S(); let k=0; for(const n of L){ if(!can(n)) break; s.arv-=n.cost; s.nodes.push(n.id); k++; } if(!k) return 0; E._fxs=null; window.__cbTap&&__cbTap('arvnode'); window.sfx&&sfx('ms');
+  if(s.arvMal&&s.nodes.includes(s.arvMal)){ toast('Målet er nådd: '+nm(by[s.arvMal])+'.',5000); s.arvMal=null; } renderNodes(); update(); E.save(); return k; }
+// late som om hvert kjøp er gjort, så neste trinn i rekken også telles med
+function pretend(pick){ const s=S(), N=s.nodes, a=s.arv, L=[]; s.nodes=N.slice(); try{ for(let n;n=pick();){ L.push(n); s.nodes.push(n.id); s.arv-=n.cost; } } finally{ s.nodes=N; s.arv=a; } return L; }
+const cheap=()=>{ const A=C.arvNodes.filter(n=>!n.ex&&!own(n)).sort((a,b)=>a.cost-b.cost); return pretend(()=>A.find(can)); };
+function path(n){ const L=[]; for(;n&&!own(n);n=n.req&&by[n.req]){ if(n.ex&&own(by[n.ex])) return null; L.unshift(n); } return L; }
+const toGoal=()=>{ const g=by[S().arvMal], P=g&&path(g)||[]; let i=0; return pretend(()=>P[i]&&can(P[i])?P[i++]:null); };
+function setGoal(id){ S().arvMal=id&&by[id]?id:null; renderNodes(); E.save(); }
+function goalHtml(){ const s=S(), g=by[s.arvMal], P=g&&path(g); if(!P||!P.length) return ''; const sum=P.reduce((a,n)=>a+n.cost,0), lk=P.map(n=>AT(n)>E.arvEver()||n.fin?lockTxt(n):'').filter(Boolean).pop();
+  return '<div class="agt"><button class="agn" data-kort="'+g.id+'"><span class="sub">Mål</span><b>'+nm(g)+'</b></button><button class="agf" id="agf" aria-label="Fjern målet">Fjern</button></div><div class="agb"><i style="width:'+Math.min(100,s.arv/sum*100)+'%"></i></div><span class="sub">'+tal(s.arv)+' av '+tal(sum)+' Arv'+(E.canReset()?' · runden gir +'+tal(E.arvGain()):'')+(lk&&!/^Krever/.test(lk)?'<br>'+lk:'')+'</span>'; }
+// --- Arv-fanen ---
+const shown=br=>rows(br).some(r=>r.L.some(n=>own(n)||nodeVisible(n)));
+window.renderNodes=function(){ const s=S(); let el=$('#arvsum'); if(!el){ el=document.createElement('div'); el.id='arvsum'; $('#arvmore').prepend(el); }
+  const k=C.arvNodes.filter(can).length, g=goalHtml().replace('id="agf"','data-agf="1"');
+  el.innerHTML='<div class="card"><div class="row" style="align-items:center"><button class="p" id="arvopen">Åpne Arv-treet</button><span class="sub">'+s.nodes.length+' av '+C.arvNodes.length+' kjøpt'+(k?' · <b style="color:var(--ink)">'+k+' du har råd til</b>':'')+'</span></div>'+(g?'<div class="agm">'+g+'</div>':'')+'</div><div class="card"><b>Dine bonuser</b><div class="bons">'+bonuses().map(x=>'<span>'+x+'</span>').join('')+'</div></div>';
+  $('#arvopen').onclick=()=>openTree(); const f=el.querySelector('[data-agf]'); if(f) f.onclick=()=>setGoal(null); const a=el.querySelector('[data-kort]'); if(a) a.onclick=()=>{ openTree(); card(a.dataset.kort); };
+  renderAuto(); if(tOpen) draw(); };
+// --- vinduet ---
+let tOpen=false, cur=null, q='', rad=false, ask=false, kort=null; const unf={};
+// plass til hver gren: x, y, bredde på løvet
+const PL={prod:[74,268,50],auto:[286,268,46],time:[64,410,34],terr:[296,410,40],mon:[180,186,42],myst:[66,126,32],last:[294,126,32],wx:[180,58,24]};
+const TW={prod:[180,400],auto:[180,385],time:[180,470],terr:[180,455],mon:[180,300],myst:[180,300],last:[180,300],wx:[180,200]};
+function treeHtml(){ const s=S(), n0=s.nodes.length, tw=9+13*Math.min(1,n0/200), mal=by[s.arvMal]; let o='', l='', h='';
+  o+='<path d="M'+(180-tw)+' 520C'+(180-tw*.5)+' 460 '+(180-tw*.4)+' 380 177 250L183 250C'+(180+tw*.4)+' 380 '+(180+tw*.5)+' 460 '+(180+tw)+' 520Z" fill="#6b4d33"/>';
+  ORDER.filter(shown).forEach(br=>{ const [x,y,r]=PL[br], [a,b]=TW[br], N=C.arvNodes.filter(n=>n.br===br), k=N.filter(own).length, c=BRC[br], glo=N.some(can), w=2.5+6*k/N.length, g=mal&&mal.br===br;
+    o+='<path d="M'+a+' '+b+'C'+a+' '+((b+y)/2)+' '+x+' '+((b+y)/2+r)+' '+x+' '+(y+r*.3)+'" fill="none" stroke="'+(g?'#f2c15a':'#6b4d33')+'" stroke-width="'+w.toFixed(1)+'" stroke-linecap="round"/>';
+    if(glo) o+='<circle cx="'+x+'" cy="'+y+'" r="'+(r+16)+'" fill="url(#g_'+br+')"/>';
+    N.forEach((n,i)=>{ const t=i*2.39996, d=r*Math.sqrt((i+.5)/N.length), X=(x+Math.cos(t)*d).toFixed(1), Y=(y+Math.sin(t)*d*.9).toFixed(1), z=Math.max(2.6,Math.min(6,r/Math.sqrt(N.length)*.8)); 
+      l+=own(n)?'<ellipse cx="'+X+'" cy="'+Y+'" rx="'+(z*1.35).toFixed(1)+'" ry="'+(z*.8).toFixed(1)+'" transform="rotate('+(t*57.3%360).toFixed(0)+' '+X+' '+Y+')" fill="'+c+'" opacity="'+[1,.82,.68][i%3]+'"/>':'<circle cx="'+X+'" cy="'+Y+'" r="'+(can(n)?2.2:1.3)+'" fill="'+c+'" opacity="'+(can(n)?.95:.38)+'"/>';
+      if(n===mal) l+='<circle cx="'+X+'" cy="'+Y+'" r="6" fill="none" stroke="#f2c15a" stroke-width="2"/>'; });
+    h+='<button class="tb'+(glo?' glo':'')+'" data-br="'+br+'" style="--c:'+c+';left:'+(x/3.6)+'%;top:'+((y-r)/5.6)+'%;padding-top:'+((2*r+3)/3.6)+'%"><span class="tl">'+BRN[br]+'<br><i>'+k+' av '+N.length+'</i></span></button>'; });
+  return '<div class="tre"><svg viewBox="0 0 360 560" aria-hidden="true"><defs><radialGradient id="tglo"><stop offset="0" stop-color="#f2a54e" stop-opacity=".5"/><stop offset="1" stop-color="#f2a54e" stop-opacity="0"/></radialGradient>'+ORDER.map(k=>'<radialGradient id="g_'+k+'"><stop offset=".3" stop-color="'+BRC[k]+'" stop-opacity=".34"/><stop offset="1" stop-color="'+BRC[k]+'" stop-opacity="0"/></radialGradient>').join('')+'</defs><circle cx="180" cy="515" r="120" fill="url(#tglo)"/>'+o+l+'<path d="M150 545l60-10M150 535l60 10" stroke="#4a3524" stroke-width="7" stroke-linecap="round"/><path d="M180 490c14 16 19 24 19 33a19 19 0 0 1-38 0c0-9 5-17 19-33z" fill="#f2a54e"/><path d="M180 510c7 8 9 12 9 17a9 9 0 0 1-18 0c0-5 2-9 9-17z" fill="#ffe2a0"/></svg>'+h+'</div>'; }
+function rowHtml(r,hit){ const n=hit||next(r)||r.L[r.L.length-1], k=r.L.filter(own).length, nx=next(r), t=r.name||nm(n), lt=nx?lockTxt(nx):'';
+  return '<div class="ar" style="--c:'+BRC[r.br]+'"><button class="arb" data-kort="'+n.id+'"><b>'+t+'</b>'+(r.L.length>1?' <span class="sub">'+k+' av '+r.L.length+'</span>':'')+'<span class="ard">'+n.desc+'</span>'+(r.L.length>1?'<span class="pr">'+r.L.map(x=>'<i class="'+(own(x)?'on':x.id===S().arvMal?'mal':'')+'"></i>').join('')+'</span>':'')+(lt?'<span class="alk">'+LOCK+lt+'</span>':'')+'</button>'+
+    (!nx?'<span class="aok" aria-label="Alt kjøpt">✓</span>':lt?'':'<button class="ak" data-kj="'+nx.id+'" aria-label="Kjøp '+nm(nx)+' for '+nx.cost+' Arv"'+(can(nx)?'':' disabled')+'>'+tal(nx.cost)+'</button>')+'</div>'; }
+function branchHtml(br){ const R=rows(br); let h='', G=[]; const alt=R.filter(r=>r.ex); h+=R.filter(r=>!r.ex&&!r.grp).map(r=>rowHtml(r)).join('');
+  GRP.forEach(([,g])=>{ const L=R.filter(r=>r.grp===g); if(!L.length) return; const N=L.flatMap(r=>r.L), k=L.filter(r=>next(r)&&can(next(r))).length; h+='<button class="agh" data-grp="'+g+'" aria-expanded="'+!!unf[g]+'"><b>'+g+'</b><span class="sub">'+N.filter(own).length+' av '+N.length+(k?' · '+k+' du har råd til':'')+'</span><i>'+(unf[g]?'▾':'▸')+'</i></button>'+(unf[g]?L.map(r=>rowHtml(r)).join(''):''); });
+  if(alt.length){ h+='<h3>Veivalg</h3><p class="sub">Du kan bare velge én av de to.</p>'; const sett=new Set(); alt.forEach(r=>{ const n=r.L[0]; if(sett.has(n.id)) return; sett.add(n.ex); const m=alt.find(x=>x.L[0].id===n.ex); h+='<div class="avv">'+rowHtml(r)+(m?'<span class="ael">eller</span>'+rowHtml(m):'')+'</div>'; }); }
+  return h; }
+function listHtml(){ const t=q.trim().toLowerCase(); let h=''; ORDER.forEach(br=>{ if(!shown(br)) return; const L=rows(br).map(r=>{ const nx=next(r); if(rad&&!(nx&&can(nx))) return ''; if(!t) return rowHtml(r); const hit=r.L.filter(n=>(nm(n)+' '+n.desc).toLowerCase().includes(t)||r.name.toLowerCase().includes(t)); return hit.length?rowHtml(r,hit.find(n=>!own(n))||hit[0]):''; }).join(''); if(L) h+='<h3 style="color:color-mix(in srgb,'+BRC[br]+' 60%,#fff)">'+BRN[br]+'</h3>'+L; });
+  return h||'<p class="sub" style="text-align:center;margin-top:40px">'+(t?'Ingen oppgraderinger passer til søket'+(rad?' og Arven du har':'')+'.':'Ingenting du har råd til akkurat nå. Fest et mål, så ser du hvor langt det er igjen.')+'</p>'; }
+function draw(){ const s=S(), flat=rad||q.trim(); $('#atarv').textContent=tal(s.arv)+' Arv'; $('#atn').textContent=flat?'Oppgraderinger':cur?BRN[cur]:'Arv-treet'; $('#atb').style.display=cur&&!flat?'':'none'; $('#arad').classList.toggle('on',rad); $('#arad').setAttribute('aria-pressed',rad);
+  $('#abody').innerHTML=flat?listHtml():cur?branchHtml(cur):treeHtml();
+  const g=goalHtml(), L=g?toGoal():cheap(), sum=L.reduce((a,n)=>a+n.cost,0); if(!L.length) ask=false; const nn=L.length+(g?' mot målet':L.length>1?' oppgraderinger':' oppgradering');
+  $('#agoal').innerHTML=g; $('#agoal').style.display=g?'':'none'; $('#abk').innerHTML=!L.length?'':ask?'<button id="abja" class="ja">Ja, kjøp '+nn+' for '+tal(sum)+' Arv</button><button id="abnei">Avbryt</button>':'<button id="abulk">'+(g?'Kjøp veien til målet ('+L.length+')':'Kjøp de billigste ('+L.length+')')+' · '+tal(sum)+' Arv</button>';
+  if($('#abulk')) $('#abulk').onclick=()=>{ ask=true; draw(); }; if($('#abnei')) $('#abnei').onclick=()=>{ ask=false; draw(); }; if($('#abja')) $('#abja').onclick=()=>{ ask=false; buyMany(L); }; if($('#agf')) $('#agf').onclick=()=>{ ask=false; setGoal(null); };
+  if(kort) card(kort); }
+function go(br){ cur=br; ask=false; draw(); $('#abody').scrollTop=0; }
+function openTree(){ tOpen=true; cur=null; q=''; rad=ask=false; kort=null; window.__cbTap&&__cbTap('arvtree'); let o=$('#arvtree');
+  if(!o){ o=document.createElement('div'); o.id='arvtree'; o.innerHTML='<div class="ath"><button id="atb" aria-label="Tilbake til treet">‹<span> Treet</span></button><b id="atn"></b><span id="atarv"></span><button id="atx">Lukk</button></div><div class="atl"><input id="asok" type="search" placeholder="Søk i treet" aria-label="Søk i oppgraderinger" autocomplete="off"><button id="arad">Har råd til</button></div><div id="abody"></div><div class="abot"><div id="agoal"></div><div id="abk"></div></div><div id="atcard" role="dialog"></div>'; document.body.append(o);
+    $('#atx').onclick=closeTree; $('#atb').onclick=()=>go(null); $('#asok').oninput=e=>{ q=e.target.value; draw(); $('#abody').scrollTop=0; }; $('#arad').onclick=()=>{ rad=!rad; draw(); $('#abody').scrollTop=0; };
+    o.addEventListener('click',e=>{ const t=e.target.closest('[data-br],[data-kj],[data-kort],[data-grp],[data-mal]'); if(!t||t.disabled) return; const d=t.dataset; if(d.br) go(d.br); else if(d.kj) buyMany([by[d.kj]]); else if(d.kort) card(d.kort); else if(d.grp){ unf[d.grp]=!unf[d.grp]; draw(); } else if(d.mal!==undefined) setGoal(S().arvMal===d.mal?null:d.mal); }); }
+  $('#asok').value=''; $('#atcard').classList.remove('on'); o.classList.add('on'); document.body.classList.add('noscroll'); draw(); $('#abody').scrollTop=0; }
+function closeTree(){ tOpen=false; kort=null; $('#arvtree').classList.remove('on'); document.body.classList.remove('noscroll'); renderNodes(); }
+function card(id){ const n=by[id], c=$('#atcard'), r=n&&rows(n.br).find(r=>r.L.includes(n)); if(!r) return; const ny=kort!==id, st=c.querySelector('.agl'), top=st?st.scrollTop:0; kort=id; const nx=next(r), lt=nx?lockTxt(nx):'', D=nx&&!/^Du valgte/.test(lt)?diff(nx):[];
+  c.innerHTML='<div class="act"><span><span class="sub">'+BRN[n.br]+'</span><b>'+(r.name||(nx?nm(nx):nm(n)))+'</b></span><button id="acx">Lukk</button></div>'+(nx?'<p>'+(r.L.length>1?'Neste: ':'')+nx.desc+'</p>'+(D.length?'<div class="adiff">'+D.map(x=>'<div><span>'+x[0]+'</span><span>'+x[1]+' → <b>'+x[2]+'</b></span></div>').join('')+'</div>':'')+(lt?'<p class="alk">'+LOCK+lt+'</p>':'<button class="ak bred" data-kj="'+nx.id+'"'+(can(nx)?'':' disabled')+'>Kjøp for '+tal(nx.cost)+' Arv</button>'):'<p>Alt i denne rekken er kjøpt.</p>')+
+    '<div class="agl">'+r.L.map(x=>{ const o=own(x), l=o?'':lockTxt(x), m=S().arvMal===x.id; return '<div class="agr'+(o?' own':'')+'"><span><b>'+nm(x)+'</b><span class="sub">'+x.desc+(o?'':' · '+tal(x.cost)+' Arv')+(l&&!/^Krever/.test(l)?'<br>'+l:'')+'</span></span>'+(o?'<i aria-label="Kjøpt">✓</i>':/^Du valgte/.test(l)?'':'<button data-mal="'+x.id+'" class="'+(m?'on':'')+'" aria-pressed="'+m+'">'+(m?'Mål ✓':'Sett mål')+'</button>')+'</div>'; }).join('')+'</div>';
+  c.classList.add('on'); $('#acx').onclick=()=>{ kort=null; c.classList.remove('on'); }; if(!ny) c.querySelector('.agl').scrollTop=top; }
+window.Arv={ORDER,rows,facts,diff,cheap,path,toGoal,buyMany,setGoal};
 renderNodes();
 })();
 
@@ -2384,7 +2375,7 @@ const bd=build; build=function(){ bd(); for(const id in els.g){ const d=els.g[id
     if(go&&pips){ const row=document.createElement('div'); row.className='grow'; pips.after(row); row.append(go); d.querySelectorAll('.contrib').forEach(c=>row.append(c)); } const gd=d.querySelector('.gd'); if(gd){ const det=document.createElement('details'); det.className='gmore'; det.innerHTML='<summary>Mer om monumentet</summary>'; gd.before(det); det.append(gd); } } };
 build();
 // --- ressursene får egne innstillinger ved nullstilling ---
-const dr=window.doReset; window.doReset=function(t){ const s=S(), keep={epWin:s.epWin,gFold:s.gFold,atView:s.atView,ach:s.ach,qDoneAll:s.qDoneAll,ekko:s.ekko,achT:s.achT}; dr(t); for(const k in keep) if(keep[k]!==undefined) Engine.s[k]=keep[k]; applyPalette(); Engine.save(); };
+const dr=window.doReset; window.doReset=function(t){ const s=S(), keep={epWin:s.epWin,gFold:s.gFold,arvBase:s.arvBase,arvMal:s.arvMal,ach:s.ach,qDoneAll:s.qDoneAll,ekko:s.ekko,achT:s.achT}; dr(t); for(const k in keep) if(keep[k]!==undefined) Engine.s[k]=keep[k]; applyPalette(); Engine.save(); };
 E.on('goal',d=>{ const g=C.goals[d.id]; if(g&&g.unlocks&&C.ages[g.unlocks]) setTimeout(applyPalette,50); });
 })();
 
@@ -2560,7 +2551,7 @@ function renderEkko(){ const s=S(), m=$('#arvmore'); if(!m) return; let el=$('#e
   if(el._h===h) return; el._h=h; el.innerHTML=h; el.querySelectorAll('[data-fol]').forEach(b=>b.onclick=()=>{ const s=S(), n=b.dataset.fol; if(!folPick().some(x=>x[0]===n)) return; s.fol=(s.fol||[]).concat(n); s.ekPick--; E._fxs=null; toast(n+' følger deg nå.',4000); renderNodes(); update(); E.save(); }); $('#ekkob').onclick=()=>{ if(!confirmEk()) return; }; }
 function confirmEk(){ const s=S(), g=ekkoGain(); let o=$('#ekm'); if(!o){ o=document.createElement('div'); o.id='ekm'; document.body.append(o); }
   o.innerHTML='<div class="achb"><h3>Glemme alt?</h3><p>Alle '+s.nodes.length+' Arv-noder og '+s.arv+' Arv forsvinner. Du får '+g+' Ekko, og en ny runde starter i samme terreng.</p><div class="row"><button class="p" id="eky">Glem alt</button><button id="ekn">Avbryt</button></div></div>'; o.classList.add('on');
-  $('#ekn').onclick=()=>o.classList.remove('on'); $('#eky').onclick=()=>{ o.classList.remove('on'); const s=S(); s.ekPick=(s.ekPick===undefined&&s.ekko?1:s.ekPick||0)+1; s.ekko=(s.ekko||0)+g; s.nodes=[]; s.arv=0; s.arvTotal=0; E._fxs=null; doReset(s.terrain); const n=S(); n.arv=0; n.arvTotal=0; n.nodes=[]; E._fxs=null; renderNodes(); update(); E.save(); toast('Alt er glemt. Ekkoet blir igjen: '+n.ekko+' Ekko.',6000); if(folPick().length) setTab('arv'); }; return false; }
+  $('#ekn').onclick=()=>o.classList.remove('on'); $('#eky').onclick=()=>{ o.classList.remove('on'); const s=S(); s.ekPick=(s.ekPick===undefined&&s.ekko?1:s.ekPick||0)+1; s.ekko=(s.ekko||0)+g; s.nodes=[]; s.arv=0; s.arvBase=E.arvEver(); s.arvTotal=0; E._fxs=null; doReset(s.terrain); const n=S(); n.arv=0; n.arvTotal=0; n.nodes=[]; E._fxs=null; renderNodes(); update(); E.save(); toast('Alt er glemt. Ekkoet blir igjen: '+n.ekko+' Ekko.',6000); if(folPick().length) setTab('arv'); }; return false; }
 const dr=window.doReset; window.doReset=function(t){ const s=S(), keep={ekko:s.ekko,ach:s.ach,qDoneAll:s.qDoneAll,fol:s.fol,ekPick:s.ekPick,varde:s.varde}; dr(t); for(const k in keep) if(keep[k]!==undefined) Engine.s[k]=keep[k]; E._fxs=null; };
 // ---------- oppdatering ----------
 const up=update; update=function(){ up(); try{ renderX(); renderVal(); renderVarde(); renderEkko(); }catch(e){} };
@@ -2662,7 +2653,7 @@ const dr=window.doReset; window.doReset=function(t){ dr(t); const n=Engine.s; n.
 // --- prikker ---
 function dots(){ const s=S(); if(!s) return; const st=window.startStep?startStep():3, arv=s.test||E.canReset()||s.resets>0||s.arvTotal>0, D={};
   if(st>=2) D.mon=C.ages[s.age].goals.some(g=>!s.done.includes(g.id)&&!(g.requires||[]).some(r=>!s.done.includes(r))&&(g.stages?E.stageInfo(g).ok:E.canPay(E.goalCost(g))))||!!s.invPick||!!$('#xbox [data-x="proj"]:not(:disabled)')||!!$('#varde button:not(:disabled)');
-  if(arv) D.arv=C.arvNodes.some(n=>!s.nodes.includes(n.id)&&n.cost<=s.arv&&n.mr<=s.resets&&(!n.req||s.nodes.includes(n.req))&&(!n.ex||!s.nodes.includes(n.ex))&&(n.br!=='last'||(s.fin||0)>=1))||!!$('#ekko [data-fol]');
+  if(arv) D.arv=C.arvNodes.some(n=>n.cost<=s.arv&&nodeVisible(n))||!!$('#ekko [data-fol]');
   if(s.logSeen==null) s.logSeen=s.seen.length; D.kron=tab!=='kron'&&s.seen.length>s.logSeen||!!$('#kapbox [data-v]'); if(tab==='kron') s.logSeen=s.seen.length; D.mer=!!$('#newv'); D.bygg=tab!=='bygg'&&!!s.valEv;
   $$('#tabbar button').forEach(b=>{ const k=b.dataset.tab2; b.classList.toggle('dot',!!D[k]); if(k==='arv') b.style.display=arv?'':'none'; }); }
 setInterval(()=>{ if(document.hidden||!S()||window.__bot) return; try{ dots(); sums(); mst(); }catch(e){} },1000);

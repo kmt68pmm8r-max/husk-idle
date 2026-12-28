@@ -22,5 +22,5 @@ window.SIM=(function(){for(let i=1;i<9999;i++){clearInterval(i);clearTimeout(i);
     for(let i=0;i<(visit?10:2);i++){const u=E.autoPick('up');if(!u)break;E.upgrade(u);n++;did=1;}
     if(!did)break;}}
   return{from,min:el/60,marks,n,gap:gap/60,stopp:1};}
- function spendArv(){let ok=true;while(ok){ok=false;const L=C.arvNodes.filter(n=>!E.s.nodes.includes(n.id)&&(!n.req||E.s.nodes.includes(n.req))&&n.mr<=E.s.resets&&n.cost<=E.s.arv&&!['last','wx','auto'].includes(n.br)&&!n.ex).sort((a,b)=>a.cost-b.cost);if(L[0]){E.s.arv-=L[0].cost;E.s.nodes.push(L[0].id);E._fxs=null;ok=true;}}}
+ function spendArv(){let ok=true;while(ok){ok=false;const L=C.arvNodes.filter(n=>nodeVisible(n)&&n.cost<=E.s.arv&&!['last','wx','auto'].includes(n.br)&&!n.ex).sort((a,b)=>a.cost-b.cost);if(L[0]){E.s.arv-=L[0].cost;E.s.nodes.push(L[0].id);E._fxs=null;ok=true;}}}
  return{age,spendArv};})();
