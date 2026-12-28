@@ -1,7 +1,8 @@
 // Tester terrengene: alt innhold finnes, de fire rytmene virker, og Arv-treet åpner dem. node tools/terreng.js <mappe>
-const {chromium}=require('playwright'),O=process.argv[2]||'/tmp',F='file://'+require('path').resolve(__dirname,'../index.html');let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FEIL ')+m);if(!c)bad++;};
+const {chromium}=require('playwright'),O=process.argv[2]||'/tmp';let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FEIL ')+m);if(!c)bad++;};
 const NY=['bog','jungle','terrace','storm'];
-(async()=>{const b=await chromium.launch(),er=[],open=async o=>{const c=await b.newContext(Object.assign({viewport:{width:390,height:844}},o)),p=await c.newPage();p.on('pageerror',e=>er.push(e.message));await p.goto(F);await p.waitForTimeout(500);return p;};
+const srv=require('http').createServer((q,r)=>{r.setHeader('content-type','text/html; charset=utf-8');r.end(require('fs').readFileSync(__dirname+'/../index.html'))});let F; // over http: nettleseren mister av og til lageret for file://
+(async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));F='http://127.0.0.1:'+srv.address().port;const b=await chromium.launch(),er=[],open=async o=>{const c=await b.newContext(Object.assign({viewport:{width:390,height:844}},o)),p=await c.newPage();p.on('pageerror',e=>er.push(e.message));await p.goto(F);await p.waitForTimeout(500);return p;};
 const p=await open();
 const inn=await p.evaluate(()=>{const C=Content,e=[],AG=['stone','bronze','antique','medieval','renaissance','industry','modern','space'];for(const t in C.terrains){const T=C.terrains[t],x=(c,m)=>{if(!c)e.push(t+' '+m)};
  x(T.name&&T.tag&&/^#/.test(T.acc)&&T.mperk&&/Styrke.*Svakhet.*Monumentbonus/.test(T.desc),'beskrivelse');x(C.open[t]&&C.story['t_'+t],'åpning');x((C.mon.names[t]||[]).length===8,'monumentnavn');x((C.mon2.names[t]||[]).length===5,'ekstramonument');

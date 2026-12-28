@@ -1,6 +1,7 @@
 // Tester Ekko-følget, Nettverk og valgene i Bærerne. node tools/late.js <mappe>
 const {chromium}=require('playwright'),O=process.argv[2]||'/tmp';let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FEIL ')+m);if(!c)bad++;};
-(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:844}}),er=[];p.on('pageerror',e=>er.push(e.message));await p.goto('file://'+__dirname+'/../index.html');await p.waitForTimeout(500);
+const srv=require('http').createServer((q,r)=>{r.setHeader('content-type','text/html; charset=utf-8');r.end(require('fs').readFileSync(__dirname+'/../index.html'))});let F; // over http: nettleseren mister av og til lageret for file://
+(async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));F='http://127.0.0.1:'+srv.address().port;const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:844}}),er=[];p.on('pageerror',e=>er.push(e.message));await p.goto(F);await p.waitForTimeout(500);
 await p.evaluate(()=>{const s=Engine.s;s.epWin=false;s.hints={mon:1,arv:1,quest:1,gear:1,ws:1,ev:1};s.resets=30;s.arvTotal=900;s.arv=50;s.kap=8;s.nodes=['p0'];doReset('plains');});
 await p.evaluate(()=>{setTab('arv');update()});await p.click('#ekkob');await p.click('#eky');await p.waitForTimeout(400);
 const c=await p.evaluate(()=>({n:[...document.querySelectorAll('[data-fol]')].map(x=>x.dataset.fol),e:Engine.s.ekko,p:Engine.s.ekPick}));ok(c.n.join()==='Siv,Falk,Stein'&&c.e===3&&c.p===1,'tre bærere etter Ekko '+JSON.stringify(c));

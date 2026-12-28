@@ -20,6 +20,9 @@
    **v0.25 (bygget, ikke publisert): fire nye terreng, ett per rytme.** Myrland (rolig, `off`), Jungel (aktiv, `trail`/`s.sti`), Terrasseland (optimerende, `steps`) og Stormland (risiko, `wild`). `Engine.evEff` gir hendelsens virkning der du er.
    Fem tidsaldre med samme testspiller, sum i minutter: Slette 384, Fjellrike 503, Terrasseland 545, Skog 637, Jungel 696–1140 (full sti til ingen klikk), Vulkanland 899, Øyrike 932, Kystland 945, Elvedal 986, Stormland 1026, Ørken 1129, Myrland 1223, Steppe 1342, Arktisk 1428. Én kjøring hver. Slette var klart sterkest (+1 % per 25 bygg uten tak), og eieren ville ha den vanskeligere. Nå gir den halvparten etter +40 % (`expN`).
    Åtte tidsaldre på Slette, første runde: 21/35/61/119/259/456/1187/1860 min, sum 67 t mot 46 t før. Hardt tak på +40 % ga 136 t og et hopp på 3,7 ganger til Moderne tid. En tredel ga 80 t.
+   **v0.26 (bygget, ikke publisert): Stillhetens tid**, id `still`, etter Romalder. Valgt av eieren blant tre forslag. Tallene står direkte ved `registerAge`, og de gamle faktortabellene nevner den ikke. Bare `TEMPO` gjelder.
+   Belønningen for Romalder følger fortsatt `tech_space` (+60 Arv, stjerne, `fin`). `tech_still` gir +60 til. `end` og `gl_end` fortelles nå først ved `tech_still`. Gamle lagringer med ferdig Romalder flyttes i `migrate`. Rekorden for en runde måles til Romalder er ferdig.
+   Slukk stjernene: `Content.stars`, `s.slukk`, `slukk(id)`. Én per monumenttrinn. Til sammen +150 % produksjon, mens byggene i en slukket tidsalder lager halvparten. Vokterhus (`fx.guard`) demper det. Måling i første runde: 2773 min (46 t) med stjerner, over 79 t uten. Romalder 1855.
    Resten av innholdet: Eieren vil ha alt dette: hendelser med valg, flere terreng, flere bygg og monumenter, og en ny tidsalder etter Romalder.
 6. **Tempo i starten (justert i v0.21).** Eierens lagring: Steinalder 12 min, Bronsealder 18 min, altså ca. 20 % raskere enn boten, og det føltes litt for fort. Boten bruker nå ca. 22, 35, 53, 97 og 194 min på de fem første. Første bygg må alltid ha råd fra start (13 bær).
 
@@ -31,6 +34,7 @@
 - `node tools/late.js <mappe>` tester følget, Nettverk og valgene.
 - `node tools/varde.js <mappe>` tester bygg med egen rolle og Varden. `tempo.js` kjøper dem bare med 1 som siste valg.
 - `node tools/terreng.js <mappe>` tester at hvert terreng har alt innhold, og de fire nye rytmene.
+- `node tools/stille.js <mappe>` tester Stillhetens tid. Tester som laster siden på nytt, må bruke http: nettleseren mister av og til lageret for `file://`, også uten spillet.
 
 ## Den gamle designbibelen (v0.9–v0.11)
 Eieren har sendt den som en pekepinn, ikke en fasit. Nyttig derfra: Steinalder var tenkt til 20–30 min (v0.15 gir ca. 15), terrengene har rytme (rolig, aktiv, optimerende, risiko), hver tidsalder har egen valuta, 1–3 nye ressurser, verksted, monument i fem trinn og gjennombrudd. Tonen er rolig og litt mystisk.
