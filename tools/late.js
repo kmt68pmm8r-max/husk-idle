@@ -40,4 +40,8 @@ await p.evaluate(()=>{Engine.save();Engine.save=()=>{};const o=JSON.parse(localS
 const q=await p.evaluate(()=>Engine.s.res.water/localStorage.vf/3600);ok(Math.abs(q-7.2)<.05,'fravær regnes med følget: '+q.toFixed(2)+' timer full fart (12 t × 60 %)');
 await p.evaluate(()=>{document.querySelector('#reset').onclick();document.querySelector('#rsY').onclick()});
 ok(f.t&&await p.evaluate(()=>!Engine.s.val&&!/blankt skinn/.test(Content.story.br7_2)&&!/blankt skinn/.test(Content.bear[6].t[2])),'Slett alt fjerner svarene fra fortellingen');
+// oppdrag og Arv ved nullstilling
+const qn=await p.evaluate(()=>{const s=Engine.s;s.resets=2;s.arv=1;s.arvTotal=62;s.age='antique';s.done=['monument_stone','tech_fire','monument_bronze','tech_bronze','monument_antique'];return Object.keys(Content.quests).filter(id=>{s.quests=[{id,ok:1}];return![1,2,3].includes(Content.quests[id].d)||!(Engine.arvGain()>0)})});ok(!qn.length,'alle oppdrag gir et gyldig tall for Arv '+qn);
+const kn=await p.evaluate(()=>{const s=Engine.s;s.quests=[{id:'e11',ok:1}];s.qv=12;setTab('arv');update();const t=document.querySelector('#goUnder').textContent,g=Engine.arvGain();doReset('plains');return{t,g,a:Engine.s.arv,T:Engine.s.arvTotal}});ok(new RegExp('\\+'+kn.g+' Arv').test(kn.t)&&kn.a===1+kn.g&&kn.T===62+kn.g,'knappen viser tallet, og Arven øker riktig '+JSON.stringify(kn));
+ok(await p.evaluate(()=>{const f=Engine.arvGain,a=Engine.s.arv,t=Engine.s.arvTotal;Engine.arvGain=()=>NaN;doReset('plains');Engine.arvGain=f;return Engine.s.arv===a&&Engine.s.arvTotal===t}),'ugyldig gevinst ødelegger ikke Arven');
 ok(!er.length,'ingen feil '+er);await b.close();console.log(bad?bad+' feil':'Alt grønt');process.exit(bad?1:0)})().catch(e=>{console.error('STOPP',e.message.slice(0,600));process.exit(1)})
