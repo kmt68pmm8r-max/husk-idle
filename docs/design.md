@@ -25,6 +25,7 @@
    Slukk stjernene: `Content.stars`, `s.slukk`, `slukk(id)`. Én per monumenttrinn. Til sammen +150 % produksjon, mens byggene i en slukket tidsalder lager halvparten. Vokterhus (`fx.guard`) demper det. Måling i første runde: 2773 min (46 t) med stjerner, over 79 t uten. Romalder 1855.
    **v0.27 (bygget, ikke publisert): nytt Arv-tre.** Eieren vil ha hundrevis av oppgraderinger, så alle 277 noder, priser og virkninger er uendret. Eieren vil ha penere og enklere bruk, ikke nye evner nå. Ett tre på forsiden (`PL` gir plass til hver gren), rekker i hver gren (`Arv.rows`), søk, «Har råd til», kjøp av flere og mål (`s.arvMal`).
    `mr` på en node er nå en bolk, og `Content.arvAt` gir hvor mye Arv som må være tjent (`Engine.arvEver()`, `s.arvBase` + `s.arvTotal`). Ekko flytter `arvTotal` til `arvBase`. Bruk bare `nodeVisible` for å avgjøre om en node kan kjøpes.
+   **v0.28:** bunnlinjen løsnet på iPhone. Siden selv ruller aldri mer, bare `#page`. Bruk `#page` til rulling, ikke `window`, og ikke gi `#dock` `position:fixed`.
    Resten av innholdet: Eieren vil ha alt dette: hendelser med valg, flere terreng, flere bygg og monumenter, og en ny tidsalder etter Romalder.
 6. **Tempo i starten (justert i v0.21).** Eierens lagring: Steinalder 12 min, Bronsealder 18 min, altså ca. 20 % raskere enn boten, og det føltes litt for fort. Boten bruker nå ca. 22, 35, 53, 97 og 194 min på de fem første. Første bygg må alltid ha råd fra start (13 bær).
 

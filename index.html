@@ -17,7 +17,7 @@
 :root{--bg:#f4efe6;--card:#fffaf0;--ink:#2b2620;--mute:#5c5245;--warn:#a04a38;--ember:#c96a24;--acc:#c0703a;--ok:#4f8a4f;--line:#e2d8c6;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1913;--card:#2a241b;--ink:#efe6d6;--mute:#b3a794;--warn:#dd8f7a;--ember:#e8893c;--acc:#e0914f;--ok:#7fbf7f;--line:#3d3528}}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:560px;margin:0 auto;padding:12px}
@@ -161,7 +161,6 @@ body{background:var(--bg)!important}
 /* Arv */
 #arvsum .bons{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}#arvsum .bons span{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
 #arvtree{position:fixed;inset:0;z-index:44;background:radial-gradient(circle at 50% 88%,#38261a,#15100c 62%);color:#efe6d6;display:none;flex-direction:column}#arvtree.on{display:flex}#arvtree .sub{color:#b8ab98;font-size:13px}
-body.noscroll{overflow:hidden}
 #arvtree button{min-height:44px;background:#33281e;color:#efe6d6;border:1px solid #55463a;border-radius:12px;font-size:15px}#arvtree button:disabled{opacity:1;color:#a89a88;background:none}#arvtree button:focus-visible,#asok:focus-visible{outline:2px solid #f2c15a;outline-offset:2px}
 .ath{display:flex;align-items:center;gap:10px;padding:10px 14px 6px;padding-top:calc(10px + env(safe-area-inset-top,0px))}.ath b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#atarv{margin-left:auto;color:#f2c15a;font-weight:700;white-space:nowrap}
 .atl{display:flex;gap:8px;padding:4px 14px 8px}#asok{flex:1;min-width:0;height:44px;box-sizing:border-box;font-family:inherit;font-size:16px;padding:0 12px;border-radius:12px;border:1px solid #55463a;background:#1d1610;color:#efe6d6}#asok::placeholder{color:#a89a88}#arvtree #arad{white-space:nowrap}#arvtree #arad.on{background:#f2c15a;border-color:#f2c15a;color:#241a10}
@@ -233,7 +232,8 @@ body.noscroll{overflow:hidden}
 #goUnder:disabled{background:none;border:none;color:var(--mute);font-size:13px;padding:4px 0;box-shadow:none}
 #res.res{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible!important}
 #res .r{flex:none!important;min-width:0}#res .r span{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#res .r b{font-size:13px}
-body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+/* siden selv ruller aldri, bare #page. Da kan ikke bunnlinjen løsne på iPhone */
+html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column}#page{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scroll-padding-top:env(safe-area-inset-top,0px)}#page main{padding-bottom:16px}
 #blds .card:not(.goal) .row button small{font-size:11px;line-height:13px}
 .tgt{min-width:30px;height:30px;border-radius:15px;font-size:15px}
 .card.goal .row{margin:6px 0 4px}.gmore{margin:4px 0}.gmore summary{cursor:pointer;font-size:12px;color:var(--mute)}
@@ -249,7 +249,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 #blds .card.xcard{display:block!important;min-height:0}
 .card.goal .grow .go:disabled{background:transparent!important;color:var(--mute)!important;border:1px dashed var(--line)!important;opacity:1!important}
 /* v0.15 */
-#dock{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+#dock{position:relative;flex:none;z-index:7;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
 #dock>*{max-width:536px;margin-left:auto;margin-right:auto}
 #dock #toast{position:static;max-height:30vh;overflow:auto;margin-bottom:8px;font-size:14px;line-height:1.4}
 #dock .hk-hint{position:static;margin-bottom:8px;box-shadow:none;animation:none}
@@ -307,7 +307,7 @@ h2{font-size:15px;margin:24px 0 8px}#mb h4,#rcard h4,#quests .qh,.cat{font-size:
 </style>
 </head>
 <body>
-<main>
+<div id="page"><main>
   <div id="top"><div class="sub" id="brand">HUSK</div><h1 id="ageName"></h1><div class="sub" id="ageSub"></div><div class="sub" id="terrst"></div><div id="scene"></div></div>
   <div class="res t-top" id="res"></div><div id="resall" class="sub t-top" style="text-align:right;margin:2px 0 0;cursor:pointer;text-decoration:underline"></div>
   <section class="tab" data-t="bygg">
@@ -322,7 +322,7 @@ h2{font-size:15px;margin:24px 0 8px}#mb h4,#rcard h4,#quests .qh,.cat{font-size:
   <section class="tab" data-t="mer"><div id="sysmenu"><div class="smb"><div class="smh"><b style="font-size:17px">Innstillinger</b><button id="smx">Lukk</button></div><h2>System</h2><div class="row"><button id="testm">Testmodus</button><button id="save">Lagre</button><button id="export">Eksporter</button><button id="import">Importer</button><button id="reset">Nullstill</button><button id="sndb">Lyd: av</button><button id="vibb">Vibrasjon: av</button></div>
 <div class="sub" id="stat" style="margin-top:8px"></div>
 <h2>Versjoner</h2><div id="ver"></div></div></div></section>
-</main>
+</main></div>
 <div id="modal"><div id="mb"></div></div><div id="dock"><div id="toast"></div><div id="dockrow"><button id="guide"></button></div><nav id="tabbar" aria-label="Faner"><button data-tab2="bygg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg><span>Bygg</span><i></i></button><button data-tab2="mon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20V9M19 20V9M12 20V9M3 9l9-5 9 5z"/></svg><span>Monumenter</span><i></i></button><button data-tab2="arv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 14l-5-4M12 12l5-4"/><circle cx="6" cy="8" r="2.5"/><circle cx="18" cy="6.500" r="2.5"/><circle cx="12" cy="5" r="2"/></svg><span>Arv</span><i></i></button><button data-tab2="kron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/></svg><span>Krønike</span><i></i></button><button id="gear" data-tab2="mer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.500"/><circle cx="12" cy="12" r="1.500"/><circle cx="19" cy="12" r="1.500"/></svg><span>Mer</span><i></i></button></nav></div>
 <script>
 /* ============ 1. INNHOLD (data) – nye tidsaldre/terrenger registreres her ============ */
@@ -1406,7 +1406,7 @@ $('#click').onclick=e=>{ const b0=Engine.s.res.berries; Engine.click(); { const 
 $('#save').onclick=()=>toast(Engine.save()?'Lagret.':'Kunne ikke lagre i denne nettleseren.');
 $('#resall').onclick=()=>{ Engine.s.resAll=!Engine.s.resAll; update(); };
 
-$('#reset').onclick=()=>{ modal('<h3 style="margin:0 0 6px">Slette alt?</h3><p>Hele spillet slettes, også Arv, påskeegg og fortellingen. Angrer du, ligger spillet en stund under Sikkerhetskopier i Mer.</p><div class="row" style="margin-top:8px"><button class="p" id="rsY" style="background:#c0463a;border-color:#c0463a">Slett alt</button> <button data-x="1">Avbryt</button></div>'); $('#rsY').onclick=()=>{ Engine.backup('r',true); Engine.s=Engine.fresh(); Engine.migrate(); applyVal(); try{ localStorage.removeItem('tidsaldrene_v3'); }catch(e){} $('#modal').style.display='none'; window.monSig=''; build(); applyPalette(); renderLog(); renderNodes(); update(); Engine.save(); toast('Spillet er slettet. Stammen begynner på nytt ved bålet.'); window.scrollTo(0,0); }; };
+$('#reset').onclick=()=>{ modal('<h3 style="margin:0 0 6px">Slette alt?</h3><p>Hele spillet slettes, også Arv, påskeegg og fortellingen. Angrer du, ligger spillet en stund under Sikkerhetskopier i Mer.</p><div class="row" style="margin-top:8px"><button class="p" id="rsY" style="background:#c0463a;border-color:#c0463a">Slett alt</button> <button data-x="1">Avbryt</button></div>'); $('#rsY').onclick=()=>{ Engine.backup('r',true); Engine.s=Engine.fresh(); Engine.migrate(); applyVal(); try{ localStorage.removeItem('tidsaldrene_v3'); }catch(e){} $('#modal').style.display='none'; window.monSig=''; build(); applyPalette(); renderLog(); renderNodes(); update(); Engine.save(); toast('Spillet er slettet. Stammen begynner på nytt ved bålet.'); $('#page').scrollTo(0,0); }; };
 let last=performance.now(), acc=0;
 setInterval(()=>{ if(document.hidden&&performance.now()-rafT>1500){ last=performance.now(); return; } const n=performance.now(), dt=Math.min((n-last)/1000,1); last=n; Engine.tick(dt); autoReset(); eggTick(dt); acc+=dt; update(); if(acc>10){acc=0;Engine.save();} },200);
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) Engine.save(); else { const sec=(Date.now()-Engine.s.t)/1000; if(sec>=60){ const o=Engine.offline(); if(o) toast('Borte i '+fmtT(o.sec)+'. Produksjonen gikk med '+Math.round(Math.min(1,Engine.OFFLINE.rate+Engine.fx.offRate)*100)+' % mens du var borte.',6000); } else for(let i=0;i<Math.floor(sec);i++) Engine.tick(1); last=performance.now(); Engine.save(); update(); } });
@@ -1428,6 +1428,7 @@ Engine.on('stage',d=>{ const g=Content.goals[d.id]; if(g&&!g.m2&&d.k===2) tell('
 
 /* ===== Versjonsliste ===== */
 Content.versions=[
+ {v:'0.28',n:'Bunnlinjen står fast',l:['Linjen med fanene kunne løsne og flytte seg over siden på iPhone. Nå ligger den fast, og bare innholdet over ruller.']},
  {v:'0.27',n:'Nytt Arv-tre',l:['Arv-treet er tegnet på nytt: et tre som vokser fra bålet og får et blad for hver oppgradering. Trykk på en gren for å åpne den. Alt du har kjøpt, er med.','Søk i oppgraderingene, vis bare det du har råd til, eller kjøp flere på én gang. Du ser hva du har før og etter hvert kjøp.','Sett en oppgradering som mål og spar mot den.','Oppgraderingene åpnes nå av hvor mye Arv du har tjent, ikke av antall nullstillinger.']},
  {v:'0.26',n:'Stillhetens tid',l:['En ny tidsalder etter Romalder, med åtte nye bygg, verksted, Vokterhus, to monumenter og egne tekster. Du får belønningen for Romalderen som før, også om du ikke går videre.','Slukk stjernene: hver stjerne er en tidsalder. Lyset styrker alt som er igjen, men tidsalderen du slukker, blir svakere.','Fullfører du Stillhetens tid, får du +60 Arv til.']},
  {v:'0.25',n:'Fire nye terreng',l:['Myrland for deg som er mye borte, Jungel der klikk rydder stier, Terrasseland der du vil ha litt av alt, og Stormland der været bestemmer.','Hvert terreng har egne monumenter, tre egne bygg, to naturhendelser og egne tekster. De åpnes i Arv-treet.','Slette er vanskeligere: bonusen for mange bygg vokser halvparten så fort etter +40 %. Starten går omtrent som før, men resten av runden tar lengre tid.','Naturhendelser viser nå den virkelige styrken der monumentene gjør dem større.']},
@@ -1704,7 +1705,7 @@ window.sceneExtra=function(){ const X=base?base():{pre:'',post:'',sig:''}, s=Eng
     pre+=`<g transform="translate(0,${GY+19})"><rect x="0" y="0" width="${W}" height="3" fill="#5a4c3c" opacity=".55"/>${rep(14,(i)=>`<rect x="${i*30}" y="-4" width="6" height="4" rx="1" fill="${run?col:'#8a8480'}" class="${run?'hk-belt':''}"/>`)}${run?'':`<text x="200" y="-6" text-anchor="middle" font-size="7" fill="#c0463a" font-family="system-ui">${Content.resources[ef.lack].name} mangler</text>`}</g>`; }
   return {pre:X.pre+pre,post:X.post,sig:X.sig+'|o'+sig,shake:X.shake}; };
 // --- 4: parallakse ---
-addEventListener('scroll',()=>{ document.documentElement.style.setProperty('--sy',Math.min(600,scrollY)); },{passive:true});
+document.querySelector('#page').addEventListener('scroll',e=>{ document.documentElement.style.setProperty('--sy',Math.min(600,e.target.scrollTop)); },{passive:true});
 // --- 2: monumentøyeblikk ---
 function moment(g){ if(rm()) return; const sc=$('#scene'); if(!sc) return; { const R=sc.getBoundingClientRect(); if(R.bottom<0||R.top>innerHeight) return; } sc.classList.remove('hk-zoom'); void sc.offsetWidth; sc.classList.add('hk-zoom');
   const o=document.createElement('div'); o.className='hk-moment'; o.innerHTML=`<div class="hk-rays"></div>${rep(24,(i,a,b,d)=>`<i style="left:${(60+a*35).toFixed(0)}%;animation-delay:${(d*0.8).toFixed(2)}s;background:${i%2?'#f6dc8a':Content.ages[g.age].palette.acc}"></i>`)}<b>${Engine.mName(g)} står ferdig</b>`; sc.append(o); setTimeout(()=>{ o.remove(); sc.classList.remove('hk-zoom'); },4200); }
@@ -2217,8 +2218,8 @@ function openTree(){ tOpen=true; cur=null; q=''; rad=ask=false; kort=null; windo
   if(!o){ o=document.createElement('div'); o.id='arvtree'; o.innerHTML='<div class="ath"><button id="atb" aria-label="Tilbake til treet">‹<span> Treet</span></button><b id="atn"></b><span id="atarv"></span><button id="atx">Lukk</button></div><div class="atl"><input id="asok" type="search" placeholder="Søk i treet" aria-label="Søk i oppgraderinger" autocomplete="off"><button id="arad">Har råd til</button></div><div id="abody"></div><div class="abot"><div id="agoal"></div><div id="abk"></div></div><div id="atcard" role="dialog"></div>'; document.body.append(o);
     $('#atx').onclick=closeTree; $('#atb').onclick=()=>go(null); $('#asok').oninput=e=>{ q=e.target.value; draw(); $('#abody').scrollTop=0; }; $('#arad').onclick=()=>{ rad=!rad; draw(); $('#abody').scrollTop=0; };
     o.addEventListener('click',e=>{ const t=e.target.closest('[data-br],[data-kj],[data-kort],[data-grp],[data-mal]'); if(!t||t.disabled) return; const d=t.dataset; if(d.br) go(d.br); else if(d.kj) buyMany([by[d.kj]]); else if(d.kort) card(d.kort); else if(d.grp){ unf[d.grp]=!unf[d.grp]; draw(); } else if(d.mal!==undefined) setGoal(S().arvMal===d.mal?null:d.mal); }); }
-  $('#asok').value=''; $('#atcard').classList.remove('on'); o.classList.add('on'); document.body.classList.add('noscroll'); draw(); $('#abody').scrollTop=0; }
-function closeTree(){ tOpen=false; kort=null; $('#arvtree').classList.remove('on'); document.body.classList.remove('noscroll'); renderNodes(); }
+  $('#asok').value=''; $('#atcard').classList.remove('on'); o.classList.add('on'); draw(); $('#abody').scrollTop=0; }
+function closeTree(){ tOpen=false; kort=null; $('#asok').blur(); $('#arvtree').classList.remove('on'); scrollTo(0,0); /* iPhone kan la siden stå forskjøvet etter tastaturet */ renderNodes(); }
 function card(id){ const n=by[id], c=$('#atcard'), r=n&&rows(n.br).find(r=>r.L.includes(n)); if(!r) return; const ny=kort!==id, st=c.querySelector('.agl'), top=st?st.scrollTop:0; kort=id; const nx=next(r), lt=nx?lockTxt(nx):'', D=nx&&!/^Du valgte/.test(lt)?diff(nx):[];
   c.innerHTML='<div class="act"><span><span class="sub">'+BRN[n.br]+'</span><b>'+(r.name||(nx?nm(nx):nm(n)))+'</b></span><button id="acx">Lukk</button></div>'+(nx?'<p>'+(r.L.length>1?'Neste: ':'')+nx.desc+'</p>'+(D.length?'<div class="adiff">'+D.map(x=>'<div><span>'+x[0]+'</span><span>'+x[1]+' → <b>'+x[2]+'</b></span></div>').join('')+'</div>':'')+(lt?'<p class="alk">'+LOCK+lt+'</p>':'<button class="ak bred" data-kj="'+nx.id+'"'+(can(nx)?'':' disabled')+'>Kjøp for '+tal(nx.cost)+' Arv</button>'):'<p>Alt i denne rekken er kjøpt.</p>')+
     '<div class="agl">'+r.L.map(x=>{ const o=own(x), l=o?'':lockTxt(x), m=S().arvMal===x.id; return '<div class="agr'+(o?' own':'')+'"><span><b>'+nm(x)+'</b><span class="sub">'+x.desc+(o?'':' · '+tal(x.cost)+' Arv')+(l&&!/^Krever/.test(l)?'<br>'+l:'')+'</span></span>'+(o?'<i aria-label="Kjøpt">✓</i>':/^Du valgte/.test(l)?'':'<button data-mal="'+x.id+'" class="'+(m?'on':'')+'" aria-pressed="'+m+'">'+(m?'Mål ✓':'Sett mål')+'</button>')+'</div>'; }).join('')+'</div>';
@@ -2261,7 +2262,7 @@ window.ageHead=function(h,a){ ah0(h,a); const A=C.ages[a], P=SK[a]||[], lit=litO
 document.querySelectorAll('.ageh').forEach(h=>ageHead(h,h.dataset.a));
 const relit=()=>document.querySelectorAll('.ageh').forEach(h=>{ const a=h.dataset.a, P=SK[a]||[], nL=Math.round(litOf(a)*P.length); if(+h.dataset.lit!==nL) ageHead(h,a); });
 E.on('stage',relit); E.on('goal',relit);
-let raf=0; addEventListener('scroll',()=>{ if(raf) return; raf=requestAnimationFrame(()=>{ raf=0; document.querySelectorAll('.ageh .bsky').forEach(sv=>{ const r=sv.parentNode.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; sv.style.transform='translateX('+((r.top/innerHeight-0.5)*-14).toFixed(1)+'px)'; }); }); },{passive:true});
+let raf=0; $('#page').addEventListener('scroll',()=>{ if(raf) return; raf=requestAnimationFrame(()=>{ raf=0; document.querySelectorAll('.ageh .bsky').forEach(sv=>{ const r=sv.parentNode.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; sv.style.transform='translateX('+((r.top/innerHeight-0.5)*-14).toFixed(1)+'px)'; }); }); },{passive:true});
 // --- verkstedbånd som passer tidsalderen ---
 const W=400, GY=96;
 const walker=(c,load)=>`<circle cx="0" cy="-15" r="2.2" fill="#4a3c30"/><path d="M0 -13v7M0 -6l-2.5 6M0 -6l2.5 6M0 -11l-3 4M0 -11l3 3" stroke="#4a3c30" stroke-width="1.4" fill="none" stroke-linecap="round"/>${load}`;
@@ -2606,8 +2607,6 @@ const gb=$('#guide'); let gel=null, gs=''; $('#dockrow').append($('#qtyb'));
 gb.onclick=()=>{ const d=gel&&gel(); if(!d) return; const s=S(), g=C.goals[Object.keys(els.g).find(k=>els.g[k]===d)]; if(g){ if(s.fold&&s.fold[g.age]){ s.fold[g.age]=0; const w=bodyOf(g.age); w.style.display=''; const h=w.previousElementSibling; if(h) ageHead(h,g.age); } if(s.gFold&&s.gFold[g.age]) s.gFold[g.age]=false; update(); }
   goTo(d); flash(d); };
 function renderGuide(){ const G=guideState(); gb.style.visibility=G?'':'hidden'; if(!G) return; gel=G.el; const h='<b></b><small></small><i style="width:'+Math.round(Math.max(0,Math.min(1,G.p))*100)+'%"></i>', sg=G.t+'|'+G.s+'|'+h; if(sg===gs) return; gs=sg; gb.innerHTML=h; gb.children[0].textContent=G.t; gb.children[1].textContent=G.s; gb.classList.toggle('ready',G.ok); }
-// siden får alltid luft nederst tilsvarende feltet
-const dock=$('#dock'), pad=()=>{ document.body.style.paddingBottom=(dock.offsetHeight+16)+'px'; }; if(window.ResizeObserver) new ResizeObserver(pad).observe(dock); pad();
 const up=update; update=function(){ up(); try{ stClass(); renderGuide(); }catch(e){} };
 stClass(); update();
 })();
@@ -2635,9 +2634,9 @@ check(); setInterval(check,60000); document.addEventListener('visibilitychange',
 (function(){
 const C=Content, E=Engine, S=()=>Engine.s, $=q=>document.querySelector(q), $$=q=>document.querySelectorAll(q);
 let tab='', pos={}; const xh=$('#xhost');
-window.setTab=function(t){ if(t===tab) return; if(tab) pos[tab]=scrollY; tab=t; document.body.dataset.tab=t; $$('#tabbar button').forEach(b=>{ const on=b.dataset.tab2===t; b.classList.toggle('on',on); if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); }); scrollTo(0,pos[t]||0);
+window.setTab=function(t){ if(t===tab) return; if(tab) pos[tab]=$('#page').scrollTop; tab=t; document.body.dataset.tab=t; $$('#tabbar button').forEach(b=>{ const on=b.dataset.tab2===t; b.classList.toggle('on',on); if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); }); $('#page').scrollTo(0,pos[t]||0);
   if(t==='kron'){ const s=S(); renderLog(); s.logSeen=s.seen.length; } dots(); };
-$$('#tabbar button').forEach(b=>{ if(b.id!=='gear') b.onclick=()=>{ if(tab===b.dataset.tab2) scrollTo({top:0,behavior:'smooth'}); else { setTab(b.dataset.tab2); update(); } }; });
+$$('#tabbar button').forEach(b=>{ if(b.id!=='gear') b.onclick=()=>{ if(tab===b.dataset.tab2) $('#page').scrollTo({top:0,behavior:'smooth'}); else { setTab(b.dataset.tab2); update(); } }; });
 // åpner riktig fane og gruppe før siden ruller til kortet
 window.goTo=function(d){ if(!d) return; const t=d.closest('.tab'); if(t) setTab(t.dataset.t); const g=d.closest('.mgrp'); if(g) g.classList.remove('cl'); const w=d.closest('.agebody'), h=w&&w.previousElementSibling; if(h&&S().fold&&S().fold[h.dataset.a]){ S().fold[h.dataset.a]=0; w.style.display=''; ageHead(h,h.dataset.a); update(); } d.scrollIntoView({block:'center',behavior:'smooth'}); };
 // --- monumentene flyttes til sin fane ---
