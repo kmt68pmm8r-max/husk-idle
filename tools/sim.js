@@ -19,7 +19,7 @@ window.SIM=(function(){for(let i=1;i<9999;i++){clearInterval(i);clearTimeout(i);
     if(window.__roles)for(const id in C.roles){const b=C.buildings[id];if(C.ages[b.age].order<=ao){const c=E.bulkCost(b,E.own(id).n,1);for(const k in c)c[k]*=2;if(E.canPay(c)){E.buy(id,1);n++;did=1;}}}
     if(g2x()){n++;did=1;}
     for(let i=0;i<(visit?80:6);i++){const id=E.autoPick('buy');if(!id)break;E.buy(id,1);n++;did=1;}
-    for(let i=0;i<(visit?10:2);i++){const u=E.autoPick('up');if(!u)break;E.upgrade(u);n++;did=1;}
+    for(let i=0;i<(visit?50:10);i++){const u=E.autoPick('up');if(!u)break;E.upgrade(u);n++;did=1;}
     if(!did)break;}}
   return{from,min:el/60,marks,n,gap:gap/60,stopp:1};}
  function spendArv(){let ok=true;while(ok){ok=false;const L=C.arvNodes.filter(n=>nodeVisible(n)&&n.cost<=E.s.arv&&!['last','wx','auto'].includes(n.br)&&!n.ex).sort((a,b)=>a.cost-b.cost);if(L[0]){E.s.arv-=L[0].cost;E.s.nodes.push(L[0].id);E._fxs=null;ok=true;}}}
