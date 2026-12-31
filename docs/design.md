@@ -28,6 +28,7 @@
    **v0.28:** bunnlinjen løsnet på iPhone. Siden selv ruller aldri mer, bare `#page`. Bruk `#page` til rulling, ikke `window`, og ikke gi `#dock` `position:fixed`.
    **v0.29:** eieren syntes prosentkjøpene ikke ga noe ved 10, 25, 50 og 100. Det stemte: `amp`-bygg brukte aldri milepælene. Nå har de egne hopp (`AMPMS`), nivåene er delt i fem små med hopp (`LVMS`), og hvert hopp i en tidligere tidsalder gir +1 % (`grunnmur()`). Kortet må alltid vise hoppet bygget faktisk får (`nextReward(b,n)`).
    `f.lvl` regnes fortsatt per gammelt nivå, altså per fem nye. `s.lvv=2` betyr at nivåene i lagringen er ganget med fem. `tools/niva.js` tester dette, og `tools/hopp.js` viser hvor mange hopp som er innen ti minutter.
+   **v0.30:** klikk ga ca. 1 mat uansett. Eieren valgte «Fart på alt», ca. +25 % ved fem klikk i sekundet (`s.varme`, `klikkTak()`). Farten holdes utenfor `rates(true)`. Jungel bruker `s.sti` i stedet.
    Resten av innholdet: Eieren vil ha alt dette: hendelser med valg, flere terreng, flere bygg og monumenter, og en ny tidsalder etter Romalder.
 6. **Tempo i starten (justert i v0.21).** Eierens lagring: Steinalder 12 min, Bronsealder 18 min, altså ca. 20 % raskere enn boten, og det føltes litt for fort. Boten bruker nå ca. 22, 35, 53, 97 og 194 min på de fem første. Første bygg må alltid ha råd fra start (13 bær).
 

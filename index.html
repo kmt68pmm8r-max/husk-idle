@@ -234,8 +234,8 @@ body{background:var(--bg)!important}
 #res .r{flex:none!important;min-width:0}#res .r span{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#res .r b{font-size:13px}
 /* siden selv ruller aldri, bare #page. Da kan ikke bunnlinjen løsne på iPhone */
 html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column}#page{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scroll-padding-top:env(safe-area-inset-top,0px)}#page main{padding-bottom:16px}
-#blds .card:not(.goal) .row button small{font-size:11px;line-height:13px}
-#blds .hop{grid-area:h;font-size:12px;line-height:15px;display:flex;flex-wrap:wrap;column-gap:10px}#blds .hop span{white-space:nowrap}#blds .pc{font-style:normal}@media(max-width:350px){#blds .pc{display:none}#blds .card:not(.goal) .row .up{font-size:12px}}
+#blds .card:not(.goal) .row button small{font-size:11px;line-height:13px;letter-spacing:-.2px}
+#blds .hop{grid-area:h;font-size:12px;line-height:15px;display:flex;flex-wrap:wrap;column-gap:10px}#blds .hop span{white-space:nowrap}#blds .pc{font-style:normal}@media(max-width:350px){#blds .pc{display:none}#blds .card:not(.goal) .row button{font-size:12px;padding:3px 1px;white-space:nowrap}}
 .tgt{min-width:30px;height:30px;border-radius:15px;font-size:15px}
 .card.goal .row{margin:6px 0 4px}.gmore{margin:4px 0}.gmore summary{cursor:pointer;font-size:12px;color:var(--mute)}
 .card.goal .go:disabled{opacity:1;background:transparent;border:1px dashed var(--line);color:var(--mute)}
@@ -270,7 +270,7 @@ body.st0 #qtyb,body.st1 #qtyb{display:none!important}
 /* v0.17: faner */
 .tab{display:none}body[data-tab=bygg] .tab[data-t=bygg],body[data-tab=mon] .tab[data-t=mon],body[data-tab=arv] .tab[data-t=arv],body[data-tab=kron] .tab[data-t=kron],body[data-tab=mer] .tab[data-t=mer]{display:block}
 body:not([data-tab=bygg]) #top,body:not([data-tab=bygg]):not([data-tab=mon]) #res.t-top,body:not([data-tab=bygg]):not([data-tab=mon]) #resall,body:not([data-tab=bygg]):not([data-tab=mon]) #target,body:not([data-tab=bygg]):not([data-tab=mon]) #dockrow,body:not([data-tab=bygg]) #qtyb{display:none!important}
-#top{position:relative}#brand{position:absolute;right:0;top:4px;letter-spacing:.35em;font-weight:600}#click{margin-bottom:8px}
+#top{position:relative}#brand{position:absolute;right:0;top:4px;letter-spacing:.35em;font-weight:600}#click{margin-bottom:8px;min-height:44px;background-image:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.75));background-repeat:no-repeat;background-position:0 100%;background-size:calc(var(--v,0)*100%) 3px}
 .tab>h2:first-child{margin-top:14px}
 #res.t-top{max-height:min(38vh,250px);overflow:hidden auto!important;overscroll-behavior:contain}
 #tabbar{display:flex;gap:2px;margin-top:6px}#dockrow+#tabbar{border-top:0}
@@ -758,9 +758,9 @@ Content.arvAt={1:20,3:60,7:250,12:500,15:800,20:1200,30:2500,40:4500,45:6000,60:
  N('a7','auto','Terrengrotasjon','Auto-reset roterer mellom åpne terreng',40000,a6,60,f=>f.autoRot=1);
  let iq=a1; [[2,60,3],[2,200,7],[2,700,12],[1.5,2500,20],[1,9000,30],[0.5,30000,40],[0.3,120000,60]].forEach(([d,c,mr],i)=>{ iq=N('i'+i,'auto','Raskere hender '+rom[i],'Hjelperen kjøper '+d+' s raskere',c,iq,mr,f=>f.autoInt-=d); });
  let bq=a2; [[300,7],[3000,20],[40000,40]].forEach(([c,mr],i)=>{ bq=N('b'+i,'auto','Flere hender '+rom[i],'Hjelperen kjøper ett bygg ekstra per runde',c,bq,mr,f=>f.autoN+=1); });
- let cq=null; [[1,0],[5,0],[25,1],[120,3],[600,7]].forEach(([c,mr],i)=>{ cq=N('k'+i,'auto','Hurtighånd '+rom[i],'Klikk ×2',c,cq,mr,f=>f.click*=2); });
- N('ka1','auto','Keystone: Stille orden','Hjelperen er dobbelt så rask, men klikk gir halvparten',250000,a6,80,f=>{f.autoInt*=0.5;f.click*=0.5;},'ka2');
- N('ka2','auto','Keystone: Aktiv ånd','Klikk ×5, men hjelperen er tregere',250000,null,80,f=>{f.click*=5;f.autoInt*=1.5;},'ka1');
+ let cq=null; [[1,0],[5,0],[25,1],[120,3],[600,7]].forEach(([c,mr],i)=>{ cq=N('k'+i,'auto','Hurtighånd '+rom[i],'Klikk ×2 og høyere tak for farten klikk gir',c,cq,mr,f=>f.click*=2); });
+ N('ka1','auto','Keystone: Stille orden','Hjelperen er dobbelt så rask, men klikk gir halvparten, og farten når ikke like høyt',250000,a6,80,f=>{f.autoInt*=0.5;f.click*=0.5;},'ka2');
+ N('ka2','auto','Keystone: Aktiv ånd','Klikk ×5 og høyere tak for farten klikk gir, men hjelperen er tregere',250000,null,80,f=>{f.click*=5;f.autoInt*=1.5;},'ka1');
  // --- Tid ---
  let t1=null; [[4,2,0],[4,10,3],[4,60,15],[12,400,40]].forEach(([h,c,mr],i)=>{ t1=N('o'+i,'time','Lang hvile '+rom[i],'Offline-tak +'+h+' t',c,t1,mr,f=>f.offCap+=h); });
  let t2=null; [[3,0],[20,7],[120,20],[800,45]].forEach(([c,mr],i)=>{ t2=N('or'+i,'time','Søvnig produksjon '+rom[i],'Offline-rate +10 %',c,t2,mr,f=>f.offRate+=0.1); });
@@ -811,7 +811,7 @@ Content.vardeB=n=>{ const k=Content.vardeK(n); return k===12?.5:k*.03; };
 // Følget: én bærer per Ekko, for alltid. [bærer i Content.bear, fordel, virkning]
 Content.fol=[['Siv','Kunnskap ×1,25',f=>f.res.knowledge=(f.res.knowledge||1)*1.25],['Falk','Produksjonen mens du er borte +10 prosentpoeng',f=>f.offRate+=.1],['Stein','Produksjonen går 4 timer lenger mens du er borte',f=>f.offCap+=4],
  ['Ylva','All mat ×1,25',f=>f.cat.Mat=(f.cat.Mat||1)*1.25],['Svale','Arv ×1,15',f=>f.arvGain*=1.15],['Odd','Alle materialer ×1,2',f=>f.cat.Materialer=(f.cat.Materialer||1)*1.2],
- ['Hauk','Alle verdier ×1,2',f=>f.cat.Verdier=(f.cat.Verdier||1)*1.2],['Una','Monumenter og gjennombrudd koster 10 % mindre',f=>f.goalCost*=.9],['Sol','Hvert trykk gir ×3',f=>f.click*=3]];
+ ['Hauk','Alle verdier ×1,2',f=>f.cat.Verdier=(f.cat.Verdier||1)*1.2],['Una','Monumenter og gjennombrudd koster 10 % mindre',f=>f.goalCost*=.9],['Sol','Hvert trykk gir ×3 og høyere tak for farten',f=>f.click*=3]];
 const Engine = {
   VERSION:1, KEY:'husk_v15',
   COST_GROWTH:1.15, MILESTONES:[[10,2],[25,2],[50,3],[100,4],[250,5]], UPG_MULT:15, LVL:0.1,
@@ -912,7 +912,7 @@ const Engine = {
   stageInfo(g){ const s=this.s, n=g.stages.length, k=s.stg[g.id]||0, st=g.stages[Math.min(k,n-1)], cost={}; for(const r in g.cost) cost[r]=g.cost[r]*st.w*this.fx.goalCost*this.bytF(g); const have=this.ageCount(g.age), t=(s.agT[g.age]||0); return {k,st,cost,have,t,ok:k<n&&have>=st.gate&&this.canPay(cost)}; },
   stage(id){ const g=Content.goals[id], s=this.s; if(s.done.includes(id)||(g.requires||[]).some(r=>!s.done.includes(r))) return false; const i=this.stageInfo(g); if(!i.ok) return false; this.pay(i.cost); s.stg[id]=i.k+1; if(s.stg[id]>=g.stages.length){ s.done.push(id); this.emit('goal',{id}); } else this.emit('stage',{id,k:i.k}); return true; },
   ampMult(a){ let m=1; for(const id in this.s.b){ const b=Content.buildings[id]; if(b&&b.amp&&b.amp.target==='producer'&&(a===undefined||b.age===a)) m*=1+this.ampEff(b,this.own(id).n,this.own(id).lv); } return m; },
-  globalMult(){ let m=this.grunnmur(); for(const id in Content.goals){ const g=Content.goals[id]; if(!g.mod||!g.mod.global) continue; const c=this.s.done.includes(id)?1:(g.stages?((this.s.stg||{})[id]||0)/g.stages.length:0); if(c>0) m*=Math.pow(g.mod.global+(g.type==='monument'?this.fx.mon:0),c); }
+  globalMult(){ let m=this.grunnmur()*(this._noEv||this.terr().trail?1:1+(this.s.varme||0)); for(const id in Content.goals){ const g=Content.goals[id]; if(!g.mod||!g.mod.global) continue; const c=this.s.done.includes(id)?1:(g.stages?((this.s.stg||{})[id]||0)/g.stages.length:0); if(c>0) m*=Math.pow(g.mod.global+(g.type==='monument'?this.fx.mon:0),c); }
     this.mods.forEach(f=>m*=f(this)); return m; },
   buildingMult(b,n){ const o=this.own(b.id); if(n===undefined) n=o.n; return this.levelMult(o.lv)*this.milestoneMult(n)*(1+0.03*n)*(b.cls==='producer'?this.ampMult(b.age):1); },
   rates(steady){ if(steady) this._noEv=1; try{ const r={}; for(const k in Content.resources) r[k]=0; const g=this.globalMult(), W=[];
@@ -929,9 +929,12 @@ const Engine = {
   upgrade(id,k){ k=k||1; const b=Content.buildings[id], o=this.own(id), c=this.upgCost(b,k); if(b.role||!o.n||!this.canPay(c)) return false; this.pay(c); o.lv+=k; this.emit('upgrade',{id,k}); return true; },
   complete(id){ const g=Content.goals[id]; if(g.stages) return this.stage(id); const gc=this.goalCost(g); if(this.s.done.includes(id)||!this.canPay(gc)) return false;
     if((g.requires||[]).some(r=>!this.s.done.includes(r))) return false; this.pay(gc); this.s.done.push(id); this.emit('goal',{id}); return true; },
-  click(){ if(this.terr().trail) this.s.sti=Math.min(.5,(this.s.sti||0)+.01); this.s.res.berries+=1*this.globalMult()*this.fx.click; this.s.clicks++; },
+  // klikk varmer opp hele produksjonen, og mindre jo varmere det er. Fem i sekundet holder ca. 3/4 av taket. Jungel har stier i stedet
+  klikkF(){ return Math.max(.5,Math.min(2,1+Math.log2(this.fx.click)/6)); }, klikkTak(){ return (this.terr().trail?.5:.33)*this.klikkF(); },
+  klikkFart(){ return (this.terr().trail?this.s.sti:this.s.varme)||0; },
+  click(){ const s=this.s, t=this.klikkTak(); if(this.terr().trail) s.sti=Math.min(t,(s.sti||0)+.01); else s.varme=(s.varme||0)+Math.max(0,t-(s.varme||0))*.01; this.s.res.berries+=1*this.globalMult()*this.fx.click; this.s.clicks++; },
   // --- spillløkke ---
-  tick(dt){ if(this.s.sti) this.s.sti=Math.max(0,this.s.sti-dt/1200); dt*=this.fx.speed; const r=this.rates(); for(const k in r){ const v=(this.s.res[k]||0)+r[k]*dt; this.s.res[k]=v<0?0:v; if(r[k]>0) this.s.total[k]=(this.s.total[k]||0)+r[k]*dt; } this.s.played+=dt; this.s.pAll=(this.s.pAll||0)+dt; this.s.runT=(this.s.runT||0)+dt; const ag=this.s.agT||(this.s.agT={}); ag[this.s.age]=(ag[this.s.age]||0)+dt; this.pulses(dt,r); this.autoTick(dt); },
+  tick(dt){ if(this.s.varme){ this.s.varme*=Math.exp(-dt/60); if(this.s.varme<5e-4) this.s.varme=0; } if(this.s.sti) this.s.sti=Math.max(0,this.s.sti-dt/1200); dt*=this.fx.speed; const r=this.rates(); for(const k in r){ const v=(this.s.res[k]||0)+r[k]*dt; this.s.res[k]=v<0?0:v; if(r[k]>0) this.s.total[k]=(this.s.total[k]||0)+r[k]*dt; } this.s.played+=dt; this.s.pAll=(this.s.pAll||0)+dt; this.s.runT=(this.s.runT||0)+dt; const ag=this.s.agT||(this.s.agT={}); ag[this.s.age]=(ag[this.s.age]||0)+dt; this.pulses(dt,r); this.autoTick(dt); },
   // --- lagring ---
   save(){ this.s.t=Date.now(); try{ this.s.rt=this.rates(true); this.s.sv=Content.versions?Content.versions[0].v:this.s.sv; }catch(e){} try{ localStorage.setItem(this.KEY,JSON.stringify(this.s)); return true; }catch(e){ return false; } },
   load(){ let raw=null; try{ raw=localStorage.getItem(this.KEY)||localStorage.getItem('husk_v14')||localStorage.getItem('husk_v13')||localStorage.getItem('husk_v12')||localStorage.getItem('husk_v11')||localStorage.getItem('husk_v10')||localStorage.getItem('husk_v09')||localStorage.getItem('tidsaldrene_v3'); }catch(e){} if(!raw||this.restore(raw)) return raw?true:this.restore(null); for(const b of this.backups()) if(this.restore(b.raw)){ this.rescued=b.t; return true; } return this.restore(null); },
@@ -946,7 +949,7 @@ const Engine = {
   bytF(g){ if(this.s.byt===1&&Content.byt) this.overgang(); const t=this.s.byt; return t&&t[0]===g.age?t[1]:1; },
   restore(raw){ try{ let d=raw&&JSON.parse(raw); if(d&&d.husk&&d.s) d=d.s; if(!d||!d.res) throw 0; const f=this.fresh(); this.s=Object.assign(f,d); if(d.dv===undefined) this.s.dv=1; if(!d.lvv){ for(const k in this.s.b) this.s.b[k].lv=(this.s.b[k].lv||0)*5; this.s.lvv=2; } /* v0.29: ett nivå ble fem små */ this.s.res=Object.assign(f.res,d.res); this.migrate(); if(!d.lvv) this.s.byt=1; return true; }
     catch(e){ this.s=this.fresh(); return false; } },
-  offline(){ const sec=Math.min((Date.now()-this.s.t)/1000,this.OFFLINE.capSec+this.fx.offCap*3600); if(sec<30) return null; if(this.s.sti) this.s.sti=Math.max(0,this.s.sti-sec/1200);
+  offline(){ const sec=Math.min((Date.now()-this.s.t)/1000,this.OFFLINE.capSec+this.fx.offCap*3600); if(sec<30) return null; this.s.varme=0; if(this.s.sti) this.s.sti=Math.max(0,this.s.sti-sec/1200);
     const r=this.s.rt||this.rates(), gain={}; for(const k in r){ gain[k]=(r[k]||0)*sec*Math.min(1,this.OFFLINE.rate+this.fx.offRate); this.s.res[k]=Math.max(0,(this.s.res[k]||0)+gain[k]); } return {sec,gain}; },
   arvEver(){ return (this.s.arvBase||0)+(this.s.arvTotal||0); },
   migrate(){ const s=this.s; if(!s) return; if(s.arvBase==null) s.arvBase=Math.max(0,...Object.keys(Content.arvAt).filter(k=>k<=(s.resets||0)).map(k=>Content.arvAt[k]-(s.arvTotal||0))); // før v0.27 åpnet nullstillinger bolkene
@@ -1121,7 +1124,7 @@ window.gainOf=function(b,k,up){ const o=Engine.own(b.id), f=up?'lv':'n', r0=Engi
 window.DV={};
 window.roll=function(k,v){ const p=DV[k]; if(p===undefined||!isFinite(p)||Math.abs(v-p)<=Math.abs(v)*0.002+0.005) DV[k]=v; else DV[k]=p+(v-p)*0.45; return DV[k]; };
 window.fmtP=function(rel){ const p=rel*100; return (p<10?p.toFixed(1).replace('.',','):Math.round(p))+' %'; };
-window.gainTxt=function(b,ga){ if(!ga) return '—'; if(!b.prod) return '+'+fmtP(ga.rel)+' prod.'; return '+'+fmt(ga.d)+'/s'+(ga.rel>=10?'':ga.rel>=.0005?'<i class="pc"> · +'+fmtP(ga.rel)+'</i>':''); };
+window.gainTxt=function(b,ga){ if(!ga) return '—'; if(!b.prod) return '+'+fmtP(ga.rel)+' prod.'; return '+'+fmt(ga.d)+'/s'+(ga.rel>=9?'':ga.rel>=.0005?'<i class="pc"> · '+(ga.rel>=1?'×'+(1+ga.rel).toFixed(1).replace('.',','):'+'+fmtP(ga.rel))+'</i>':''); };
 window.diffOf=function(b,r0,r1){ let best=null,bv=-1; for(const x in r1){ const d=r1[x]-r0[x]; if(d<=0) continue; const rel=r0[x]>0?d/r0[x]:Infinity, v=b.prod?(b.prod[x]?d:-1):rel; if(v>bv){ bv=v; best={k:x,d,rel}; } } return best; };
 window.evXY=function(e,el){ if(e&&e.clientX) return [e.clientX,e.clientY]; const r=el.getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height/2]; };
 })();
@@ -1198,7 +1201,7 @@ function relRes(){ const s=Engine.s, A=Content.ages[s.age], R=new Set([Content.c
 function update(){
   if(!window.decoDue||decoDue()){ safeRun(()=>renderScene()); safeRun(()=>renderMonRow()); safeRun(()=>window.renderBg&&renderBg()); } const r=Engine.rates(), EF=Engine.eff||{}, s=Engine.s, V=s.vis; for(const k in s.res) if(s.res[k]>0&&!V['r_'+k]){ V['r_'+k]=1; if(els.res[k]) els.res[k].classList.add('new'); } const half=c=>Object.keys(c).every(x=>s.res[x]>=c[x]*0.5);
   const rs=$('#res'); rs.classList.toggle('more',rs.scrollWidth-rs.clientWidth-rs.scrollLeft>2); let off=false; for(const k in els.res){ const t=els.res[k]; if(t.classList.contains('new')&&t.style.display!=='none'){ if(t.offsetLeft+t.offsetWidth<=rs.scrollLeft+rs.clientWidth+1) t.classList.remove('new'); else off=true; } } rs.classList.toggle('pulse',off);
-  const cb=$('#click'), many=Engine.own('gather').n>=10; cb.style.width=many?'auto':'100%'; cb.style.padding=many?'5px 12px':'10px';
+  const cb=$('#click'), many=Engine.own('gather').n>=10; cb.style.width=many?'auto':'100%'; cb.style.padding=many?'5px 12px':'10px'; { const v=Engine.klikkFart(), p=Math.round(v*100), t=many?'Hjelp til'+(p?' · +'+p+' %':''):'Samle mat'; if(cb.textContent!==t) cb.textContent=t; cb.style.setProperty('--v',many?v/Engine.klikkTak():0); }
   const canArv=s.test||Engine.canReset()||s.resets>0||s.arvTotal>0; $('#arvmore').style.display=s.arvFold?'none':''; $('#arvfold').textContent=s.arvFold?'▸ vis':'▾ skjul'; $('#arvbox').style.display=canArv?'':'none'; $('#testm').textContent='Testmodus: '+(s.test?'på':'av');
   if(canArv){ $('#arvinfo').textContent='Arv: '+s.arv+' tilgjengelig · totalt '+s.arvTotal+' (+'+Math.round(arvPct(s.arvTotal))+' % produksjon) · Nullstillinger: '+s.resets; const cr=Engine.canReset(); $('#goUnder').disabled=!cr; $('#goUnder').textContent=cr?'La sivilisasjonen gå under (+'+Engine.arvGain()+' Arv)':'Tilgjengelig når Antikkens monument er ferdig';  }
   const RS=relRes(); let hid=0; for(const k in els.res){ const d=els.res[k], sh=V['r_'+k]&&(s.resAll||s.age==='stone'||RS.has(k)); if(V['r_'+k]&&!sh) hid++; d.style.display=sh?'':'none'; d.querySelector('b').textContent=fmt(roll(k,s.res[k])); d.lastElementChild.textContent=(r[k]<0?'−'+fmt(-r[k]):'+'+fmt(r[k]))+'/s'; } $('#resall').textContent=s.age==='stone'?'':s.resAll?'Vis bare ressurser for '+Content.ages[s.age].name:hid?'Vis alle ressurser ('+hid+' skjult)':'';
@@ -1423,7 +1426,7 @@ $('#qtyb').onclick=()=>{ let mx=1; for(const id in els.b){ if(Engine.s.vis['b_'+
 
 if(had){ const o=Engine.offline(); if(o&&o.sec>=21600) egg('return'); if(o){ const AW=Content.away[Engine.s.age]||Content.away.stone; toast(AW[Math.floor(Math.random()*AW.length)]+' ('+fmtT(o.sec)+' borte, '+Math.round(Math.min(1,Engine.OFFLINE.rate+Engine.fx.offRate)*100)+' % rate): '+Object.keys(o.gain).filter(k=>o.gain[k]>=1&&Content.resources[k]).map(k=>'+'+fmt(o.gain[k])+' '+Content.resources[k].name.toLowerCase()).join(', '),12000); } }
 update();
-$('#click').onclick=e=>{ const b0=Engine.s.res.berries; Engine.click(); { const [x,y]=evXY(e,$('#click')); floatTxt('+'+fmt(Engine.s.res.berries-b0),x+Math.random()*30-15,y-8); } const s=Engine.s; s.cAll=(s.cAll||0)+1; if(s.cAll===100) egg('click100'); if(s.cAll===1000) egg('click1k'); if(s.cAll===10000) egg('click10k'); update(); };
+$('#click').onclick=e=>{ const b0=Engine.s.res.berries; Engine.click(); { const [x,y]=evXY(e,$('#click')); const d=Engine.s.res.berries-b0; floatTxt(d<Engine.rates().berries*.05&&Engine.klikkFart()>0?'+'+(Engine.klikkFart()*100).toFixed(1).replace('.',',')+' % fart':'+'+fmt(d),x+Math.random()*30-15,y-8); } const s=Engine.s; s.cAll=(s.cAll||0)+1; if(s.cAll===100) egg('click100'); if(s.cAll===1000) egg('click1k'); if(s.cAll===10000) egg('click10k'); update(); };
 $('#save').onclick=()=>toast(Engine.save()?'Lagret.':'Kunne ikke lagre i denne nettleseren.');
 $('#resall').onclick=()=>{ Engine.s.resAll=!Engine.s.resAll; update(); };
 
@@ -1449,6 +1452,7 @@ Engine.on('stage',d=>{ const g=Content.goals[d.id]; if(g&&!g.m2&&d.k===2) tell('
 
 /* ===== Versjonsliste ===== */
 Content.versions=[
+ {v:'0.30',n:'Klikk som betyr noe',l:['Klikk gir nå fart på all produksjon. Trykker du jevnt, går alt rundt en fjerdedel fortere, og farten faller sakte når du slutter.','Oppgraderinger for klikk øker hvor høyt farten kan komme. I Jungel er det stiene som gjelder, som før.']},
  {v:'0.29',n:'Kjøp som merkes',l:['Nivåene er delt i fem små, så du kan kjøpe dem ofte. Nivåene du hadde, er ganget med fem. Nivå 10, 25, 50 og 100 gir et hopp i produksjonen.','Bygg som gir prosent til andre, som Felleshus og Bymur, får nå også hopp ved 10, 25, 50, 100 og 250. Før sto det på kortet uten å skje.','Hvert hopp i en gammel tidsalder gir +1 % på all produksjon.','Knappene viser hva du får, både for bygg og nivå.']},
  {v:'0.28',n:'Bunnlinjen står fast',l:['Linjen med fanene kunne løsne og flytte seg over siden på iPhone. Nå ligger den fast, og bare innholdet over ruller.']},
  {v:'0.27',n:'Nytt Arv-tre',l:['Arv-treet er tegnet på nytt: et tre som vokser fra bålet og får et blad for hver oppgradering. Trykk på en gren for å åpne den. Alt du har kjøpt, er med.','Søk i oppgraderingene, vis bare det du har råd til, eller kjøp flere på én gang. Du ser hva du har før og etter hvert kjøp.','Sett en oppgradering som mål og spar mot den.','Oppgraderingene åpnes nå av hvor mye Arv du har tjent, ikke av antall nullstillinger.']},
@@ -2113,7 +2117,7 @@ function resCard(k){ const s=S(), R=C.resources[k], r=E.rates(), g=E.globalMult(
   const goalLine=(name,c)=>c&&c[k]?'<p class="rcg">'+name+': trenger '+fmt(c[k])+' '+lc(k)+((s.res[k]||0)>=c[k]?' – <b>har nok</b>':' – '+fT(r[k]>0?(c[k]-s.res[k])/r[k]:Infinity))+'</p>':'';
   let h='<div class="rch">'+rico(k,26)+'<div><b>'+R.name+'</b><span class="sub">'+((C.catName||{})[R.cat]||R.cat)+'</span></div><span class="rcn '+(r[k]<0?'neg':'')+'">'+(r[k]<0?'−':'+')+fmt(Math.abs(r[k]))+'/s</span></div>';
   h+='<p class="sub">Du har '+fmt(s.res[k]||0)+'.</p>'+(t?goalLine('Sparemål «'+tName(t)+'»',tc):'')+(ng?goalLine('Neste i tidsalderen «'+(E.mName&&ng.type==='monument'?E.mName(ng):ng.name)+'»',gc):'');
-  h+='<h4>Kilder</h4>'+(src.length?src.slice(0,12).map(x=>row(x,'+')).join(''):'<p class="sub">Ingen bygg lager '+lc(k)+' ennå.</p>')+(k==='berries'?'<p class="sub">Klikk: +'+fmt(1*g*E.fx.click)+' per trykk.</p>':'');
+  h+='<h4>Kilder</h4>'+(src.length?src.slice(0,12).map(x=>row(x,'+')).join(''):'<p class="sub">Ingen bygg lager '+lc(k)+' ennå.</p>')+(k==='berries'?'<p class="sub">Klikk: +'+fmt(1*g*E.fx.click)+' per trykk. Klikk gir også fart på all produksjon, opptil +'+Math.round(E.klikkTak()*100)+' %.</p>':'');
   if(bon.length) h+='<h4>Bonuser</h4>'+bon.map(([a,b])=>'<div class="rcr"><span>'+a+'</span><b>'+b+'</b></div>').join('');
   if(use.length) h+='<h4>Forbruk</h4>'+use.map(x=>row(x,'−')).join('');
   h+='<h4>Brukes til</h4><p class="sub">'+(nowN.length?[...new Set(nowN)].slice(-10).join(', '):'Ingenting i tidsalderen du er i.')+(later.length?'<br>Senere: '+[...new Set(later.map(x=>x[1]))].slice(0,8).join(', ')+(later.length>8?' …':''):'')+'</p>';
@@ -2182,7 +2186,7 @@ function lockTxt(n){ const s=S(); if(n.ex&&s.nodes.includes(n.ex)) return 'Du va
   if(AT(n)>E.arvEver()&&!s.test) return 'Åpnes ved '+tal(AT(n))+' Arv tjent totalt'; if(n.req&&!s.nodes.includes(n.req)) return 'Krever '+nm(by[n.req]); return ''; }
 // --- før og etter ---
 const x2=v=>v>=10?'×'+fmt(v):'×'+v.toFixed(2).replace('.',','), pr=v=>'+'+String(+(v*100).toFixed(1)).replace('.',',')+' %';
-function facts(f){ const F={'All produksjon':x2(f.prod),'Klikk':x2(f.click),'Tempo':x2(f.speed),'Arv ved nullstilling':x2(f.arvGain),'Fart mens du er borte':Math.round(Math.min(1,E.OFFLINE.rate+f.offRate)*100)+' %','Lengste fravær':Math.round(E.OFFLINE.capSec/3600+f.offCap)+' t',
+function facts(f){ const F={'All produksjon':x2(f.prod),'Klikk':x2(f.click),'Fart fra klikk':'opptil +'+Math.round((E.terr().trail?.5:.33)*Math.max(.5,Math.min(2,1+Math.log2(f.click)/6))*100)+' %','Tempo':x2(f.speed),'Arv ved nullstilling':x2(f.arvGain),'Fart mens du er borte':Math.round(Math.min(1,E.OFFLINE.rate+f.offRate)*100)+' %','Lengste fravær':Math.round(E.OFFLINE.capSec/3600+f.offCap)+' t',
    'Pris på monumenter':Math.round(f.goalCost*100)+' %','Ekstra per monument':pr(f.mon),'Sterkere milepæler':pr(f.ms),'Ekstra per femte nivå':pr(f.lvl),'Lavere prisvekst':pr(f.costG),'Per runde i samme terreng':pr(f.exp),'Per terreng du har fullført':pr(f.trav)};
   if(f.autoBuy) F.Hjelperen='hvert '+String(+f.autoInt.toFixed(1)).replace('.',',')+'. s'; if(f.autoN>1) F['Bygg per kjøp']=''+f.autoN; for(const c in f.cat) F[c]=x2(f.cat[c]); for(const k in f.res) F[C.resources[k].name]=x2(f.res[k]);
   for(const k in f.start) F['Ved start: '+C.resources[k].name.toLowerCase()]=fmt(f.start[k]); for(const t in f.tb) F['Produksjon i '+C.terrains[t].name]=x2(f.tb[t]); F['Åpne terreng']=''+new Set(f.unl).size; return F; }
@@ -2387,7 +2391,7 @@ build(); update();
 const C=Content, E=Engine, S=()=>Engine.s, $=q=>document.querySelector(q);
 // --- produksjonen regnes ut én gang per oppdatering ---
 const r0=E.rates; let RC=null, RS='';
-const sigOf=st=>{ let h=st.nodes.length*7+st.done.length*13+(st.ev?1:0); for(const id in st.b){ const o=st.b[id]; h=(h*31+(o.n||0)*3+(o.lv||0)*1009)%2147483647; } return h+'|'+st.age+'|'+((st.stg&&JSON.stringify(st.stg))||''); };
+const sigOf=st=>{ let h=st.nodes.length*7+st.done.length*13+(st.ev?1:0); for(const id in st.b){ const o=st.b[id]; h=(h*31+(o.n||0)*3+(o.lv||0)*1009)%2147483647; } return h+'|'+st.age+'|'+E.klikkFart().toFixed(3)+'|'+((st.stg&&JSON.stringify(st.stg))||''); };
 E.rates=function(steady){ if(steady||window.__bot) return r0.call(this,steady); const g=sigOf(this.s); if(!RC||g!==RS){ RC=r0.call(this,false); RS=g; } return Object.assign({},RC); };
 const inv=()=>{ RC=null; }; ['buy','upgrade','stage','goal','contrib','evStart','evEnd'].forEach(ev=>E.on(ev,inv));
 const tk0=E.tick; E.tick=function(dt){ RC=null; const x=tk0.call(this,dt); RC=null; return x; };
@@ -2587,7 +2591,7 @@ update();
 const C=Content, E=Engine, S=()=>Engine.s, $=q=>document.querySelector(q);
 SUF.push('Sp','Oc','No','Dc','Ud','Dd','Td','Qad','Qid');
 // --- tempo: [monument og gjennombrudd, bygg og nivå]. Funnet med tools/tune.js, mål: ca. dobbel tid per tidsalder ---
-const TEMPO=C.tempo={stone:[0.14,1.3],bronze:[1.34,3],antique:[84.4,0.25],medieval:[6.93,4.8],renaissance:[4.28,15.8],industry:[14.8,1.85],modern:[8.34,24],space:[27.7,4.8],still:[17.1,4]};
+const TEMPO=C.tempo={stone:[0.2,1.3],bronze:[1.34,3],antique:[84.4,0.25],medieval:[6.93,4.8],renaissance:[4.28,15.8],industry:[14.8,1.85],modern:[8.34,24],space:[27.7,4.8],still:[17.1,4]};
 const W=[.03,.07,.15,.28,.47]; // hvor stor del av monumentprisen hvert trinn koster
 const mul=(o,f)=>{ for(const k in o) o[k]*=f; };
 for(const a in TEMPO){ const [g,b]=TEMPO[a]; C.ages[a].goals.forEach(x=>{ mul(x.cost,g); if(x.stages) x.stages.forEach((st,i)=>st.w=W[i]); }); C.ages[a].buildings.forEach(x=>{ mul(x.cost,b); mul(x.upg,b); }); }
@@ -2812,7 +2816,7 @@ try{ build(); applyPalette(); renderLog(); renderNodes(); update(); }catch(e){ s
 { const __u=update; update=function(){ try{ __u(); }catch(e){ showErr(e); } }; }
 window.Game={Engine,Content}; // for konsollfeilsøking og senere moduler
 // hvor mye dyrere monumentene ble i v0.29, se Engine.overgang. Må stå sist
-Content.byt={stone:1.08,bronze:0.704,antique:20.1,medieval:53.3,renaissance:22.5,industry:67.2,modern:29.8,space:25.2,still:19};
+Content.byt={stone:1.54,bronze:0.704,antique:20.1,medieval:53.3,renaissance:22.5,industry:67.2,modern:29.8,space:25.2,still:19};
 </script>
 </body>
 </html>
