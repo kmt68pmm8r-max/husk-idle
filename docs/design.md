@@ -30,6 +30,7 @@
    `f.lvl` regnes fortsatt per gammelt nivå, altså per fem nye. `s.lvv=2` betyr at nivåene i lagringen er ganget med fem. `tools/niva.js` tester dette, og `tools/hopp.js` viser hvor mange hopp som er innen ti minutter.
    **v0.30:** klikk ga ca. 1 mat uansett. Eieren valgte «Fart på alt», ca. +25 % ved fem klikk i sekundet (`s.varme`, `klikkTak()`). Farten holdes utenfor `rates(true)`. Jungel bruker `s.sti` i stedet.
    **v0.31:** tettere trapp (`MILESTONES`, `AMPMS`, `LVMS`), samme samlede styrke på de gamle trinnene. Endres trappen igjen, må `overgang()` få de gamle tabellene og `Content.byt` et nytt tall per tidsalder. Billigere bygg og dyrere monumenter bremser ikke den som er innom av og til, det er prøvd.
+   **v0.33:** eieren syntes det ble mye rulling. Nå vises én tidsalder om gangen, valgt i en rad med ikoner. Eieren sa nei til en knapp som kjøper alle hopp, for da mister automatisk kjøp sin funksjon. Prikken viser bare hopp du har råd til. Skriftstørrelser: 11, 12, 13, 15 og 18 px (søkefeltet 16, ellers zoomer iPhone).
    Resten av innholdet: Eieren vil ha alt dette: hendelser med valg, flere terreng, flere bygg og monumenter, og en ny tidsalder etter Romalder.
 6. **Tempo i starten (justert i v0.21).** Eierens lagring: Steinalder 12 min, Bronsealder 18 min, altså ca. 20 % raskere enn boten, og det føltes litt for fort. Boten bruker nå ca. 22, 35, 53, 97 og 194 min på de fem første. Første bygg må alltid ha råd fra start (13 bær).
 

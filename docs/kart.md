@@ -21,6 +21,8 @@ Delene `1. INNHOLD`, `2. MOTOR`, `3. UI` og `4. OPPSTART` er grunnspillet. Etter
 | priser | `C.tempo`, `Content.byt`. Romalder påvirker Stillhetens tid | `niva`, `tools/tempo.js` |
 | `rates()`, `buildingMult()`, `ampMult()` | `sigOf` må se alt som endrer farten, ellers vises gamle tall. `_amp` gjelder bare mens `rates()` kjører | `niva`, `stille` |
 | byggkortet | høyden ligger i CSS, fordi kort utenfor skjermen fylles sent (`__skipCard`). `.dyr` har mer enn to varer i prisen, `.rolle` har ingen nivåer | `ro`, `niva`, `varde` |
+| hvilken tidsalder som vises | `velgAlder(a)` er eneste vei inn. Den setter `s.va` og fyller kortene. Skjulte kort oppdateres ikke. `hoppKlar` styrer prikkene | `ro`, `ui` |
+| himmelen, tekstfarger | `renderBg` demper himmelen til teksten har kontrast 4,5 | `ro` |
 | meldinger, hint, bunnlinje | `#over` ligger oppå innholdet. `#dock` har fast høyde | `ro`, `ui` |
 | rulling | bare `#page` ruller, aldri `window` | `ui`, `ro` |
 | Arv | `nodeVisible`, `Content.arvAt`, `Engine.arvEver()` | `arv` |

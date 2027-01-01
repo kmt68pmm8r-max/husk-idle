@@ -29,7 +29,7 @@ Alle ti skriver «Alt grønt». Ser du `FEIL` eller `STOPP`, er den ikke grønn.
 - `node tools/varde.js <mappe>` tester bygg med egen rolle og Varden. `tempo.js` kjøper dem bare med 1 som siste valg.
 - `node tools/terreng.js <mappe>` tester at hvert terreng har alt innhold, og de fire nye rytmene.
 - `node tools/stille.js <mappe>` tester Stillhetens tid. Tester som laster siden på nytt, må bruke http: nettleseren mister av og til lageret for `file://`, også uten spillet.
-- `node tools/ro.js` tester at ingenting skifter høyde (v0.32). Kort utenfor skjermen fylles sent (`__skipCard`), så høyden må ligge i CSS, ikke i innholdet. Meldinger og hint legges i `#over`, over bunnlinjen.
+- `node tools/ro.js` tester at ingenting hopper, raden med tidsaldre og kontrasten mot himmelen. Kort utenfor skjermen fylles sent (`__skipCard`), så høyden må ligge i CSS, ikke i innholdet. Meldinger og hint legges i `#over`, over bunnlinjen.
 
 ## Målinger
 - `node tools/tempo.js index.html [0 | sek mellom besøk] [antall tidsaldre] [runder]` måler tempo.
