@@ -103,7 +103,7 @@ body{background:var(--bg)!important}
 #sysmenu{position:fixed;inset:0;z-index:18;background:rgba(0,0,0,.55);display:none;overflow:auto;padding:16px}#sysmenu.on{display:block}
 #sysmenu .smb{background:var(--card);max-width:520px;margin:20px auto 60px;border-radius:14px;padding:14px 16px;animation:hk-smin .25s ease}@keyframes hk-smin{from{transform:translateY(20px);opacity:0}}
 .smh{display:flex;justify-content:space-between;align-items:center}
-.gearrow{text-align:center;margin:28px 0 8px}#gear{width:54px;height:54px;border-radius:50%;font-size:26px;line-height:1;padding:0;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.15);transition:transform .4s}
+#gear{width:54px;height:54px;border-radius:50%;font-size:26px;line-height:1;padding:0;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.15);transition:transform .4s}
 #scene .hk-belt{animation:hk-belt 4s linear infinite}@keyframes hk-belt{from{transform:translateX(0)}to{transform:translateX(30px)}}
 #scene .pl1{transform:translateY(calc(var(--sy,0) * 0.05px))}
 #bgsky .bghills{transform:translateY(calc(var(--sy,0) * -0.05px))}#bgsky .bgstars{transform:translateY(calc(var(--sy,0) * -0.02px))}
@@ -145,19 +145,17 @@ body{background:var(--bg)!important}
 .r.tneed{box-shadow:inset 0 -3px 0 var(--acc)}#res .r{cursor:pointer}
 /* ressurskort */
 #rcard{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center}#rcard.on{display:flex}
-#rcard .rcb{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:78vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.25);animation:hk-up .25s ease}
-@keyframes hk-up{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+#rcard .rcb{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:78vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.25);animation:hk-kort .25s ease}
+@keyframes hk-kort{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
 .rch{display:flex;align-items:center;gap:10px}.rch b{font-size:18px;display:block}.rch .rcn{margin-left:auto;font-weight:700;font-size:15px;color:var(--ok,#4a8a4a)}.rch .rcn.neg{color:#c0463a}
 #rcard h4{margin:12px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
 .rcr{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--line);font-size:13px}.rcr[data-go]{cursor:pointer}.rcr i{color:var(--mute);font-style:normal}.rcr b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .rcg{margin:4px 0;font-size:13px}
 /* foldbare monumenter */
-.gfold{display:flex;align-items:center;gap:8px;margin:6px 0 4px;padding:6px 10px;border:1px dashed var(--line);border-radius:10px;font-size:12px;cursor:pointer;user-select:none}
-.gfold .gfl{color:var(--mute);text-transform:uppercase;letter-spacing:.05em;font-size:11px;white-space:nowrap}.gfold .gfn{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:48%}
-.gfold .gfb{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden;min-width:40px}.gfold .gfb i{display:block;height:100%;background:var(--acc);transition:width .6s}
-.gfold .gft{white-space:nowrap;color:var(--mute)}.gfold .gfs{margin-left:auto;white-space:nowrap}.gfold.ready{border-style:solid;border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 25%,transparent);animation:hk-rdy 1.6s ease-in-out infinite}
-@keyframes hk-rdy{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 10%,transparent)}}
-.goalbox.folded{display:none}
+
+
+
+
 /* Arv */
 #arvsum .bons{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}#arvsum .bons span{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
 #arvtree{position:fixed;inset:0;z-index:44;background:radial-gradient(circle at 50% 88%,#38261a,#15100c 62%);color:#efe6d6;display:none;flex-direction:column}#arvtree.on{display:flex}#arvtree .sub{color:#b8ab98;font-size:13px}
@@ -201,7 +199,7 @@ body{background:var(--bg)!important}
 .ageh:is([data-age=space],[data-age=still]){background-image:linear-gradient(90deg,color-mix(in srgb,currentColor 18%,transparent),transparent 85%),radial-gradient(1px 1px at 20% 30%,color-mix(in srgb,currentColor 50%,transparent),transparent),radial-gradient(1.4px 1.4px at 70% 70%,color-mix(in srgb,currentColor 40%,transparent),transparent);background-size:auto,34px 30px,34px 30px}
 /* bånd og sirkus */
 #scene .hk-carry{animation:hk-carry linear infinite}#scene .hk-carry.stop{animation-play-state:paused}@keyframes hk-carry{from{transform:translateX(-30px)}to{transform:translateX(430px)}}
-#scene .hk-gear{animation:hk-spin 2s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes hk-spin{to{transform:rotate(360deg)}}
+#scene .hk-gear{animation:hk-spin 2s linear infinite;transform-box:fill-box;transform-origin:center}
 #scene .hk-blink{animation:hk-blk 1.2s ease-in-out infinite}@keyframes hk-blk{50%{opacity:.2}}
 #scene .hk-arm{animation:hk-armk 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:100% 100%}@keyframes hk-armk{50%{transform:rotate(-25deg)}}
 #scene .hk-hover{animation:hk-hov 1.6s ease-in-out infinite}@keyframes hk-hov{50%{transform:translateY(-3px)}}
@@ -281,7 +279,7 @@ body:not([data-tab=bygg]) #top,body:not([data-tab=bygg]):not([data-tab=mon]) #re
 #dock{padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}#dock[data-modal] #tabbar{display:none}
 body:has(#modal[style*="block"]) #tabbar{display:none}
 #sysmenu{display:block;position:static;background:none;padding:0;overflow:visible}#sysmenu .smb{max-width:none;margin:0;background:none;padding:0;animation:none}#sysmenu .smh{display:none}
-#arvmore{display:block!important}#arvfold,.gfold{display:none!important}.goalbox.folded{display:block}
+#arvmore{display:block!important}
 .mgh{display:flex;align-items:center;gap:8px;width:100%;margin:14px 0 6px;padding:8px 10px;background:none;border:0;border-bottom:2px solid;border-radius:0;text-align:left;min-height:44px}.mgh b{color:var(--ink);font-size:15px}.mgh .sub{margin-left:auto}
 .mgrp.cl .goalbox{display:none}#quests{margin-top:18px}#monbox .card.goal{display:block;min-height:0;padding:10px;margin:8px 0}#monbox .card.goal .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 /* v0.18: Bærerne */
@@ -291,7 +289,7 @@ body:has(#modal[style*="block"]) #tabbar{display:none}
 .kapend{border-left:3px solid var(--agec,var(--acc));padding:2px 0 2px 12px;margin:0 0 14px}.kapend p{margin:4px 0 0;font:16px/1.6 Georgia,serif}
 @media(prefers-reduced-motion:reduce){.kapw{animation:none}}
 /* v0.19: ro, lesbarhet og trykkflater */
-h2,.cat,#quests .qh,#mb h4,#rcard h4,.gfold .gfl,#atcard .acb,.kapw small{text-transform:none;letter-spacing:0}
+h2,.cat,#quests .qh,#mb h4,#rcard h4,.kapw small{text-transform:none;letter-spacing:0}
 h2{font-size:15px;margin:24px 0 8px}#mb h4,#rcard h4,#quests .qh,.cat{font-size:13px}.hk-epoch h2,.kapw h2{font-size:30px}
 .lk{width:12px;height:12px;vertical-align:-1px}
 #res .r{padding:2px 6px;line-height:1.25;border-radius:min(var(--rad,10px),10px)}#res .r span{font-size:11px}
@@ -332,7 +330,7 @@ body:has(.hk-hint) #page main{padding-bottom:180px}#terrst{line-height:18px;heig
   <section class="tab" data-t="mon"><h2>Monumenter</h2><div id="monrow"></div><div id="xhost"></div><div id="monbox"></div><div id="quests"></div></section>
   <section class="tab" data-t="arv">
   <div id="goals" style="display:none"></div>
-  <div id="arvbox" style="display:none"><h2 id="arvh" style="cursor:pointer;user-select:none">Arv <span id="arvfold" style="float:right;text-transform:none;letter-spacing:0"></span></h2><div class="card"><div id="arvinfo"></div><div class="row" style="margin-top:6px"><button class="p" id="goUnder"></button></div></div><div id="arvmore"><div id="autoset"></div></div></div></section>
+  <div id="arvbox" style="display:none"><h2 id="arvh">Arv</h2><div class="card"><div id="arvinfo"></div><div class="row" style="margin-top:6px"><button class="p" id="goUnder"></button></div></div><div id="arvmore"><div id="autoset"></div></div></div></section>
   <section class="tab" data-t="kron"><div id="kapbox"></div><h2>Fortellingen</h2><div id="log"></div></section>
   <section class="tab" data-t="mer"><div id="sysmenu"><div class="smb"><div class="smh"><b style="font-size:18px">Innstillinger</b><button id="smx">Lukk</button></div><h2>System</h2><div class="row"><button id="testm">Testmodus</button><button id="save">Lagre</button><button id="export">Eksporter</button><button id="import">Importer</button><button id="reset">Nullstill</button><button id="sndb">Lyd: av</button><button id="vibb">Vibrasjon: av</button></div>
 <div class="sub" id="stat" style="margin-top:8px"></div>
@@ -840,7 +838,6 @@ const Engine = {
   emit(ev,d){ (this.hooks[ev]||[]).forEach(f=>f(d)); },
   own(id){ return this.s.b[id]||(this.s.b[id]={n:0,lv:0}); },
   // --- kostnad ---
-  unitCost(b,n){ return this.COST_GROWTH**n; },
   bulkCost(b,n,k){ const g=this.G(), f=g**n*(g**k-1)/(g-1), cm=this.terr().cm||1, c={}; for(const r in b.cost) c[r]=b.cost[r]*f*cm; return c; },
   // fem små nivåer koster som ett nivå før v0.29: 15 ganger mer for hvert femte
   upgCost(b,k){ const lv=this.own(b.id).lv, c={}; for(const r in b.upg) c[r]=b.upg[r]*this.UPG_MULT**(lv/5)*(this.UPG_MULT**((k||1)/5)-1)/(this.UPG_MULT-1); return c; },
@@ -950,7 +947,7 @@ const Engine = {
   // --- spillløkke ---
   tick(dt){ if(this.s.varme){ this.s.varme*=Math.exp(-dt/60); if(this.s.varme<5e-4) this.s.varme=0; } if(this.s.sti) this.s.sti=Math.max(0,this.s.sti-dt/1200); dt*=this.fx.speed; const r=this.rates(); for(const k in r){ const v=(this.s.res[k]||0)+r[k]*dt; this.s.res[k]=v<0?0:v; if(r[k]>0) this.s.total[k]=(this.s.total[k]||0)+r[k]*dt; } this.s.played+=dt; this.s.pAll=(this.s.pAll||0)+dt; this.s.runT=(this.s.runT||0)+dt; const ag=this.s.agT||(this.s.agT={}); ag[this.s.age]=(ag[this.s.age]||0)+dt; this.pulses(dt,r); this.autoTick(dt); },
   // --- lagring ---
-  save(){ this.s.t=Date.now(); try{ this.s.rt=this.rates(true); this.s.sv=Content.versions?Content.versions[0].v:this.s.sv; }catch(e){} try{ localStorage.setItem(this.KEY,JSON.stringify(this.s)); return true; }catch(e){ return false; } },
+  save(){ this.s.t=Date.now(); try{ this.s.rt=this.rates(true); this.s.sv=Content.versions?Content.versions[0].v:this.s.sv; }catch(e){} try{ localStorage.setItem(this.KEY,JSON.stringify(this.s)); this._feil=0; return true; }catch(e){ if(!this._feil){ this._feil=1; toast('Spillet får ikke lagret. Eksporter lagringen fra Mer.',12000); } return false; } },
   load(){ let raw=null; try{ raw=localStorage.getItem(this.KEY)||localStorage.getItem('husk_v14')||localStorage.getItem('husk_v13')||localStorage.getItem('husk_v12')||localStorage.getItem('husk_v11')||localStorage.getItem('husk_v10')||localStorage.getItem('husk_v09')||localStorage.getItem('tidsaldrene_v3'); }catch(e){} if(!raw||this.restore(raw)) return raw?true:this.restore(null); for(const b of this.backups()) if(this.restore(b.raw)){ this.rescued=b.t; return true; } return this.restore(null); },
   // --- sikkerhetskopier: time, døgn, og før sletting, import og nullstilling ---
   BAK:{h:['Siste time',3600e3],d:['Siste døgn',86400e3],r:['Før sletting eller innlasting',0]},
@@ -962,8 +959,8 @@ const Engine = {
     this.MILESTONES=[[10,2],[25,2],[50,3],[100,4],[250,5]]; this.AMPMS=v?[[10,1.25],[25,1.25],[50,1.5],[100,1.5],[250,2]]:[]; this.LVMS=v?[[10,1.25],[25,1.5],[50,2],[100,3]]:[]; if(!v) this.grunnmur=()=>1; // v: 0 er før v0.29, 1 er v0.29 og v0.30
     try{ const gl=this.rates(true), q=(f&&f[0]===s.age?f[1]:1)/b*Math.min(this.val(ny)/(this.val(gl)||1),...Content.ages[s.age].goals.filter(g=>!s.done.includes(g.id)).flatMap(g=>Object.keys(g.cost)).filter(k=>gl[k]>0).map(k=>ny[k]/gl[k])); if(q<1) s.byt=[s.age,q]; } finally{ [this.MILESTONES,this.AMPMS,this.LVMS,this.grunnmur]=T; } },
   bytF(g){ if(this.s.byt&&!Array.isArray(this.s.byt)&&Content.byt) this.overgang(); const t=this.s.byt; return t&&t[0]===g.age?t[1]:1; },
-  restore(raw){ try{ let d=raw&&JSON.parse(raw); if(d&&d.husk&&d.s) d=d.s; if(!d||!d.res) throw 0; const f=this.fresh(); this.s=Object.assign(f,d); if(d.dv===undefined) this.s.dv=1; if(!d.lvv){ for(const k in this.s.b) this.s.b[k].lv=(this.s.b[k].lv||0)*5; } /* v0.29: ett nivå ble fem små */ this.s.res=Object.assign(f.res,d.res); this.migrate(); if(!(d.lvv>=3)){ this.s.byt={v:d.lvv&&d.byt!==1?1:0,f:Array.isArray(d.byt)?d.byt:0}; this.s.lvv=3; } return true; }
-    catch(e){ this.s=this.fresh(); return false; } },
+  restore(raw){ const foer=this.s; try{ let d=raw&&JSON.parse(raw); if(d&&d.husk&&d.s) d=d.s; if(!d||!d.res) throw 0; /* ser hel ut, men kan ikke spilles */ if(d.age&&!Content.ages[d.age]||'b' in d&&(!d.b||typeof d.b!=='object'||Object.values(d.b).some(o=>!o||typeof o!=='object'))) throw 0; const f=this.fresh(); this.s=Object.assign(f,d); if(d.dv===undefined) this.s.dv=1; if(!d.lvv){ for(const k in this.s.b) this.s.b[k].lv=(this.s.b[k].lv||0)*5; } /* v0.29: ett nivå ble fem små */ this.s.res=Object.assign(f.res,d.res); this.migrate(); if(!(d.lvv>=3)){ this.s.byt={v:d.lvv&&d.byt!==1?1:0,f:Array.isArray(d.byt)?d.byt:0}; this.s.lvv=3; } return true; }
+    catch(e){ this.s=raw&&foer||this.fresh(); return false; } },
   offline(){ const sec=Math.min((Date.now()-this.s.t)/1000,this.OFFLINE.capSec+this.fx.offCap*3600); if(sec<30) return null; this.s.varme=0; if(this.s.sti) this.s.sti=Math.max(0,this.s.sti-sec/1200);
     const r=this.s.rt||this.rates(), gain={}; for(const k in r){ gain[k]=(r[k]||0)*sec*Math.min(1,this.OFFLINE.rate+this.fx.offRate); this.s.res[k]=Math.max(0,(this.s.res[k]||0)+gain[k]); } return {sec,gain}; },
   arvEver(){ return (this.s.arvBase||0)+(this.s.arvTotal||0); },
@@ -1217,7 +1214,7 @@ function update(){
   if(!window.decoDue||decoDue()){ safeRun(()=>renderScene()); safeRun(()=>renderMonRow()); safeRun(()=>window.renderBg&&renderBg()); } const r=Engine.rates(), EF=Engine.eff||{}, s=Engine.s, V=s.vis; for(const k in s.res) if(s.res[k]>0&&!V['r_'+k]){ V['r_'+k]=1; if(els.res[k]) els.res[k].classList.add('new'); } const half=c=>Object.keys(c).every(x=>s.res[x]>=c[x]*0.5);
   const rs=$('#res'); rs.classList.toggle('more',rs.scrollWidth-rs.clientWidth-rs.scrollLeft>2); let off=false; for(const k in els.res){ const t=els.res[k]; if(t.classList.contains('new')&&t.style.display!=='none'){ if(t.offsetLeft+t.offsetWidth<=rs.scrollLeft+rs.clientWidth+1) t.classList.remove('new'); else off=true; } } rs.classList.toggle('pulse',off);
   const cb=$('#click'), many=Engine.own('gather').n>=10; cb.style.width=many?'auto':'100%'; cb.style.padding=many?'5px 12px':'10px'; { const v=Engine.klikkFart(), p=Math.round(v*100), t=many?'Hjelp til'+(p?' · +'+p+' %':''):'Samle mat'; if(cb.textContent!==t) cb.textContent=t; cb.style.setProperty('--v',many?v/Engine.klikkTak():0); }
-  const canArv=s.test||Engine.canReset()||s.resets>0||s.arvTotal>0; $('#arvmore').style.display=s.arvFold?'none':''; $('#arvfold').textContent=s.arvFold?'▸ vis':'▾ skjul'; $('#arvbox').style.display=canArv?'':'none'; $('#testm').textContent='Testmodus: '+(s.test?'på':'av');
+  const canArv=s.test||Engine.canReset()||s.resets>0||s.arvTotal>0; $('#arvbox').style.display=canArv?'':'none'; $('#testm').textContent='Testmodus: '+(s.test?'på':'av');
   if(canArv){ { const h='<b>'+s.arv.toLocaleString('nb-NO')+'</b> Arv tilgjengelig<div class="sub">'+s.arvTotal.toLocaleString('nb-NO')+' tjent · +'+Math.round(arvPct(s.arvTotal))+' % produksjon · '+s.resets+(s.resets===1?' nullstilling':' nullstillinger')+'</div>', e=$('#arvinfo'); if(e.innerHTML!==h) e.innerHTML=h; } const cr=Engine.canReset(); $('#goUnder').disabled=!cr; $('#goUnder').textContent=cr?'La sivilisasjonen gå under (+'+Engine.arvGain()+' Arv)':'Tilgjengelig når Antikkens monument er ferdig';  }
   const RS=relRes(); let hid=0; for(const k in els.res){ const d=els.res[k], sh=V['r_'+k]&&(s.resAll||s.age==='stone'||RS.has(k)); if(V['r_'+k]&&!sh) hid++; d.style.display=sh?'':'none'; d.querySelector('b').textContent=fmt(roll(k,s.res[k])); d.lastElementChild.textContent=(r[k]<0?'−'+fmt(-r[k]):'+'+fmt(r[k]))+'/s'; } $('#resall').textContent=s.age==='stone'?'':s.resAll?'Vis bare ressurser for '+Content.ages[s.age].name:hid?'Vis alle ressurser ('+hid+' skjult)':'';
   for(const id in els.b){ const b=Content.buildings[id], o=Engine.own(id), d=els.b[id]; if(!V['b_'+id]&&(o.n>0||half(Engine.bulkCost(b,o.n,1)))) V['b_'+id]=1; d.style.display=V['b_'+id]?'':'none'; if(!V['b_'+id]) continue; if(window.__skipCard&&__skipCard(id)) continue;
@@ -1240,7 +1237,6 @@ function update(){
 
 /* ============ 4. OPPSTART ============ */
 function applyPalette(){ const t=Content.terrains[Engine.s.terrain]||Content.terrains.plains, st=document.documentElement.style; st.setProperty('--acc',t.acc); st.setProperty('--rad',t.rad); $('#ageSub').textContent=Content.ages[Engine.s.age].intro+' '+t.tag; }
-function renderLogOld(){ const s=Engine.s, L=s.seen.filter(id=>Content.story[id]), open=!!s.logOpen, n=L.length, nw=Math.max(0,n-(s.logRead||0)); if(open) s.logRead=n; const p=(open?L:L.slice(-1)).map(id=>'<p>'+Content.story[id]+'</p>').join('')||'<p>Stammen venter ved bålet.</p>'; $('#log').innerHTML=p+'<button id=\'logt\'>'+(open?'Skjul historien':'Vis hele historien ('+n+')'+(nw?' · '+nw+' nye':''))+'</button>'; }
 const readMs=t=>Math.max(5000,Math.min(14000,1500+t.length*55));
 function tell(id){ if(!Content.story[id]||Engine.s.seen.includes(id)) return; const s=Engine.s; s.seen.push(id); (s.seenT=s.seenT||{})[id]=Math.round(s.played); (s.seenA=s.seenA||{})[id]=s.age; toast(Content.story[id],readMs(Content.story[id])); renderLog(); }
 function renderLog(){ const s=Engine.s, st=Content.story, L=s.seen.filter(id=>st[id]), open=!!s.logOpen, n=L.length, rd=s.logRead||0, nw=Math.max(0,n-rd);
@@ -1467,7 +1463,7 @@ Engine.on('stage',d=>{ const g=Content.goals[d.id]; if(g&&!g.m2&&d.k===2) tell('
 
 /* ===== Versjonsliste ===== */
 Content.versions=[
- {v:'0.34',n:'Mer plass til byggene',l:['Når du ruller ned, blir ressursene til én smal linje med det tidsalderen bruker. Rull opp for å se alle.','Byggene som foredler, viser nå først hva de lager, og hva som eventuelt mangler.']},
+ {v:'0.34',n:'Mer plass til byggene',l:['Når du ruller ned, blir ressursene til én smal linje med det tidsalderen bruker. Rull opp for å se alle.','Byggene som foredler, viser nå først hva de lager, og hva som eventuelt mangler.','En ødelagt lagring kan ikke lenger låse spillet, og du får beskjed hvis det ikke får lagret.']},
  {v:'0.33',n:'Én tidsalder om gangen',l:['Tidsaldrene har fått en rad med ikoner. Trykk på en for å se bare byggene derfra. En prikk betyr at du har råd til et hopp der.','Teksten er lettere å lese mot himmelen, og «Mer» er delt i grupper.']},
  {v:'0.32.1',n:'Ressursene ligger i ro',l:['Rutene med ressurser spretter ikke lenger når en vare vokser fort. De blinker bare når du får mye på én gang.']},
  {v:'0.32',n:'Alt ligger i ro',l:['Kortene, overskriftene og bunnlinjen har fast høyde, så ingenting hopper mens du ruller eller spiller.','Meldinger legger seg over innholdet i stedet for å skyve på det. Spillet regner også mindre, så det går lettere med mange tidsaldre.']},
@@ -1611,7 +1607,7 @@ $('#monrow')&&($('#monrow').onclick=e=>{ const t=e.target.closest('[data-m]'); i
   const n=g.stages?g.stages.length:1, k=s.done.includes(g.id)?n:((s.stg||{})[g.id]||0), pc=Math.round(((g.mod||{}).global||1)*100-100+Engine.fx.mon*100);
   toast(Engine.mName(g)+' ('+A.name+(g.m2?', ekstra':'')+'): '+(k>=n?'ferdig':'trinn '+k+' av '+n)+'. Bonus når ferdig: +'+pc+' % produksjon.',5000); });
 // Arv-visning
-$('#arvh')&&($('#arvh').onclick=()=>{ const s=Engine.s; s.arvFold=!s.arvFold; update(); });
+
 // Lagringsfiler
 let DL=null; try{ if(window.claude&&claude.use) claude.use('downloads').then(x=>{ DL=x; },()=>{}); }catch(e){}
 const MND=['jan','feb','mar','apr','mai','jun','jul','aug','sep','okt','nov','des'];
@@ -1624,9 +1620,9 @@ function exportFile(fn,data){ const done=()=>{ Engine.s.expT=Date.now(); Engine.
   let f=null; try{ f=new File([data],fn,{type:'application/json'}); }catch(e){}
   if(f&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f]}).then(done,e=>{ if(e&&e.name==='AbortError') toast('Eksporten ble avbrutt.'); else dl(); }); else dl(); }
 function packSave(){ Engine.save(); return JSON.stringify({husk:1,v:curVer(),saved:new Date().toISOString(),s:Engine.s}); }
-function cleanSave(o,d){ d=d||0; if(d>8||o===null||typeof o!=='object') return o; for(const k of Object.keys(o)){ if(k==='__proto__'||k==='constructor'||k==='prototype'){ delete o[k]; continue; } const v=o[k]; if(typeof v==='string'&&/[<>]/.test(v)) o[k]=v.replace(/[<>]/g,''); else cleanSave(v,d+1); } return o; }
+function cleanSave(o,d){ d=d||0; if(d>8||o===null||typeof o!=='object') return o; for(const k of Object.keys(o)){ if(k==='__proto__'||k==='constructor'||k==='prototype'){ delete o[k]; continue; } const v=o[k]; if(/[<>]/.test(k)){ delete o[k]; continue; } if(typeof v==='string'&&/[<>]/.test(v)) o[k]=v.replace(/[<>]/g,''); else cleanSave(v,d+1); } return o; }
 function unpackSave(t){ t=(t||'').trim(); if(!t) return null; if(t[0]!=='{'){ try{ t=decodeURIComponent(escape(atob(t.replace(/\s+/g,'')))); }catch(e){ return null; } }
-  try{ const d=cleanSave(JSON.parse(t)); if(d&&d.husk&&d.s&&d.s.res) return {raw:JSON.stringify(d.s),v:d.v,saved:d.saved,s:d.s}; if(d&&d.res) return {raw:t,v:d.sv||'0.7',s:d}; }catch(e){} return null; }
+  try{ const d=cleanSave(JSON.parse(t)); if(d&&d.husk&&d.s&&d.s.res) return {raw:JSON.stringify(d.s),v:d.v,saved:d.saved,s:d.s}; if(d&&d.res) return {raw:JSON.stringify(d),v:d.sv||'0.7',s:d}; }catch(e){} return null; }
 $('#export').onclick=()=>{ const d=new Date(), fn='Husk v'+curVer()+' - '+d.getDate()+'. '+MND[d.getMonth()]+'.json', data=packSave();
   if(!DL){ exportFile(fn,data); return; }
   DL.save({filename:fn,data}).then(()=>toast('Lagringen er lagret som «'+fn+'».'),e=>{ const c=e&&e.code; toast(c==='declined'?'Lagringen ble avbrutt.':c==='rate_limited'?'Vent litt og prøv igjen.':c==='host_unavailable'?'Denne appen kan ikke lagre filer. Prøv i en nettleser.':'Filen kunne ikke lagres her.',6000); }); };
@@ -1872,7 +1868,6 @@ Engine.on('evEnd',()=>{ S().qEv=(S().qEv||0)+1; });
 Engine.on('buy',d=>{ const s=S(); s.bAll=s.bAll||{}; s.bAll[d.id]=(s.bAll[d.id]||0)+(d.k||1); });
 // --- utfordringer ---
 const CH={quiet:{n:'Stille hender',d:'Klikk gir ingenting.',m:1.3},noamp:{n:'Uten forsterkere',d:'Forsterkere kan ikke kjøpes.',m:1.4},winter:{n:'Hard vinter',d:'All produksjon ×0,7.',m:1.5}};
-window.CHAL=CH;
 const ck0=Engine.click; Engine.click=function(){ if(S().chal==='quiet'){ S().clicks++; return; } return ck0.call(this); };
 const by0=Engine.buy; Engine.buy=function(id,q){ const b=Content.buildings[id]; if(S().chal==='noamp'&&b&&b.cls==='amplifier'){ toast('Utfordringen «Uten forsterkere» er aktiv.',2500); return false; } return by0.call(this,id,q); };
 Engine.addMod(e=>e.s.chal==='winter'?0.7:1);
@@ -2150,17 +2145,6 @@ function openRes(k){ rcK=k; let o=$('#rcard'); if(!o){ o=document.createElement(
   o.querySelector('.rcb').innerHTML=resCard(k)+'<div class="row" style="margin-top:8px"><button class="rcx">Lukk</button></div>'; o.querySelector('.rcx').onclick=closeRes; o.classList.add('on'); }
 function closeRes(){ rcK=null; const o=$('#rcard'); if(o) o.classList.remove('on'); }
 setInterval(()=>{ if(rcK&&!document.hidden){ const o=$('#rcard .rcb'); if(o){ const st=o.scrollTop; o.innerHTML=resCard(rcK)+'<div class="row" style="margin-top:8px"><button class="rcx">Lukk</button></div>'; o.querySelector('.rcx').onclick=closeRes; o.scrollTop=st; } } },1000);
-// --- monumenter kan foldes ---
-function gProg(g){ const s=S(), c=g.stages?E.stageInfo(g).cost:E.goalCost(g); let p=1; for(const k in c) p=Math.min(p,(s.res[k]||0)/c[k]); return {p,c}; }
-function renderGFold(){ const s=S(); document.querySelectorAll('.gfold').forEach(h=>{ const a=h.dataset.a, A=C.ages[a], f=!!(s.gFold||{})[a], box=h.nextElementSibling;
-  const open=A.goals.filter(g=>!s.done.includes(g.id)); h.style.display=open.length?'':'none'; if(box) box.classList.toggle('folded',f&&open.length>0);
-  const g=open.find(x=>!(x.requires||[]).some(r=>!s.done.includes(r)))||open[0]; let line='';
-  if(g&&f){ const {p,c}=gProg(g), i=g.stages?E.stageInfo(g):null, gate=i&&i.have<i.st.gate; const T=eta(c);
-    line='<span class="gfn">'+(E.mName&&g.type==='monument'?E.mName(g):g.name)+(i?' · trinn '+(i.k+1)+'/'+g.stages.length:'')+'</span><span class="gfb"><i style="width:'+(p*100).toFixed(1)+'%"></i></span><span class="gft">'+(gate?'trenger '+i.st.gate+' bygg':p>=1?'klar!':fT(T))+'</span>'; }
-  const sg=f+'|'+line; if(h._sg===sg) return; h._sg=sg; h.classList.toggle('ready',!!(g&&f&&gProg(g).p>=1));
-  h.innerHTML=(f?line:'<span class="gfl">Monumenter og gjennombrudd</span>')+'<span class="sub gfs">'+(f?'▸ vis':'▾ skjul')+'</span>'; }); }
-let readyOld={};
-setInterval(()=>{ const s=S(); if(!s||document.hidden) return; for(const a in (s.gFold||{})){ if(!s.gFold[a]) continue; const g=C.ages[a].goals.find(x=>!s.done.includes(x.id)&&!(x.requires||[]).some(r=>!s.done.includes(r))); const ok=!!(g&&(g.stages?E.stageInfo(g).ok:E.canPay(E.goalCost(g)))); if(ok&&!readyOld[a]&&window.sfx) sfx('ms'); readyOld[a]=ok; } },1000);
 // --- pynt på kortene etter build ---
 const bd0=build; build=function(){ bd0(); const s=S();
   for(const k in els.res){ els.res[k].onclick=()=>openRes(k); }
@@ -2168,11 +2152,9 @@ const bd0=build; build=function(){ bd0(); const s=S();
   for(const id in els.b){ const d=els.b[id], nm=d.querySelector('.top .n')||d.querySelector('.top b'); if(nm&&!d.querySelector('.tgt')){ const w=document.createElement('span'); w.className='tgw';
       const b=document.createElement('button'); b.className='tgt'; b.title='Sparemål: trykk for kjøp, trykk igjen for neste nivå, en gang til for å fjerne'; b.textContent='◎'; b.onclick=e=>{ e.stopPropagation(); const t=S().target; if(t&&t.id===id&&t.k==='b'){ S().target=null; setTarget({k:'u',id}); toast('Sparemål: neste nivå på '+C.buildings[id].name+'.',2500); } else if(t&&t.id===id&&t.k==='u') setTarget(null); else { setTarget({k:'b',id}); toast('Sparemål: kjøp '+C.buildings[id].name+'. Trykk ◎ igjen for neste nivå.',3000); } }; w.append(b); nm.after(w); } }
   for(const id in els.g){ const d=els.g[id], nm=d.querySelector('.top .gn'); if(nm&&!d.querySelector('.tgt')){ const b=document.createElement('button'); b.className='tgt'; b.title='Sett som sparemål'; b.textContent='◎'; b.onclick=e=>{ e.stopPropagation(); setTarget({k:'g',id}); }; nm.after(b); } }
-  document.querySelectorAll('.goalbox').forEach(box=>{ const a=(box.querySelector('.card.goal')&&Object.keys(els.g).find(id=>els.g[id].parentNode===box)); const age=a?C.goals[a].age:null; if(!age||box.previousElementSibling&&box.previousElementSibling.classList.contains('gfold')) return;
-    const h=document.createElement('div'); h.className='gfold'; h.dataset.a=age; h.onclick=()=>{ const s=S(); s.gFold=s.gFold||{}; s.gFold[age]=!s.gFold[age]; h._sg=''; renderGFold(); }; box.before(h); });
-  tSig=''; renderGFold(); };
+  tSig=''; };
 // --- oppdatering ---
-const up0=update; update=function(){ up0(); try{ renderTarget(); renderGFold(); const s=S(); if(s.target){ const c=tCost(s.target)||{}; for(const k in els.res) els.res[k].style.outline=(c[k]&&(s.res[k]||0)<c[k])?'2px solid var(--acc)':''; }
+const up0=update; update=function(){ up0(); try{ renderTarget(); const s=S(); if(s.target){ const c=tCost(s.target)||{}; for(const k in els.res) els.res[k].style.outline=(c[k]&&(s.res[k]||0)<c[k])?'2px solid var(--acc)':''; }
   for(const id in els.b){ const d=els.b[id], t=s.target, b=d.querySelector('.tgt'); if(!b) continue; const on=!!t&&t.id===id; b.classList.toggle('on',on); b.textContent=on&&t.k==='u'?'◎↑':'◎'; }
   for(const id in els.g){ const b=els.g[id].querySelector('.tgt'); if(b) b.classList.toggle('on',!!s.target&&s.target.k==='g'&&s.target.id===id); } }catch(e){} };
 build(); update();
@@ -2333,8 +2315,8 @@ window.band12=function(age,ws,run,ef){ const K=CAR[age]||CAR.industry, col=C.res
 // --- klovnerunde: alle knapper i samme runde ---
 const SKIP=new Set(['reset','testm','import','smx']);
 function cbKey(t){ if(!t.closest) return null; if(t.closest('#click')) return 'click'; if(t.closest('.tgt')) return 'target'; if(t.closest('.buy')) return 'buy'; if(t.closest('.up')) return 'up';
-  const q=t.closest('#qty button'); if(q) return 'qty'+q.textContent; if(t.closest('#qtyb')) return 'qtyb'; if(t.closest('.gfold')) return 'gfold'; if(t.closest('.ageh')) return 'fold'; if(t.closest('.go')) return 'goal';
-  if(t.closest('#logt,#log .lgh')) return 'log'; if(t.closest('#gear')) return 'gear'; if(t.closest('#res .r')) return 'res'; if(t.closest('#arvh')) return 'arvfold'; if(t.closest('#resall')) return 'resall';
+  const q=t.closest('#qty button'); if(q) return 'qty'+q.textContent; if(t.closest('#qtyb')) return 'qtyb'; if(t.closest('.ageh')) return 'fold'; if(t.closest('.go')) return 'goal';
+  if(t.closest('#logt,#log .lgh')) return 'log'; if(t.closest('#gear')) return 'gear'; if(t.closest('#res .r')) return 'res'; if(t.closest('#resall')) return 'resall';
   const m=t.closest('#sysmenu button'); if(m&&m.id&&!SKIP.has(m.id)) return 'm_'+m.id; return null; }
 function cbNeed(){ const s=S(), R=['click','buy','up','qtyb','fold','goal','log','gear','res','target']; document.querySelectorAll('#qty button').forEach(b=>R.push('qty'+b.textContent));
   document.querySelectorAll('#sysmenu button').forEach(b=>{ if(b.id&&!SKIP.has(b.id)) R.push('m_'+b.id); }); if($('#resall')&&$('#resall').textContent) R.push('resall');
@@ -2426,7 +2408,7 @@ const bd=build; build=function(){ bd(); for(const id in els.g){ const d=els.g[id
     if(go&&pips){ const row=document.createElement('div'); row.className='grow'; pips.after(row); row.append(go); d.querySelectorAll('.contrib').forEach(c=>row.append(c)); } const gd=d.querySelector('.gd'); if(gd){ const det=document.createElement('details'); det.className='gmore'; det.innerHTML='<summary>Mer om monumentet</summary>'; gd.before(det); det.append(gd); } } };
 build();
 // --- ressursene får egne innstillinger ved nullstilling ---
-const dr=window.doReset; window.doReset=function(t){ const s=S(), keep={epWin:s.epWin,gFold:s.gFold,arvBase:s.arvBase,arvMal:s.arvMal,ach:s.ach,qDoneAll:s.qDoneAll,ekko:s.ekko,achT:s.achT}; dr(t); for(const k in keep) if(keep[k]!==undefined) Engine.s[k]=keep[k]; applyPalette(); Engine.save(); };
+const dr=window.doReset; window.doReset=function(t){ const s=S(), keep={epWin:s.epWin,arvBase:s.arvBase,arvMal:s.arvMal,ach:s.ach,qDoneAll:s.qDoneAll,ekko:s.ekko,achT:s.achT}; dr(t); for(const k in keep) if(keep[k]!==undefined) Engine.s[k]=keep[k]; applyPalette(); Engine.save(); };
 E.on('goal',d=>{ const g=C.goals[d.id]; if(g&&g.unlocks&&C.ages[g.unlocks]) setTimeout(applyPalette,50); });
 })();
 
@@ -2496,7 +2478,7 @@ E.on('stage',d=>{ const g=C.goals[d.id], s=S(); if(g&&g.age==='renaissance'&&s.a
 // ---------- visning: prosjekt og særpreg øverst i tidsalderen ----------
 let sigX='';
 function renderX(){ const s=S(), a=s.age, body=els.b&&Object.values(els.b).find(d=>C.buildings[d.dataset.b]&&C.buildings[d.dataset.b].age===a); if(!body) return; const host=$('#xhost');
-  let box=$('#xbox'); if(!box||box.parentNode!==host){ if(box) box.remove(); box=document.createElement('div'); box.id='xbox'; const gb=host.querySelector('.gfold')||host.querySelector('.goalbox'); if(gb) gb.before(box); else host.prepend(box); sigX=''; }
+  let box=$('#xbox'); if(!box||box.parentNode!==host){ if(box) box.remove(); box=document.createElement('div'); box.id='xbox'; const gb=host.querySelector('.goalbox'); if(gb) gb.before(box); else host.prepend(box); sigX=''; }
   const pr=curProj(), M=MECH[a]; let h='';
   if(pr){ const ok=E.canPay(pr.P.c); h+='<div class="card xcard"><div class="xh"><b>Prosjekt '+(pr.P.n+1)+' av 3: '+pr.name+'</b><span class="sub">+10 % produksjon i tidsalderen</span></div><div class="xr"><span class="xc">'+costTxt(pr.P.c)+'</span><button class="p" data-x="proj" '+(ok?'':'disabled')+'>Fullfør</button></div></div>'; }
   else if(projDone(a)>=3) h+='<div class="sub xdone">Alle tre prosjektene i '+C.ages[a].name+' er fullført (+30 % produksjon).</div>';
@@ -2654,8 +2636,7 @@ function guideState(){ const s=S(), st=startStep();
   const l=costLine(c), r=E.rates(), none=l&&Object.keys(c).find(k=>(s.res[k]||0)<c[k]&&!(r[k]>0)), mk=none&&makerId(none);
   return {t:name,s:l||'Klar til å bygges',p:prog(c),ok:!l,el:mk&&s.vis['b_'+mk]?()=>els.b[mk]:el}; }
 const gb=$('#guide'); let gel=null, gs=''; $('#dockrow').append($('#qtyb'));
-gb.onclick=()=>{ const d=gel&&gel(); if(!d) return; const s=S(), g=C.goals[Object.keys(els.g).find(k=>els.g[k]===d)]; if(g){ if(s.gFold&&s.gFold[g.age]) s.gFold[g.age]=false; update(); }
-  goTo(d); flash(d); };
+gb.onclick=()=>{ const d=gel&&gel(); if(!d) return;  goTo(d); flash(d); };
 function renderGuide(){ const G=guideState(); gb.style.visibility=G?'':'hidden'; if(!G) return; gel=G.el; const h='<b></b><small></small><i style="width:'+Math.round(Math.max(0,Math.min(1,G.p))*100)+'%"></i>', sg=G.t+'|'+G.s+'|'+h; if(sg===gs) return; gs=sg; gb.innerHTML=h; gb.children[0].textContent=G.t; gb.children[1].textContent=G.s; gb.classList.toggle('ready',G.ok); }
 const up=update; update=function(){ up(); try{ stClass(); renderGuide(); }catch(e){} };
 stClass(); update();
@@ -2690,7 +2671,7 @@ $$('#tabbar button').forEach(b=>{ if(b.id!=='gear') b.onclick=()=>{ if(tab===b.d
 // åpner riktig fane og gruppe før siden ruller til kortet
 window.goTo=function(d){ if(!d) return; const t=d.closest('.tab'); if(t) setTab(t.dataset.t); const g=d.closest('.mgrp'); if(g) g.classList.remove('cl'); const w=d.closest('.agebody'), h=w&&w.previousElementSibling; if(h) velgAlder(h.dataset.a); d.scrollIntoView({block:'center',behavior:'smooth'}); };
 // --- monumentene flyttes til sin fane ---
-const bd=build; build=function(){ bd(); const m=$('#monbox'), s=S(); m.innerHTML=''; $$('#blds .agebody').forEach(w=>{ const box=w.querySelector('.goalbox'); if(!box) return; const f=w.querySelector('.gfold'); if(f) f.remove(); const a=w.previousElementSibling.dataset.a, A=C.ages[a], g=document.createElement('div'), h=document.createElement('button');
+const bd=build; build=function(){ bd(); const m=$('#monbox'), s=S(); m.innerHTML=''; $$('#blds .agebody').forEach(w=>{ const box=w.querySelector('.goalbox'); if(!box) return; const a=w.previousElementSibling.dataset.a, A=C.ages[a], g=document.createElement('div'), h=document.createElement('button');
     g.className='mgrp'+(a===s.age?'':' cl'); g.dataset.a=a; h.className='mgh'; h.style.borderColor=A.palette.acc; h.innerHTML=aico(a,22)+'<b>'+A.name+'</b><span class="sub"></span>'; h.onclick=()=>{ g.classList.toggle('cl'); mst(); }; g.append(h,box); m.append(g); }); if(m.firstChild) m.firstChild.after(xh); else m.append(xh); mst(); };
 function mst(){ const s=S(); $$('.mgrp').forEach(g=>{ const G=C.ages[g.dataset.a].goals, n=G.filter(x=>s.done.includes(x.id)).length, t=(n>=G.length?'✓ ferdig':n+' av '+G.length)+(g.classList.contains('cl')?' ▸':' ▾'), e=g.querySelector('.mgh .sub'); if(e.textContent!==t) e.textContent=t; }); }
 // --- én tidsalder om gangen (v0.33). s.va er den som vises, s.fold de andre ---

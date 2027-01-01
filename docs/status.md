@@ -2,12 +2,13 @@
 
 Oppdatert 1. januar 2027. Rett denne filen før økten slutter og ved hver publisering. Skriv over det gamle; historien ligger i `git log` og [design.md](design.md).
 
-**Ute nå:** v0.33, én tidsalder om gangen og puss av utseendet.
-**Under arbeid:** v0.34, mer plass til byggene (smal ressurslinje). Bygget og testet på arbeidsgrenen, venter på ja fra eieren.
+**Ute nå:** v0.34, smal ressurslinje når man ruller, tryggere lagring og opprydding.
+**Under arbeid:** v0.35, oppdrag som passer farten i spillet. Eieren ba om det: noen ble umulige da farten ble balansert.
 
 ## Venter på eieren
 - Går det for fort når man bare er innom av og til? Eieren prøver noen dager. Hvis ja, må alle prisene opp, og da blir det også lengre for den som spiller aktivt.
-- Føles v0.33 rolig på iPhone, uten hakking?
+- Er det nok plass til byggene i v0.34, og er stripen under bunnmenyen borte?
+- Føles spillet rolig på iPhone, uten hakking?
 - Er prikkene på tidsaldrene til hjelp, eller lyser de for ofte?
 
 ## Neste steg
