@@ -33,16 +33,7 @@
    Resten av innholdet: Eieren vil ha alt dette: hendelser med valg, flere terreng, flere bygg og monumenter, og en ny tidsalder etter Romalder.
 6. **Tempo i starten (justert i v0.21).** Eierens lagring: Steinalder 12 min, Bronsealder 18 min, altså ca. 20 % raskere enn boten, og det føltes litt for fort. Boten bruker nå ca. 22, 35, 53, 97 og 194 min på de fem første. Første bygg må alltid ha råd fra start (13 bær).
 
-## Verktøy
-- `node tools/tempo.js index.html [0 | sek mellom besøk] [antall tidsaldre] [runder]` måler tempo.
-- `node tools/tune.js <fil uten TEMPO-tabell>` finner faktorer. Den må kjøres mot v0.14, ellers ganges faktorene dobbelt.
-- `node tools/ui.js <mappe>` tester start, gammel lagring og nullstilling.
-- `node tools/story.js <mappe>` tester Bærerne gjennom 38 runder.
-- `node tools/late.js <mappe>` tester følget, Nettverk og valgene.
-- `node tools/varde.js <mappe>` tester bygg med egen rolle og Varden. `tempo.js` kjøper dem bare med 1 som siste valg.
-- `node tools/terreng.js <mappe>` tester at hvert terreng har alt innhold, og de fire nye rytmene.
-- `node tools/stille.js <mappe>` tester Stillhetens tid. Tester som laster siden på nytt, må bruke http: nettleseren mister av og til lageret for `file://`, også uten spillet.
-- `node tools/ro.js` tester at ingenting skifter høyde (v0.32). Kort utenfor skjermen fylles sent (`__skipCard`), så høyden må ligge i CSS, ikke i innholdet. Meldinger og hint legges i `#over`, over bunnlinjen.
+Tester og målinger står i [tools/CONTEXT.md](../tools/CONTEXT.md).
 
 ## Den gamle designbibelen (v0.9–v0.11)
 Eieren har sendt den som en pekepinn, ikke en fasit. Nyttig derfra: Steinalder var tenkt til 20–30 min (v0.15 gir ca. 15), terrengene har rytme (rolig, aktiv, optimerende, risiko), hver tidsalder har egen valuta, 1–3 nye ressurser, verksted, monument i fem trinn og gjennombrudd. Tonen er rolig og litt mystisk.
