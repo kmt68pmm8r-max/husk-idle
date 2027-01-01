@@ -235,7 +235,7 @@ body{background:var(--bg)!important}
 /* siden selv ruller aldri, bare #page. Da kan ikke bunnlinjen løsne på iPhone */
 html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column}#page{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scroll-padding-top:env(safe-area-inset-top,0px)}#page main{padding-bottom:16px}
 #blds .card:not(.goal) .row button small{font-size:11px;line-height:13px;letter-spacing:-.2px}
-#blds .hop{grid-area:h;font-size:12px;line-height:15px;display:flex;flex-wrap:wrap;column-gap:10px}#blds .hop span{white-space:nowrap}#blds .pc{font-style:normal}@media(max-width:350px){#blds .pc{display:none}#blds .card:not(.goal) .row button{font-size:12px;padding:3px 1px;white-space:nowrap}}
+#blds .hop{grid-area:h;font-size:12px;line-height:15px;height:15px;white-space:nowrap;overflow:hidden}#blds .pc{font-style:normal}@media(max-width:350px){#blds .pc{display:none}#blds .card:not(.goal) .row button{font-size:12px;padding:3px 1px;white-space:nowrap}}
 .tgt{min-width:30px;height:30px;border-radius:15px;font-size:15px}
 .card.goal .row{margin:6px 0 4px}.gmore{margin:4px 0}.gmore summary{cursor:pointer;font-size:12px;color:var(--mute)}
 .card.goal .go:disabled{opacity:1;background:transparent;border:1px dashed var(--line);color:var(--mute)}
@@ -252,13 +252,14 @@ html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column}#p
 /* v0.15 */
 #dock{position:relative;flex:none;z-index:7;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
 #dock>*{max-width:536px;margin-left:auto;margin-right:auto}
+#over{position:absolute;left:12px;right:12px;bottom:100%;pointer-events:none}#over>*{pointer-events:auto}
 #dock #toast{position:static;max-height:30vh;overflow:auto;margin-bottom:8px;font-size:14px;line-height:1.4}
-#dock .hk-hint{position:static;margin-bottom:8px;box-shadow:none;animation:none}
+#dock .hk-hint{position:static;margin-bottom:8px;animation:none}
 #dockrow{display:flex;gap:8px;align-items:stretch}
 #dock #qtyb{position:static;box-shadow:none;padding:0 16px;min-width:64px;min-height:44px;flex:none}
 #guide{flex:1;min-width:0;min-height:44px;text-align:left;padding:6px 12px;font-size:14px;line-height:1.3;background:transparent;border:1px solid var(--line);color:var(--ink);position:relative;overflow:hidden}
 #guide small{display:block;font-size:12px;color:var(--mute)}
-#guide.ready{border-color:var(--agec,var(--acc));border-width:2px;font-weight:600}
+#guide.ready{border-color:var(--agec,var(--acc));box-shadow:inset 0 0 0 1px var(--agec,var(--acc));font-weight:600}
 #guide i{position:absolute;left:0;bottom:0;height:3px;background:var(--agec,var(--acc))}
 body:has(#sysmenu.on) #dock,body:has(#modal[style*="block"]) #dock,body:has(#modal[style*="flex"]) #dock{z-index:60;background:none;border:0;box-shadow:none;pointer-events:none}
 body:has(#sysmenu.on) #dock .hk-hint,body:has(#modal[style*="block"]) #dock .hk-hint,body:has(#sysmenu.on) #newv,body:has(#modal[style*="block"]) #newv,body:has(#sysmenu.on) #dockrow,body:has(#modal[style*="block"]) #dockrow,body:has(#modal[style*="flex"]) #dockrow{display:none}
@@ -305,6 +306,11 @@ h2{font-size:15px;margin:24px 0 8px}#mb h4,#rcard h4,#quests .qh,.cat{font-size:
 #valbox .card{padding:16px;margin:16px 0 0;border-left:4px solid var(--ember)}#valbox p{margin:0 0 12px;line-height:1.5}#valbox button{display:block;width:100%;text-align:left;margin-top:8px;min-height:52px}
 /* v0.23 */
 #varde .card{display:flex;gap:12px;align-items:center;padding:12px 16px;margin:12px 0 0}#varde svg{flex:none}#varde p{margin:4px 0 0}#varde button{margin-top:8px;min-height:44px;text-align:left}#varde small{display:block}
+/* v0.32: ingenting skifter høyde mens du spiller */
+#blds .card:not(.goal) .info{height:15px}#blds .card:not(.goal) .top>div>.n{line-height:16px;min-height:16px}#blds .card.dyr:not(.goal) .info{height:30px}#blds .rolle .up,#blds .rolle .bar,#blds .rolle .hop{display:none!important}
+.ageh{height:44px;box-sizing:border-box;flex-wrap:nowrap!important}.ageh>b,.ageh>.sub{white-space:nowrap}.ageh:has(+.agebody[style*="none"]) .bres{display:none}@media(max-width:360px){.ageh>.sub{font-size:12px}}
+body:has(.hk-hint) #page main{padding-bottom:180px}#terrst{line-height:18px;height:18px;overflow:hidden}#terrst.to{height:36px}
+#guide b,#guide small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:360px){#guide{font-size:12px}#guide small{font-size:11px}}
 </style>
 </head>
 <body>
@@ -324,7 +330,7 @@ h2{font-size:15px;margin:24px 0 8px}#mb h4,#rcard h4,#quests .qh,.cat{font-size:
 <div class="sub" id="stat" style="margin-top:8px"></div>
 <h2>Versjoner</h2><div id="ver"></div></div></div></section>
 </main></div>
-<div id="modal"><div id="mb"></div></div><div id="dock"><div id="toast"></div><div id="dockrow"><button id="guide"></button></div><nav id="tabbar" aria-label="Faner"><button data-tab2="bygg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg><span>Bygg</span><i></i></button><button data-tab2="mon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20V9M19 20V9M12 20V9M3 9l9-5 9 5z"/></svg><span>Monumenter</span><i></i></button><button data-tab2="arv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 14l-5-4M12 12l5-4"/><circle cx="6" cy="8" r="2.5"/><circle cx="18" cy="6.500" r="2.5"/><circle cx="12" cy="5" r="2"/></svg><span>Arv</span><i></i></button><button data-tab2="kron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/></svg><span>Krønike</span><i></i></button><button id="gear" data-tab2="mer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.500"/><circle cx="12" cy="12" r="1.500"/><circle cx="19" cy="12" r="1.500"/></svg><span>Mer</span><i></i></button></nav></div>
+<div id="modal"><div id="mb"></div></div><div id="dock"><div id="over"><div id="toast"></div></div><div id="dockrow"><button id="guide"></button></div><nav id="tabbar" aria-label="Faner"><button data-tab2="bygg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg><span>Bygg</span><i></i></button><button data-tab2="mon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20V9M19 20V9M12 20V9M3 9l9-5 9 5z"/></svg><span>Monumenter</span><i></i></button><button data-tab2="arv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 14l-5-4M12 12l5-4"/><circle cx="6" cy="8" r="2.5"/><circle cx="18" cy="6.500" r="2.5"/><circle cx="12" cy="5" r="2"/></svg><span>Arv</span><i></i></button><button data-tab2="kron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/></svg><span>Krønike</span><i></i></button><button id="gear" data-tab2="mer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.500"/><circle cx="12" cy="12" r="1.500"/><circle cx="19" cy="12" r="1.500"/></svg><span>Mer</span><i></i></button></nav></div>
 <script>
 /* ============ 1. INNHOLD (data) – nye tidsaldre/terrenger registreres her ============ */
 const Content = {
@@ -911,18 +917,18 @@ const Engine = {
   ageVal(a){ let v=0; const g=this.globalMult(); for(const id in this.s.b){ const b=Content.buildings[id], o=this.s.b[id]; if(!b||b.age!==a||!b.prod||!o.n) continue; v+=this.val(b.prod)*o.n*this.buildingMult(b)*g; } return v; },
   stageInfo(g){ const s=this.s, n=g.stages.length, k=s.stg[g.id]||0, st=g.stages[Math.min(k,n-1)], cost={}; for(const r in g.cost) cost[r]=g.cost[r]*st.w*this.fx.goalCost*this.bytF(g); const have=this.ageCount(g.age), t=(s.agT[g.age]||0); return {k,st,cost,have,t,ok:k<n&&have>=st.gate&&this.canPay(cost)}; },
   stage(id){ const g=Content.goals[id], s=this.s; if(s.done.includes(id)||(g.requires||[]).some(r=>!s.done.includes(r))) return false; const i=this.stageInfo(g); if(!i.ok) return false; this.pay(i.cost); s.stg[id]=i.k+1; if(s.stg[id]>=g.stages.length){ s.done.push(id); this.emit('goal',{id}); } else this.emit('stage',{id,k:i.k}); return true; },
-  ampMult(a){ let m=1; for(const id in this.s.b){ const b=Content.buildings[id]; if(b&&b.amp&&b.amp.target==='producer'&&(a===undefined||b.age===a)) m*=1+this.ampEff(b,this.own(id).n,this.own(id).lv); } return m; },
+  ampMult(a){ const A=this._amp; if(A&&a in A) return A[a]; let m=1; for(const id in this.s.b){ const b=Content.buildings[id]; if(b&&b.amp&&b.amp.target==='producer'&&(a===undefined||b.age===a)) m*=1+this.ampEff(b,this.own(id).n,this.own(id).lv); } if(A) A[a]=m; return m; },
   globalMult(){ let m=this.grunnmur()*(this._noEv||this.terr().trail?1:1+(this.s.varme||0)); for(const id in Content.goals){ const g=Content.goals[id]; if(!g.mod||!g.mod.global) continue; const c=this.s.done.includes(id)?1:(g.stages?((this.s.stg||{})[id]||0)/g.stages.length:0); if(c>0) m*=Math.pow(g.mod.global+(g.type==='monument'?this.fx.mon:0),c); }
     this.mods.forEach(f=>m*=f(this)); return m; },
   buildingMult(b,n){ const o=this.own(b.id); if(n===undefined) n=o.n; return this.levelMult(o.lv)*this.milestoneMult(n)*(1+0.03*n)*(b.cls==='producer'?this.ampMult(b.age):1); },
-  rates(steady){ if(steady) this._noEv=1; try{ const r={}; for(const k in Content.resources) r[k]=0; const g=this.globalMult(), W=[];
+  rates(steady){ if(steady) this._noEv=1; this._amp={}; try{ const r={}; for(const k in Content.resources) r[k]=0; const g=this.globalMult(), W=[];
     for(const id in this.s.b){ const b=Content.buildings[id], o=this.s.b[id]; if(!b||!b.prod||!o.n) continue; if(b.use){ W.push(b); continue; }
       const m=o.n*this.buildingMult(b)*g*(this.stgMult?this.stgMult(b.age):1); for(const k in b.prod) r[k]+=b.prod[k]*m*this.resMult(k); }
     const EF=this.eff={}; W.sort((a,b)=>(a.proc?-Content.ages[a.age].order:Content.ages[a.age].order)-(b.proc?-Content.ages[b.age].order:Content.ages[b.age].order));
     const R0=Object.assign({},r), PU={}; for(const b of W){ const ob=this.s.b[b.id], mi=ob.n*g, m=mi*(this.outMult?this.outMult(b):this.buildingMult(b))*(this.stgMult?this.stgMult(b.age):1); let e=1, lack=null;
       for(const k in b.use){ const d=b.use[k]*mi; if(d<=0) continue; const f=b.proc?Math.max(0,Math.min(1,(0.6*Math.max(0,R0[k])-(PU[k]||0))/d,Math.max(0,r[k])/d)):(!steady&&(this.s.res[k]||0)>=d)?1:Math.max(0,Math.min(1,r[k]/d)); if(f<e){ e=f; lack=k; } }
       for(const k in b.use){ r[k]-=b.use[k]*mi*e; if(b.proc) PU[k]=(PU[k]||0)+b.use[k]*mi*e; } for(const k in b.prod) r[k]+=b.prod[k]*m*e*this.resMult(k); EF[b.id]={e,lack}; }
-    return r; } finally{ if(steady) this._noEv=0; } },
+    return r; } finally{ this._amp=null; if(steady) this._noEv=0; } },
   // --- handlinger ---
   buy(id,qty){ const b=Content.buildings[id], o=this.own(id); let k=qty==='max'?this.maxAfford(b):qty; if(k<1) k=1;
     const c=this.bulkCost(b,o.n,k); if(!this.canPay(c)) return false; this.pay(c); o.n+=k; if(b.role) this._fxs=null; this.emit('buy',{id,k}); return true; },
@@ -992,7 +998,7 @@ function build(){
   $('#qty').innerHTML=''; [1,10,'max'].forEach(q=>{ const b=document.createElement('button'); b.textContent=q==='max'?'Maks':'×'+q; b.className=q===qty?'on':'';
     b.onclick=()=>{qty=q; [...$('#qty').children].forEach(x=>x.className=x===b?'on':'');}; $('#qty').append(b); });
   $('#blds').innerHTML=''; els.b={}; bodies={};
-  Object.values(Content.ages).filter(a=>a.order<=age.order).sort((x,y)=>y.order-x.order).flatMap(a=>a.buildings).filter(b=>!b.terr||b.terr===Engine.s.terrain).forEach(b=>{ const d=document.createElement('div'); d.className='card'; d.style.borderLeft='4px solid '+Content.ages[b.age].palette.acc; d.dataset.b=b.id; d.dataset.age=b.age; ageBtn(d,b.age);
+  Object.values(Content.ages).filter(a=>a.order<=age.order).sort((x,y)=>y.order-x.order).flatMap(a=>a.buildings).filter(b=>!b.terr||b.terr===Engine.s.terrain).forEach(b=>{ const d=document.createElement('div'); d.className='card'+(b.role?' rolle':'')+(Object.keys(b.cost).length>2?' dyr':''); d.style.borderLeft='4px solid '+Content.ages[b.age].palette.acc; d.dataset.b=b.id; d.dataset.age=b.age; ageBtn(d,b.age);
     d.innerHTML=`<div class="top"><div><span class="bi">${bico(b)}<i class="lvs"></i></span><b>${b.name}</b> <span class="sub n"></span></div><span class="sub eff"></span></div>
     <div class="bar"><i></i></div><div class="sub hop"></div><div class="row"><button class="p buy"></button><button class="up"></button></div><div class="cost info"></div>`;
     d.querySelector('.buy').onclick=e=>{ const n0=Engine.own(b.id).n, r0=Engine.rates(); Engine.buy(b.id,qty); const n1=Engine.own(b.id).n; if(n1>n0){ const [x,y]=evXY(e,e.currentTarget), ga=diffOf(b,r0,Engine.rates()); flash(d); if(ga) floatTxt(b.prod?'+'+fmt(ga.d)+'/s':'+'+fmtP(ga.rel),x,y-10); if(!b.role&&Engine.MILESTONES.some(([at])=>n0<at&&n1>=at)) hoppTxt(d,b,x,y,Engine.nextReward(b,Math.max(n0,Engine.MILESTONES.filter(([at])=>at<=n1).pop()[0]-1))); } update(); }; d.querySelector('.up').onclick=e=>{ const l0=Engine.own(b.id).lv, r0=Engine.rates(); Engine.upgrade(b.id,lvK(b)); const l1=Engine.own(b.id).lv; if(l1>l0){ const [x,y]=evXY(e,e.currentTarget), ga=diffOf(b,r0,Engine.rates()), ms=Engine.LVMS.filter(([at])=>l0<at&&l1>=at).pop(); flash(d); floatTxt(ga?'+'+fmtP(ga.rel):'Nivå '+l1,x,y-10); if(ms) hoppTxt(d,b,x,y,ms[1]); } update(); };
@@ -1209,19 +1215,19 @@ function update(){
   for(const id in els.b){ const b=Content.buildings[id], o=Engine.own(id), d=els.b[id]; if(!V['b_'+id]&&(o.n>0||half(Engine.bulkCost(b,o.n,1)))) V['b_'+id]=1; d.style.display=V['b_'+id]?'':'none'; if(!V['b_'+id]) continue; if(window.__skipCard&&__skipCard(id)) continue;
     let k=qty==='max'?Math.max(1,Engine.maxAfford(b)):qty; const c=Engine.bulkCost(b,o.n,k), kl=lvK(b), uc=Engine.upgCost(b,kl), nm=Engine.nextMilestone(o.n);
     d.querySelector('.n').textContent='×'+o.n+' · nivå '+o.lv; { const h=Engine.LVMS.filter(([a])=>o.lv>=a).length; d.dataset.tier=Math.min(4,h); d.querySelector('.lvs').textContent='★'.repeat(h); }
-    if(b.role){ const T=Content.roles[id], k1=qty==='max'?k:qty; d.querySelector('.n').textContent='×'+o.n; d.querySelector('.eff').textContent=T[1](Content.roleV(id,o.n)); d.querySelector('.up').style.display=d.querySelector('.bar').style.display=d.querySelector('.hop').style.display='none'; d.querySelector('.buy').innerHTML='Kjøp '+k1+'<small>til '+pcT(Content.roleV(id,o.n+k1))+(id==='smokery'||id==='upkeep'?'':' %')+'</small>'; d.querySelector('.buy').disabled=!Engine.canPay(c); d.querySelector('.info').innerHTML='Pris: '+costHtml(c); continue; }
+    if(b.role){ const T=Content.roles[id], k1=qty==='max'?k:qty; d.querySelector('.n').textContent='×'+o.n; d.querySelector('.eff').textContent=T[1](Content.roleV(id,o.n)); d.querySelector('.buy').innerHTML='Kjøp '+k1+'<small>til '+pcT(Content.roleV(id,o.n+k1))+(id==='smokery'||id==='upkeep'?'':' %')+'</small>'; d.querySelector('.buy').disabled=!Engine.canPay(c); d.querySelector('.info').innerHTML='<i class="pc">Pris: </i>'+costHtml(c); continue; }
     const prod=b.prod?Object.keys(b.prod).map(x=>'+'+fmt(b.prod[x]*Engine.buildingMult(b)*Engine.globalMult())+' '+Content.resources[x].name.toLowerCase()+'/s hver').join(', '):'+'+fmt(Engine.ampEff(b,o.n,o.lv)*100)+' % til produsentene i tidsalderen';
     let pr=prod; if(b.use){ const gm=Engine.globalMult(), bm=(Engine.outMult?Engine.outMult(b):Engine.buildingMult(b))*(Engine.stgMult?Engine.stgMult(b.age):1), m=bm*gm, lc=x=>Content.resources[x].name.toLowerCase(), ef=EF[b.id], u0=Object.keys(b.use)[0], p0=Object.keys(b.prod)[0]; pr='Tar '+Object.keys(b.use).map(x=>fmt(b.use[x]*gm)+' '+lc(x)).join(', ')+' → gir '+Object.keys(b.prod).map(x=>fmt(b.prod[x]*m*Engine.resMult(x))+' '+lc(x)).join('')+'/s hver · 1 '+lc(u0)+' → '+fmt(b.prod[p0]*bm/b.use[u0])+' '+lc(p0)+(o.n&&ef&&ef.e<0.99?' · <b class="no">Mangler '+lc(ef.lack)+(ef.e>0.01?' ('+Math.round(ef.e*100)+' % fart)':'')+'</b>':''); } d.querySelector('.eff').innerHTML=pr;
     const prev=[0,...Engine.MILESTONES.map(m=>m[0])].filter(x=>x<=o.n).pop(); d.querySelector('.bar i').style.width=(nm?(o.n-prev)/(nm-prev)*100:100)+'%'; d.querySelector('.bar').classList.toggle('near',!!nm&&(o.n-prev)/(nm-prev)>=0.8);
     const bb=d.querySelector('.buy'); const gn=gainTxt(b,gainOf(b,k)); bb.innerHTML='<span>Kjøp '+k+(nm&&o.n+k>=nm?' · '+hx(Engine.nextReward(b,o.n)):'')+'</span><small>'+gn+'</small>'; bb.disabled=!Engine.canPay(c);
     const ub=d.querySelector('.up'); { const h=Engine.LVMS.filter(([a])=>o.lv<a&&o.lv+kl>=a).reduce((m,[,x])=>m*x,1), ga=o.n&&gainOf(b,kl,1); ub.innerHTML='<span>Nivå ↑'+(kl>1?kl:'')+(h>1?' · '+hx(h):ga&&ga.rel>=.0005&&ga.rel<10?' · +'+fmtP(ga.rel):'')+'</span><small>'+costHtml(uc)+'</small>'; } ub.disabled=!o.n||!Engine.canPay(uc);
-    d.querySelector('.info').innerHTML='Pris: '+costHtml(c); { const nl=Engine.LVMS.find(([a])=>o.lv<a), t=[nm&&hx(Engine.nextReward(b,o.n))+' ved '+nm+' bygg',nl&&hx(nl[1])+' ved nivå '+nl[0]].filter(Boolean).map(x=>'<span>'+x+'</span>').join(' '), e=d.querySelector('.hop'); if(e.innerHTML!==t) e.innerHTML=t; }
+    d.querySelector('.info').innerHTML='<i class="pc">Pris: </i>'+costHtml(c); { const nl=Engine.LVMS.find(([a])=>o.lv<a), t=[nm&&nm+'<i class="pc"> stk</i>: '+hx(Engine.nextReward(b,o.n)),nl&&'nivå '+nl[0]+': '+hx(nl[1])].filter(Boolean).map(x=>'<span>'+x+'</span>').join(' · '), e=d.querySelector('.hop'); if(e.innerHTML!==t) e.innerHTML=t; }
   }
   for(const id in els.g){ const g=Content.goals[id], d=els.g[id], done=s.done.includes(id), lock=(g.requires||[]).some(x=>!s.done.includes(x)); if(!V['g_'+id]&&!lock&&half(g.stages?Engine.stageInfo(g).cost:Engine.goalCost(g))) V['g_'+id]=1; d.style.display=(done||V['g_'+id]||!lock)?'':'none';
     d.querySelector('.st').textContent=done?'Fullført':lock?'Låst':''; d.querySelector('.c').innerHTML=done?'':g.stages?stageHtml(g):'Pris: '+costHtml(Engine.goalCost(g));
     d.querySelector('.go').style.display=done?'none':''; d.classList.toggle('gdone',done); if(g.stages) mFill(g,d,done); d.querySelector('.go').disabled=lock||(g.stages?!Engine.stageInfo(g).ok:!Engine.canPay(Engine.goalCost(g))); }
   { let lim=null, worst=2; const gl=Content.ages[s.age].goals.find(g=>!s.done.includes(g.id)&&!(g.requires||[]).some(x=>!s.done.includes(x))); if(gl){ const c=gl.stages?Engine.stageInfo(gl).cost:Engine.goalCost(gl); for(const r in c){ const q=s.res[r]/c[r]; if(q<worst){ worst=q; lim=r; } } } for(const k in els.res) els.res[k].style.outline=(k===lim&&worst<1)?'2px solid var(--acc)':''; }
-  $('#terrst').textContent=Engine.terrStatus(); $('#stat').textContent='Husk'+(Content.versions?' v'+Content.versions[0].v:'')+(s.clown?' · 🤡 Klovnerunde':'')+' · Global ×'+Engine.globalMult().toFixed(2).replace('.',',')+' · Offline '+Math.round(Math.min(1,Engine.OFFLINE.rate+Engine.fx.offRate)*100)+' % i opptil '+Math.round(Engine.OFFLINE.capSec/3600+Engine.fx.offCap)+' t'+' · Spilletid '+fmtT(s.pAll||0)+' · Klikk '+(s.cAll||0);
+  $('#terrst').textContent=Engine.terrStatus(); $('#terrst').classList.toggle('to',(Engine.fx.wx||0)>0); $('#stat').textContent='Husk'+(Content.versions?' v'+Content.versions[0].v:'')+(s.clown?' · 🤡 Klovnerunde':'')+' · Global ×'+Engine.globalMult().toFixed(2).replace('.',',')+' · Offline '+Math.round(Math.min(1,Engine.OFFLINE.rate+Engine.fx.offRate)*100)+' % i opptil '+Math.round(Engine.OFFLINE.capSec/3600+Engine.fx.offCap)+' t'+' · Spilletid '+fmtT(s.pAll||0)+' · Klikk '+(s.cAll||0);
 }
 
 /* ============ 4. OPPSTART ============ */
@@ -1453,6 +1459,7 @@ Engine.on('stage',d=>{ const g=Content.goals[d.id]; if(g&&!g.m2&&d.k===2) tell('
 
 /* ===== Versjonsliste ===== */
 Content.versions=[
+ {v:'0.32',n:'Alt ligger i ro',l:['Kortene, overskriftene og bunnlinjen har fast høyde, så ingenting hopper mens du ruller eller spiller.','Meldinger legger seg over innholdet i stedet for å skyve på det. Spillet regner også mindre, så det går lettere med mange tidsaldre.']},
  {v:'0.31',n:'Tettere hopp',l:['Bygg får hopp også ved 75, 150 og 200, og nivåer ved 35 og 75. Ingen av hoppene du har, er blitt mindre.','Monumentene koster mer, så spillet varer like lenge. Runden du er i, får tilpassede priser til tidsalderen er ferdig.']},
  {v:'0.30',n:'Klikk som betyr noe',l:['Klikk gir nå fart på all produksjon. Trykker du jevnt, går alt rundt en fjerdedel fortere, og farten faller sakte når du slutter.','Oppgraderinger for klikk øker hvor høyt farten kan komme. I Jungel er det stiene som gjelder, som før.']},
  {v:'0.29',n:'Kjøp som merkes',l:['Nivåene er delt i fem små, så du kan kjøpe dem ofte. Nivåene du hadde, er ganget med fem. Nivå 10, 25, 50 og 100 gir et hopp i produksjonen.','Bygg som gir prosent til andre, som Felleshus og Bymur, får nå også hopp ved 10, 25, 50, 100 og 250. Før sto det på kortet uten å skje.','Hvert hopp i en gammel tidsalder gir +1 % på all produksjon.','Knappene viser hva du får, både for bygg og nivå.']},
@@ -1815,7 +1822,7 @@ const HINTS={
 let hq=[], hOn=false;
 function hint(k){ const s=S(); s.hints=s.hints||{}; if(s.hints[k]||hq.includes(k)) return; hq.push(k); nextHint(); }
 function nextHint(){ if(hOn||!hq.length) return; const k=hq.shift(), H=HINTS[k]; hOn=true; S().hints[k]=1; Engine.save();
-  const e=document.createElement('div'); e.className='hk-hint'; e.innerHTML='<b>'+H[0]+'</b><p>'+H[1]+'</p><button class="p">Skjønner</button>'; ($('#dock')||document.body).prepend(e);
+  const e=document.createElement('div'); e.className='hk-hint'; e.innerHTML='<b>'+H[0]+'</b><p>'+H[1]+'</p><button class="p">Skjønner</button>'; ($('#over')||document.body).prepend(e);
   e.querySelector('button').onclick=()=>{ e.remove(); hOn=false; setTimeout(nextHint,400); }; }
 window.hintCheck=function(){ const s=S(); if(!s) return; const V=s.vis||{};
   const st=window.startStep?startStep():9; if(st>=2) hint('mon'); if(s.played>40&&s.resets) hint('quest');
