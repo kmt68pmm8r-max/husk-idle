@@ -115,7 +115,7 @@ body{background:var(--bg)!important}
 .ep-line{position:relative;display:flex;justify-content:space-between;width:100%;max-width:520px}.ep-line span{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;opacity:.35}.ep-line span.past{opacity:.8}.ep-line span.next{animation:hk-nx 1.2s 2s ease both}@keyframes hk-nx{from{opacity:.3;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}.ep-line em{font-style:normal;font-size:10px;display:none}.ep-line span.next em{display:block}.ep-line svg{margin:0!important}
 .ep-bar{position:absolute;left:6%;right:6%;top:-12px;height:3px;background:#2a2630;border-radius:2px}.ep-bar i{display:block;height:100%;background:linear-gradient(90deg,#c0703a,#f6dc8a);border-radius:2px;width:var(--from);animation:hk-bar 2.2s .4s ease forwards}@keyframes hk-bar{to{width:var(--to)}}
 .hk-epoch h2{font:600 30px Georgia,serif;margin:36px 0 6px;color:#efe6d6;text-transform:none;letter-spacing:0;opacity:0;animation:hk-mt2 1s 2.4s ease forwards}.hk-epoch p{max-width:420px;font:italic 16px Georgia,serif;color:#c8bca8;opacity:0;animation:hk-mt2 1s 3s ease forwards}@keyframes hk-mt2{to{opacity:1}}
-.r.hk-up{animation:hk-upp .5s ease}@keyframes hk-upp{40%{transform:scale(1.1);box-shadow:0 0 0 2px var(--acc)}}
+.r.hk-up{animation:hk-upp .5s ease}@keyframes hk-upp{40%{box-shadow:0 0 0 2px var(--acc)}}
 .r.hk-empty{border-color:#c0463a}
 .posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.poster{margin:0;background:#fffaf0;border:1px solid #e2d9c8;border-radius:10px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.08)}.poster svg{display:block;width:100%;height:auto}.poster figcaption{padding:6px 8px;font-family:system-ui;font-size:12px;display:flex;flex-direction:column}.poster figcaption span{color:#8a7f70;font-size:11px}
 .wmap{width:100%;height:auto;display:block}
@@ -310,7 +310,7 @@ h2{font-size:15px;margin:24px 0 8px}#mb h4,#rcard h4,#quests .qh,.cat{font-size:
 #blds .card:not(.goal) .info{height:15px}#blds .card:not(.goal) .top>div>.n{line-height:16px;min-height:16px}#blds .card.dyr:not(.goal) .info{height:30px}#blds .rolle .up,#blds .rolle .bar,#blds .rolle .hop{display:none!important}
 .ageh{height:44px;box-sizing:border-box;flex-wrap:nowrap!important}.ageh>b,.ageh>.sub{white-space:nowrap}.ageh:has(+.agebody[style*="none"]) .bres{display:none}@media(max-width:360px){.ageh>.sub{font-size:12px}}
 body:has(.hk-hint) #page main{padding-bottom:180px}#terrst{line-height:18px;height:18px;overflow:hidden}#terrst.to{height:36px}
-#guide b,#guide small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:360px){#guide{font-size:12px}#guide small{font-size:11px}}
+#guide b,#guide small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:360px){#guide{font-size:12px}#guide small{font-size:11px;letter-spacing:-.3px}}
 </style>
 </head>
 <body>
@@ -1459,6 +1459,7 @@ Engine.on('stage',d=>{ const g=Content.goals[d.id]; if(g&&!g.m2&&d.k===2) tell('
 
 /* ===== Versjonsliste ===== */
 Content.versions=[
+ {v:'0.32.1',n:'Ressursene ligger i ro',l:['Rutene med ressurser spretter ikke lenger når en vare vokser fort. De blinker bare når du får mye på én gang.']},
  {v:'0.32',n:'Alt ligger i ro',l:['Kortene, overskriftene og bunnlinjen har fast høyde, så ingenting hopper mens du ruller eller spiller.','Meldinger legger seg over innholdet i stedet for å skyve på det. Spillet regner også mindre, så det går lettere med mange tidsaldre.']},
  {v:'0.31',n:'Tettere hopp',l:['Bygg får hopp også ved 75, 150 og 200, og nivåer ved 35 og 75. Ingen av hoppene du har, er blitt mindre.','Monumentene koster mer, så spillet varer like lenge. Runden du er i, får tilpassede priser til tidsalderen er ferdig.']},
  {v:'0.30',n:'Klikk som betyr noe',l:['Klikk gir nå fart på all produksjon. Trykker du jevnt, går alt rundt en fjerdedel fortere, og farten faller sakte når du slutter.','Oppgraderinger for klikk øker hvor høyt farten kan komme. I Jungel er det stiene som gjelder, som før.']},
@@ -1752,7 +1753,7 @@ Engine.on('goal',d=>{ const g=Content.goals[d.id]; if(!g) return; if(g.type==='m
 // --- 6: ressurslinjen lever ---
 const prev={};
 window.resPulse=function(){ const s=Engine.s, r=Engine.rates(); for(const k in els.res){ const d=els.res[k]; if(d.style.display==='none') continue; const v=s.res[k], p=prev[k]; prev[k]=v;
-  if(p!==undefined&&v>p*1.06+1){ d.classList.remove('hk-up'); void d.offsetWidth; d.classList.add('hk-up'); }
+  if(p!==undefined&&v>p*1.06+1&&v-p>Math.max(0,r[k])*1.5){ d.classList.remove('hk-up'); void d.offsetWidth; d.classList.add('hk-up'); }
   d.classList.toggle('hk-empty',v<1&&r[k]<=0&&Object.values(Content.buildings).some(b=>b.use&&b.use[k]&&Engine.own(b.id).n>0)); } };
 setInterval(()=>{ if(!document.hidden&&Engine.s&&els.res) try{ resPulse(); }catch(e){} },600);
 // --- 7: lyd (syntetisert, ingen filer) ---
@@ -2622,7 +2623,7 @@ let stOld=-1; const stClass=()=>{ const st=startStep(); if(st===stOld) return; s
 // --- «Neste steg» nederst ---
 const nm=k=>C.resources[k].name.toLowerCase();
 const eta=(c,r)=>{ let T=0; for(const k in c){ const d=c[k]-(S().res[k]||0); if(d>0) T=Math.max(T,r[k]>0?d/r[k]:Infinity); } return T; };
-const fE=t=>t===Infinity?'':t<60?'om '+Math.ceil(t)+' s':t<3600?'om ca. '+Math.ceil(t/60)+' min':'om ca. '+(t/3600).toFixed(1).replace('.',',')+' t';
+const fE=t=>t===Infinity?'':t<60?'om '+Math.ceil(t)+' s':t<3600?'om ca. '+Math.ceil(t/60)+' min':'om ca. '+(t/3600).toFixed(t<36000?1:0).replace('.',',')+' t';
 const makerId=k=>{ const s=S(), o=C.ages[s.age].order, L=Object.values(C.buildings).filter(b=>b.prod&&b.prod[k]&&C.ages[b.age].order<=o&&(!b.terr||b.terr===s.terrain)&&!E.isLocked(b)).sort((x,y)=>(E.own(y.id).n>0)-(E.own(x.id).n>0)||C.ages[y.age].order-C.ages[x.age].order); return L.length?L[0].id:null; };
 const makerOf=k=>{ const id=makerId(k); return id?C.buildings[id].name:'noe som lager '+nm(k); };
 const costLine=c=>{ const s=S(), r=E.rates(), miss=Object.keys(c).filter(k=>(s.res[k]||0)<c[k]); if(!miss.length) return null;
