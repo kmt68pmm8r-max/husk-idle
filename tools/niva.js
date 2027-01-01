@@ -9,23 +9,27 @@ await Promise.all([(async()=>{const p=await open();
   const sum=c=>Object.values(c).reduce((a,x)=>a+x,0);
   o.fem=sum(E.upgCost(g,5))/sum(g.upg);s.b.gather.lv=5;o.fem2=sum(E.upgCost(g,5))/sum(g.upg);s.b.gather.lv=0;
   let t=0;for(let i=0;i<5;i++){s.b.gather.lv=i;t+=sum(E.upgCost(g))}o.enkelt=t/sum(g.upg);
-  o.hopp=[9,10,24,25,49,50,99,100].map(l=>+(E.levelMult(l+0)/(1+.02*l)).toFixed(3));
+  o.hopp=[9,10,24,25,35,50,75,100].map(l=>+(E.levelMult(l+0)/(1+.02*l)).toFixed(2));
+  // ingen skal få mindre enn i v0.30, og hvert nye trinn skal finnes
+  const G=[[[10,2],[25,2],[50,3],[100,4],[250,5]],[[10,1.25],[25,1.25],[50,1.5],[100,1.5],[250,2]],[[10,1.25],[25,1.5],[50,2],[100,3]]],Ny=[E.MILESTONES,E.AMPMS,E.LVMS];o.svak=[];G.forEach((g,i)=>{for(let n=1;n<=400;n++)if(E.hopp(Ny[i],n)<E.hopp(g,n)-1e-9)o.svak.push(i+':'+n)});o.trinn=Ny.map(t=>t.map(x=>x[0]).join());
   s.b.gather={n:9,lv:0};for(const k in s.res)s.res[k]=1e7;const f={...s.res};const k=E.maxUp(g);o.k=k;o.kan=E.upgrade('gather',k);o.minus=Object.values(s.res).some(x=>x<0);o.lv=s.b.gather.lv;for(const x in g.upg)s.res[x]=f[x];s.b.gather.lv=0;o.for=E.canPay(E.upgCost(g,k+1));
   // bygg som gir prosent til andre, og verksteder: det kortet lover, skjer
-  o.lov=Object.values(C.buildings).filter(x=>!x.terr&&!x.role).flatMap(x=>[10,25,50,100,250].map(n=>{const v=m=>x.amp?E.ampEff(x,m,0)/m:x.use?(s.b[x.id]={n:m,lv:0},E.outMult(x)):E.milestoneMult(m)/(1+.05*Math.floor(m/5));const w=E.nextReward(x,n-1),d=v(n)/v(n-1);delete s.b[x.id];return Math.abs(d/w-1)<.05?0:x.name+n+':'+d.toFixed(2)+'/'+w})).filter(Boolean);
+  o.lov=Object.values(C.buildings).filter(x=>!x.terr&&!x.role).flatMap(x=>E.MILESTONES.map(x=>x[0]).map(n=>{const v=m=>x.amp?E.ampEff(x,m,0)/m:x.use?(s.b[x.id]={n:m,lv:0},E.outMult(x)):E.milestoneMult(m)/(1+.05*Math.floor(m/5));const w=E.nextReward(x,n-1),d=v(n)/v(n-1);delete s.b[x.id];return Math.abs(d/w-1)<.05?0:x.name+n+':'+d.toFixed(2)+'/'+w})).filter(Boolean);
   s.b={gather:{n:49,lv:9},bank:{n:60,lv:30}};const g0=E.grunnmur();s.b.gather.lv=10;o.g=[g0,E.grunnmur()];s.b.bank.n=9;o.g.push(E.grunnmur());
   s.b={gather:{n:9,lv:9},wood:{n:9,lv:0}};s.age='stone';o.g0=E.grunnmur();return o});
  ok(Math.abs(r.fem-1)<1e-9&&Math.abs(r.fem2-15)<1e-9&&Math.abs(r.enkelt-1)<1e-9,'fem små nivåer koster som ett gammelt '+[r.fem,r.fem2,r.enkelt]);
- ok(r.hopp.join()==='1,1.25,1.25,1.875,1.875,3.75,3.75,11.25','hopp ved nivå 10, 25, 50 og 100: '+r.hopp);
+ ok(r.hopp.join()==='1,1.25,1.25,1.88,2.62,3.75,6.38,11.3','hopp ved nivå 10, 25, 35, 50, 75 og 100: '+r.hopp);ok(!r.svak.length&&r.trinn.join('|')==='10,25,50,75,100,150,200,250|10,25,50,75,100,150,200,250|10,25,35,50,75,100','tettere trapp, og ingen får mindre enn før '+r.svak.slice(0,3)+' '+r.trinn[2]);
  ok(r.kan&&!r.minus&&r.lv===r.k&&r.k>5&&!r.for,'Maks bruker alt du kan, aldri mer ('+r.k+' nivåer)');ok(!r.lov.length,'hvert bygg gir hoppet kortet lover '+r.lov.slice(0,4));
  ok(Math.abs(r.g[1]-r.g[0]-.01)<1e-9&&r.g[2]===r.g[1]&&r.g0===1,'grunnmuren: +1 % per hopp, bare fra tidligere tidsaldre '+r.g);ok(!p.errs.length,'ingen feil '+p.errs);
 })(),(async()=>{const p=await open(old);const L=()=>p.evaluate(()=>[Engine.s.b.gather.lv,Engine.s.b.wood.lv,Engine.s.b.hall.lv,Engine.s.lvv]+'');
- ok(await L()==='10,5,15,2','gammel lagring: nivåene ganges med fem '+await L());ok(await p.evaluate(()=>Engine.s.pAll>=5000&&Engine.s.cAll>=9),'samlet spilletid og klikk følger med');
- await p.evaluate(()=>Engine.save());await p.reload();await p.waitForTimeout(500);ok(await L()==='10,5,15,2','bare én gang, også etter omstart');
+ ok(await L()==='10,5,15,3','gammel lagring: nivåene ganges med fem '+await L());ok(await p.evaluate(()=>Engine.s.pAll>=5000&&Engine.s.cAll>=9),'samlet spilletid og klikk følger med');
+ await p.evaluate(()=>Engine.save());await p.reload();await p.waitForTimeout(500);ok(await L()==='10,5,15,3','bare én gang, også etter omstart');
  ok(await p.evaluate(o=>{const raw=JSON.stringify(Engine.s);Engine.restore(raw);const a=Engine.s.b.gather.lv;Engine.restore(JSON.stringify({husk:1,s:o}));return a===10&&Engine.s.b.gather.lv===10},old),'import av ny og gammel fil');
  const by=await p.evaluate(o=>{const E=Engine;E.restore(JSON.stringify(o));const g=Content.goals.monument_medieval,m=Content.goals.monument_renaissance,f=E.bytF(g);E.restore(JSON.stringify(E.s));return [f,E.bytF(g),E.bytF(m)]},old);
+ const b2=await p.evaluate(o=>{const E=Engine,g=Content.goals.monument_medieval,t=f=>{const x=JSON.parse(JSON.stringify(o));Object.assign(x,f);x.b.gather={n:80,lv:10};E.restore(JSON.stringify(x));const a=E.bytF(g);E.restore(JSON.stringify(E.s));return [a,E.bytF(g),E.s.b.gather.lv,E.s.lvv]};return [t({lvv:2}),t({lvv:2,byt:['medieval',.1]}),t({lvv:2,byt:1})]},old);
+ ok(b2.every(x=>x[0]===x[1]&&x[0]>0&&x[0]<=1&&x[2]===10&&x[3]===3)&&b2[1][0]<b2[0][0]&&Math.abs(b2[2][0]-b2[0][0])>1e-6,'lagring fra v0.29 og v0.30: nivåene beholdes, og en overgang i gang ganges videre '+b2.map(x=>x[0].toFixed(3)));
  ok(by[0]<1&&by[0]>0&&by[1]===by[0]&&by[2]===1,'runden du er i, får tilpassede monumentpriser, bare i denne tidsalderen '+by);
- ok(await p.evaluate(()=>{doReset('plains');return Engine.s.lvv===2&&!Engine.s.byt}),'ny runde har merket og vanlige priser');
+ ok(await p.evaluate(()=>{doReset('plains');return Engine.s.lvv===3&&!Engine.s.byt}),'ny runde har merket og vanlige priser');
 })(),(async()=>{ // klikk
  const p=await open();const r=await p.evaluate(()=>{const E=Engine,s=E.s,o={};s.ev=null;s.evT=-1e9;s.b={gather:{n:20,lv:0}};
   const kjor=(cps,sek)=>{s.varme=0;s.sti=0;for(let i=0;i<sek*10;i++){s.evT=-1e9;s.ev=null;for(let k=Math.floor((i+1)*cps/10)-Math.floor(i*cps/10);k>0;k--)E.click();E.tick(.1)}return s.varme||0};

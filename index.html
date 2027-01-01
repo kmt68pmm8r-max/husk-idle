@@ -814,13 +814,13 @@ Content.fol=[['Siv','Kunnskap ×1,25',f=>f.res.knowledge=(f.res.knowledge||1)*1.
  ['Hauk','Alle verdier ×1,2',f=>f.cat.Verdier=(f.cat.Verdier||1)*1.2],['Una','Monumenter og gjennombrudd koster 10 % mindre',f=>f.goalCost*=.9],['Sol','Hvert trykk gir ×3 og høyere tak for farten',f=>f.click*=3]];
 const Engine = {
   VERSION:1, KEY:'husk_v15',
-  COST_GROWTH:1.15, MILESTONES:[[10,2],[25,2],[50,3],[100,4],[250,5]], UPG_MULT:15, LVL:0.1,
-  AMPMS:[[10,1.25],[25,1.25],[50,1.5],[100,1.5],[250,2]], LVMS:[[10,1.25],[25,1.5],[50,2],[100,3]], // hopp for bygg som gir prosent til andre, og for nivå
+  COST_GROWTH:1.15, MILESTONES:[[10,2],[25,2],[50,3],[75,2],[100,2],[150,1.5],[200,1.7],[250,2]], UPG_MULT:15, LVL:0.1,
+  AMPMS:[[10,1.25],[25,1.25],[50,1.5],[75,1.25],[100,1.2],[150,1.25],[200,1.25],[250,1.28]], LVMS:[[10,1.25],[25,1.5],[35,1.4],[50,1.43],[75,1.7],[100,1.77]], // hopp for bygg som gir prosent til andre, og for nivå
   OFFLINE:{capSec:8*3600, rate:0.5},      // Arv/Tid-grenen kan senere endre disse
   mods:[], hooks:{},                       // mods: fn(ctx)->multiplikator. Arv, terreng og monumenter plugger inn her.
   s:null,
   fresh(){ const r={}; for(const k in Content.resources) r[k]=0; r.berries=13;
-    return {v:this.VERSION,t:Date.now(),age:'stone',terrain:'plains',res:r,b:{},done:[],clicks:0,seen:[],vis:{},arv:0,arvTotal:0,resets:0,test:false,nodes:[],total:{},played:0,runT:0,pt:0,pn:0,mast:{},auto:{},arAt:0,stg:{},agT:{},dv:2,lvv:2}; },
+    return {v:this.VERSION,t:Date.now(),age:'stone',terrain:'plains',res:r,b:{},done:[],clicks:0,seen:[],vis:{},arv:0,arvTotal:0,resets:0,test:false,nodes:[],total:{},played:0,runT:0,pt:0,pn:0,mast:{},auto:{},arAt:0,stg:{},agT:{},dv:2,lvv:3}; },
   addMod(fn){ this.mods.push(fn); },
   on(ev,fn){ (this.hooks[ev]=this.hooks[ev]||[]).push(fn); },
   emit(ev,d){ (this.hooks[ev]||[]).forEach(f=>f(d)); },
@@ -942,12 +942,13 @@ const Engine = {
   BAK:{h:['Siste time',3600e3],d:['Siste døgn',86400e3],r:['Før sletting eller innlasting',0]},
   backups(){ const L=[]; for(const k in this.BAK) for(const x of [k,k+'2']) try{ const o=JSON.parse(localStorage.getItem('husk_bak_'+x)||'null'); if(o&&o.raw&&JSON.parse(o.raw).res) L.push({k,t:o.t,raw:o.raw}); }catch(e){} return L.sort((a,b)=>b.t-a.t); },
   backup(k,force){ try{ const key='husk_bak_'+k, old=localStorage.getItem(key); let t=0; try{ t=old?JSON.parse(old).t:0; }catch(e){} if(!force&&Date.now()-t<this.BAK[k][1]) return; if(old) localStorage.setItem(key+'2',old); localStorage.setItem(key,JSON.stringify({t:Date.now(),raw:JSON.stringify(this.s)})); }catch(e){} },
-  // Runder startet før v0.29: monumentene i tidsalderen koster så mye at de tar like lang tid som før, til tidsalderen er ferdig
+  // Runder startet før v0.31: neste monumenttrinn tar omtrent like lang tid som i versjonen lagringen kommer fra, til tidsalderen er ferdig.
   // Regnes ut første gang en pris trengs etter at hele spillet er lastet (Content.byt settes sist i filen), ikke i restore()
-  overgang(){ const s=this.s, b=Content.byt[s.age]; s.byt=0; if(!b) return; this._fxs=null; const ny=this.rates(true), T=[this.AMPMS,this.LVMS,this.grunnmur]; this.AMPMS=this.LVMS=[]; this.grunnmur=()=>1;
-    try{ const gl=this.rates(true), f=Math.min(this.val(ny)/(this.val(gl)||1),...Content.ages[s.age].goals.filter(g=>!s.done.includes(g.id)).flatMap(g=>Object.keys(g.cost)).filter(k=>gl[k]>0).map(k=>ny[k]/gl[k]))/b; if(f<1) s.byt=[s.age,f]; } finally{ [this.AMPMS,this.LVMS,this.grunnmur]=T; } },
-  bytF(g){ if(this.s.byt===1&&Content.byt) this.overgang(); const t=this.s.byt; return t&&t[0]===g.age?t[1]:1; },
-  restore(raw){ try{ let d=raw&&JSON.parse(raw); if(d&&d.husk&&d.s) d=d.s; if(!d||!d.res) throw 0; const f=this.fresh(); this.s=Object.assign(f,d); if(d.dv===undefined) this.s.dv=1; if(!d.lvv){ for(const k in this.s.b) this.s.b[k].lv=(this.s.b[k].lv||0)*5; this.s.lvv=2; } /* v0.29: ett nivå ble fem små */ this.s.res=Object.assign(f.res,d.res); this.migrate(); if(!d.lvv) this.s.byt=1; return true; }
+  overgang(){ const s=this.s, {v,f}=s.byt, b=(Content.byt[s.age]||[])[v]; s.byt=0; if(!b) return; this._fxs=null; const ny=this.rates(true), T=[this.MILESTONES,this.AMPMS,this.LVMS,this.grunnmur];
+    this.MILESTONES=[[10,2],[25,2],[50,3],[100,4],[250,5]]; this.AMPMS=v?[[10,1.25],[25,1.25],[50,1.5],[100,1.5],[250,2]]:[]; this.LVMS=v?[[10,1.25],[25,1.5],[50,2],[100,3]]:[]; if(!v) this.grunnmur=()=>1; // v: 0 er før v0.29, 1 er v0.29 og v0.30
+    try{ const gl=this.rates(true), q=(f&&f[0]===s.age?f[1]:1)/b*Math.min(this.val(ny)/(this.val(gl)||1),...Content.ages[s.age].goals.filter(g=>!s.done.includes(g.id)).flatMap(g=>Object.keys(g.cost)).filter(k=>gl[k]>0).map(k=>ny[k]/gl[k])); if(q<1) s.byt=[s.age,q]; } finally{ [this.MILESTONES,this.AMPMS,this.LVMS,this.grunnmur]=T; } },
+  bytF(g){ if(this.s.byt&&!Array.isArray(this.s.byt)&&Content.byt) this.overgang(); const t=this.s.byt; return t&&t[0]===g.age?t[1]:1; },
+  restore(raw){ try{ let d=raw&&JSON.parse(raw); if(d&&d.husk&&d.s) d=d.s; if(!d||!d.res) throw 0; const f=this.fresh(); this.s=Object.assign(f,d); if(d.dv===undefined) this.s.dv=1; if(!d.lvv){ for(const k in this.s.b) this.s.b[k].lv=(this.s.b[k].lv||0)*5; } /* v0.29: ett nivå ble fem små */ this.s.res=Object.assign(f.res,d.res); this.migrate(); if(!(d.lvv>=3)){ this.s.byt={v:d.lvv&&d.byt!==1?1:0,f:Array.isArray(d.byt)?d.byt:0}; this.s.lvv=3; } return true; }
     catch(e){ this.s=this.fresh(); return false; } },
   offline(){ const sec=Math.min((Date.now()-this.s.t)/1000,this.OFFLINE.capSec+this.fx.offCap*3600); if(sec<30) return null; this.s.varme=0; if(this.s.sti) this.s.sti=Math.max(0,this.s.sti-sec/1200);
     const r=this.s.rt||this.rates(), gain={}; for(const k in r){ gain[k]=(r[k]||0)*sec*Math.min(1,this.OFFLINE.rate+this.fx.offRate); this.s.res[k]=Math.max(0,(this.s.res[k]||0)+gain[k]); } return {sec,gain}; },
@@ -1207,7 +1208,7 @@ function update(){
   const RS=relRes(); let hid=0; for(const k in els.res){ const d=els.res[k], sh=V['r_'+k]&&(s.resAll||s.age==='stone'||RS.has(k)); if(V['r_'+k]&&!sh) hid++; d.style.display=sh?'':'none'; d.querySelector('b').textContent=fmt(roll(k,s.res[k])); d.lastElementChild.textContent=(r[k]<0?'−'+fmt(-r[k]):'+'+fmt(r[k]))+'/s'; } $('#resall').textContent=s.age==='stone'?'':s.resAll?'Vis bare ressurser for '+Content.ages[s.age].name:hid?'Vis alle ressurser ('+hid+' skjult)':'';
   for(const id in els.b){ const b=Content.buildings[id], o=Engine.own(id), d=els.b[id]; if(!V['b_'+id]&&(o.n>0||half(Engine.bulkCost(b,o.n,1)))) V['b_'+id]=1; d.style.display=V['b_'+id]?'':'none'; if(!V['b_'+id]) continue; if(window.__skipCard&&__skipCard(id)) continue;
     let k=qty==='max'?Math.max(1,Engine.maxAfford(b)):qty; const c=Engine.bulkCost(b,o.n,k), kl=lvK(b), uc=Engine.upgCost(b,kl), nm=Engine.nextMilestone(o.n);
-    d.querySelector('.n').textContent='×'+o.n+' · nivå '+o.lv; { const h=Engine.LVMS.filter(([a])=>o.lv>=a).length; d.dataset.tier=h; d.querySelector('.lvs').textContent='★'.repeat(h); }
+    d.querySelector('.n').textContent='×'+o.n+' · nivå '+o.lv; { const h=Engine.LVMS.filter(([a])=>o.lv>=a).length; d.dataset.tier=Math.min(4,h); d.querySelector('.lvs').textContent='★'.repeat(h); }
     if(b.role){ const T=Content.roles[id], k1=qty==='max'?k:qty; d.querySelector('.n').textContent='×'+o.n; d.querySelector('.eff').textContent=T[1](Content.roleV(id,o.n)); d.querySelector('.up').style.display=d.querySelector('.bar').style.display=d.querySelector('.hop').style.display='none'; d.querySelector('.buy').innerHTML='Kjøp '+k1+'<small>til '+pcT(Content.roleV(id,o.n+k1))+(id==='smokery'||id==='upkeep'?'':' %')+'</small>'; d.querySelector('.buy').disabled=!Engine.canPay(c); d.querySelector('.info').innerHTML='Pris: '+costHtml(c); continue; }
     const prod=b.prod?Object.keys(b.prod).map(x=>'+'+fmt(b.prod[x]*Engine.buildingMult(b)*Engine.globalMult())+' '+Content.resources[x].name.toLowerCase()+'/s hver').join(', '):'+'+fmt(Engine.ampEff(b,o.n,o.lv)*100)+' % til produsentene i tidsalderen';
     let pr=prod; if(b.use){ const gm=Engine.globalMult(), bm=(Engine.outMult?Engine.outMult(b):Engine.buildingMult(b))*(Engine.stgMult?Engine.stgMult(b.age):1), m=bm*gm, lc=x=>Content.resources[x].name.toLowerCase(), ef=EF[b.id], u0=Object.keys(b.use)[0], p0=Object.keys(b.prod)[0]; pr='Tar '+Object.keys(b.use).map(x=>fmt(b.use[x]*gm)+' '+lc(x)).join(', ')+' → gir '+Object.keys(b.prod).map(x=>fmt(b.prod[x]*m*Engine.resMult(x))+' '+lc(x)).join('')+'/s hver · 1 '+lc(u0)+' → '+fmt(b.prod[p0]*bm/b.use[u0])+' '+lc(p0)+(o.n&&ef&&ef.e<0.99?' · <b class="no">Mangler '+lc(ef.lack)+(ef.e>0.01?' ('+Math.round(ef.e*100)+' % fart)':'')+'</b>':''); } d.querySelector('.eff').innerHTML=pr;
@@ -1452,6 +1453,7 @@ Engine.on('stage',d=>{ const g=Content.goals[d.id]; if(g&&!g.m2&&d.k===2) tell('
 
 /* ===== Versjonsliste ===== */
 Content.versions=[
+ {v:'0.31',n:'Tettere hopp',l:['Bygg får hopp også ved 75, 150 og 200, og nivåer ved 35 og 75. Ingen av hoppene du har, er blitt mindre.','Monumentene koster mer, så spillet varer like lenge. Runden du er i, får tilpassede priser til tidsalderen er ferdig.']},
  {v:'0.30',n:'Klikk som betyr noe',l:['Klikk gir nå fart på all produksjon. Trykker du jevnt, går alt rundt en fjerdedel fortere, og farten faller sakte når du slutter.','Oppgraderinger for klikk øker hvor høyt farten kan komme. I Jungel er det stiene som gjelder, som før.']},
  {v:'0.29',n:'Kjøp som merkes',l:['Nivåene er delt i fem små, så du kan kjøpe dem ofte. Nivåene du hadde, er ganget med fem. Nivå 10, 25, 50 og 100 gir et hopp i produksjonen.','Bygg som gir prosent til andre, som Felleshus og Bymur, får nå også hopp ved 10, 25, 50, 100 og 250. Før sto det på kortet uten å skje.','Hvert hopp i en gammel tidsalder gir +1 % på all produksjon.','Knappene viser hva du får, både for bygg og nivå.']},
  {v:'0.28',n:'Bunnlinjen står fast',l:['Linjen med fanene kunne løsne og flytte seg over siden på iPhone. Nå ligger den fast, og bare innholdet over ruller.']},
@@ -2591,7 +2593,7 @@ update();
 const C=Content, E=Engine, S=()=>Engine.s, $=q=>document.querySelector(q);
 SUF.push('Sp','Oc','No','Dc','Ud','Dd','Td','Qad','Qid');
 // --- tempo: [monument og gjennombrudd, bygg og nivå]. Funnet med tools/tune.js, mål: ca. dobbel tid per tidsalder ---
-const TEMPO=C.tempo={stone:[0.2,1.3],bronze:[1.34,3],antique:[84.4,0.25],medieval:[6.93,4.8],renaissance:[4.28,15.8],industry:[14.8,1.85],modern:[8.34,24],space:[27.7,4.8],still:[17.1,4]};
+const TEMPO=C.tempo={stone:[0.224,1.3],bronze:[3.27,3],antique:[152,0.25],medieval:[19.8,4.8],renaissance:[10.9,15.8],industry:[33.3,1.85],modern:[35.9,24],space:[116,1.2],still:[51.3,4]};
 const W=[.03,.07,.15,.28,.47]; // hvor stor del av monumentprisen hvert trinn koster
 const mul=(o,f)=>{ for(const k in o) o[k]*=f; };
 for(const a in TEMPO){ const [g,b]=TEMPO[a]; C.ages[a].goals.forEach(x=>{ mul(x.cost,g); if(x.stages) x.stages.forEach((st,i)=>st.w=W[i]); }); C.ages[a].buildings.forEach(x=>{ mul(x.cost,b); mul(x.upg,b); }); }
@@ -2815,8 +2817,8 @@ try{ build(); applyPalette(); renderLog(); renderNodes(); update(); }catch(e){ s
 
 { const __u=update; update=function(){ try{ __u(); }catch(e){ showErr(e); } }; }
 window.Game={Engine,Content}; // for konsollfeilsøking og senere moduler
-// hvor mye dyrere monumentene ble i v0.29, se Engine.overgang. Må stå sist
-Content.byt={stone:1.54,bronze:0.704,antique:20.1,medieval:53.3,renaissance:22.5,industry:67.2,modern:29.8,space:25.2,still:19};
+// hvor mye dyrere monumentene er enn [før v0.29, i v0.29 og v0.30], se Engine.overgang. Må stå sist
+Content.byt={stone:[1.72,1.12],bronze:[1.72,2.44],antique:[36.2,1.8],medieval:[152,2.86],renaissance:[57.4,2.55],industry:[151,2.25],modern:[128,4.3],space:[106,4.2],still:[57,3]};
 </script>
 </body>
 </html>

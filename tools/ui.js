@@ -34,6 +34,6 @@ await Promise.all([(async()=>{ // ny spiller, ekte klikk
  await p.click('[data-tab2=bygg]');await p.waitForTimeout(100);const y=await p.evaluate(()=>{const g=document.querySelector('#page');g.scrollTop=g.scrollHeight;return g.scrollTop});await p.waitForTimeout(100);
  ok(y>300&&await p.evaluate(()=>{const L=[...document.querySelectorAll('#blds .card')].filter(e=>e.offsetParent).pop().getBoundingClientRect();return L.bottom<=document.querySelector('#dock').getBoundingClientRect().top+1}),'siste kort kan rulles fram over linjen');
  ok(await p.evaluate(()=>{const r=document.querySelector('#res').getBoundingClientRect();return r.top>-1&&r.top<2}),'ressursfeltet følger med øverst');
- await p.click('[data-tab2=mon]');await p.click('[data-tab2=bygg]');await p.waitForTimeout(100);ok(Math.abs(await p.evaluate(()=>document.querySelector('#page').scrollTop)-y)<3,'fanen husker hvor du var');
+ await p.evaluate(()=>document.querySelector('#page').scrollTop=700);await p.click('[data-tab2=mon]');await p.click('[data-tab2=bygg]');await p.waitForTimeout(100);ok(Math.abs(await p.evaluate(()=>document.querySelector('#page').scrollTop)-700)<3,'fanen husker hvor du var');
  await p.click('[data-tab2=bygg]');await p.waitForTimeout(1200);ok(await p.evaluate(()=>document.querySelector('#page').scrollTop)===0,'trykk på aktiv fane går til toppen');ok(!p.errs.length,'ingen feil '+p.errs);
 })()]);await b.close();console.log(bad?bad+' feil':'Alt grønt');process.exit(bad?1:0)})().catch(e=>{console.error('STOPP',e.message.slice(0,400));process.exit(1)})
