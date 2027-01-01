@@ -1,0 +1,29 @@
+# Status – hvor vi er nå
+
+Oppdatert 1. januar 2027. Rett denne filen før økten slutter og ved hver publisering. Skriv over det gamle; historien ligger i `git log` og [design.md](design.md).
+
+**Ute nå:** v0.33, én tidsalder om gangen og puss av utseendet.
+**Under arbeid:** ingenting.
+
+## Venter på eieren
+- Går det for fort når man bare er innom av og til? Eieren prøver noen dager. Hvis ja, må alle prisene opp, og da blir det også lengre for den som spiller aktivt.
+- Føles v0.33 rolig på iPhone, uten hakking?
+- Er prikkene på tidsaldrene til hjelp, eller lyser de for ofte?
+
+## Neste steg
+Foreslått, ikke bestemt: oppdrag og prestasjoner for de nye terrengene og Stillhetens tid. Lag plan først.
+
+Senere: evner som endrer måten å spille på, angre kjøp i Arv-treet, sterkere bygg med egen rolle, «mens du var borte» i nytt utseende.
+
+## Kjente svakheter
+- Ingenting er prøvd på en ekte iPhone. Testene bruker Chromium.
+- Besøk hver time: fem tidsaldre tar 64 timer i simuleringen (målt i v0.31), mot 101 i v0.28. Målet var omtrent som v0.28.
+- Siste del av Romalder har bare to til fire hopp innen en halv time.
+- På 320 px bredde kuttes lange ressursnavn.
+
+## Slik vil eieren ha det
+- Svar på norsk, kort og uten fagord. Vis bilder når utseendet endres.
+- Minste endring som holder. Si til slutt hva som er hoppet over og ikke sjekket.
+- Rolig tone. Fortellingen og klovnene beholdes.
+- Spør når det er et valg som er eierens. Publiser aldri uten ja.
+- Spillet skal være langt, og Arv-treet kan gjerne være nesten uoppnåelig.

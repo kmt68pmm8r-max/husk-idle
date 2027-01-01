@@ -2,6 +2,8 @@
 
 Et rolig idle-spill på norsk, laget for iPhone. Hele spillet er `index.html`, og det som ligger på `main`, er live.
 
+**Les [docs/status.md](docs/status.md) først.** Der står hvor vi er, hva som venter på svar, og neste steg.
+
 ## Hvor ting ligger
 
 | Sted | Hva |
@@ -22,9 +24,10 @@ Et rolig idle-spill på norsk, laget for iPhone. Hele spillet er `index.html`, o
 | endre priser, nivåer eller fart | kartet og `tools/CONTEXT.md` | tempoet er målt før og etter |
 | lage nytt innhold | `docs/design.md` og kartet | testene er grønne |
 | publisere | `README.md` | eieren har sagt ja, og utleggingen er bekreftet |
-| vite status | øverst i `Content.versions` og `git log` | |
+| fortsette der forrige økt slapp | `docs/status.md` | statusfilen er oppdatert |
 
 ## Faste regler
+- Oppdater `docs/status.md` før økten slutter og ved hver publisering.
 - Gamle lagringer skal alltid virke.
 - Push til `main` bare når eieren har sagt ja.
 - Repoet er åpent for alle. Legg aldri inn navn, e-post eller lagringen til eieren.
