@@ -901,7 +901,7 @@ const Engine = {
   evList(){ const s=this.s; return Object.values(Content.events).filter(e=>e.terr===s.terrain||e.age===s.age).map(e=>e.id); },
   val(r){ let s=0; for(const k in r) s+=r[k]*(this.W[k]||1); return s; },
   autoPick(kind){ const s=this.s, f=this.fx, V=s.vis, ao=Content.ages[s.age].order, base=this.val(this.rates()), glob=this.globalMult(), AV={}; let best=null, bs=-1;
-    for(const id in Content.buildings){ const b=Content.buildings[id]; if(Content.ages[b.age].order>ao||!V['b_'+id]||b.role||(b.terr&&b.terr!==s.terrain)||(this.isLocked&&this.isLocked(b))) continue; const o=this.own(id);
+    for(const id in Content.buildings){ const b=Content.buildings[id]; if(Content.ages[b.age].order>ao||!V['b_'+id]||b.role||(b.terr&&b.terr!==s.terrain)||(this.isLocked&&this.isLocked(b))||(this.spart&&this.spart(b))) continue; const o=this.own(id);
       // vurderer ett kjøp, og hele veien til neste hopp når du har råd til den
       const up=kind!=='buy', at=up?o.lv:o.n, nx=(up?this.LVMS:this.MILESTONES).find(([a])=>at<a); if(up&&!o.n) continue;
       const eff=(n,lv)=>n?(b.prod?this.val(b.prod)*n*this.buildingMult(b,n)*this.levelMult(lv)/this.levelMult(o.lv)*glob*(b.use&&this.outMult?this.outMult(b)/Math.max(1e-9,this.buildingMult(b)):1):AV[b.age]*this.ampEff(b,n,lv)*0.9):0;
@@ -1463,6 +1463,7 @@ Engine.on('stage',d=>{ const g=Content.goals[d.id]; if(g&&!g.m2&&d.k===2) tell('
 
 /* ===== Versjonsliste ===== */
 Content.versions=[
+ {v:'0.35',n:'Oppdrag som går an',l:['Oppdragene er tilpasset farten i spillet. Noen var blitt umulige, andre altfor lette. Uferdige oppdrag er trukket på nytt, og de du har klart, beholder du.','Rekordene som oppdragene måler mot, begynner på nytt.','Hjelperen lar være å kjøpe et bygg når et oppdrag går ut på å klare seg uten.']},
  {v:'0.34',n:'Mer plass til byggene',l:['Når du ruller ned, blir ressursene til én smal linje med det tidsalderen bruker. Rull opp for å se alle.','Byggene som foredler, viser nå først hva de lager, og hva som eventuelt mangler.','En ødelagt lagring kan ikke lenger låse spillet, og du får beskjed hvis det ikke får lagret.']},
  {v:'0.33',n:'Én tidsalder om gangen',l:['Tidsaldrene har fått en rad med ikoner. Trykk på en for å se bare byggene derfra. En prikk betyr at du har råd til et hopp der.','Teksten er lettere å lese mot himmelen, og «Mer» er delt i grupper.']},
  {v:'0.32.1',n:'Ressursene ligger i ro',l:['Rutene med ressurser spretter ikke lenger når en vare vokser fort. De blinker bare når du får mye på én gang.']},
@@ -1983,14 +1984,15 @@ const rt=()=>S().runT||0;
 const both=a=>C.ages[a].goals.filter(g=>g.type==='monument').every(g=>done(g.id));
 const wsU=()=>Object.values(C.buildings).filter(b=>b.ws&&AO(b.age)<=AO(S().age));
 const maxRes=()=>Math.max(0,...Object.entries(S().res).filter(([k])=>C.resources[k]).map(([,v])=>v));
-const without=(id,a)=>({c:()=>done(tech(a))&&!n(id),f:()=>n(id)>0&&!done(tech(a)),av:()=>AO(S().age)<=AO(a)&&!n(id)});
+const without=(id,a)=>({u:id,c:()=>done(tech(a))&&!n(id),f:()=>n(id)>0&&!done(tech(a)),av:()=>AO(S().age)<=AO(a)&&!n(id)});
 const timeQ=(a,f,txt)=>({t:txt,c:()=>at(a)!=null&&at(a)<=best(a)*f,f:()=>at(a)==null&&rt()>best(a)*f,av:()=>best(a)>0&&!reached(a)});
-// d: 1 lett, 2 middels, 3 vanskelig
+const hjelp=k=>!!(k==='up'?E.fx.autoUp:E.fx.autoBuy)&&(S().auto||{})[k]!==false; // gjør Hjelperen dette av seg selv?
+// d: 1 lett, 2 middels, 3 vanskelig. tools/oppdrag.js viser at alle kan nås.
 const Q={
- e1:{d:1,t:'Ha 250 av ett bygg',c:()=>maxN()>=250},
+ e1:{d:1,t:'Ha 150 av ett bygg',c:()=>maxN()>=150},
  e2:{d:1,t:'Ha 25 av ett verksted',c:()=>maxN(b=>b.ws)>=25},
  e3:{d:1,t:'Bygg et monumenttrinn mens en naturhendelse pågår',c:()=>(S().qMonEvN||0)>=1},
- e4:Object.assign({d:1,t:'Nå Bronsealder uten å bygge Fiskeplass'},{c:()=>reached('bronze')&&!n('fish'),f:()=>n('fish')>0,av:()=>S().age==='stone'&&!n('fish')}),
+ e4:Object.assign({d:1,t:'Nå Bronsealder uten å bygge Byttepost'},{u:'trade',c:()=>reached('bronze')&&!n('trade'),f:()=>n('trade')>0&&!reached('bronze'),av:()=>S().age==='stone'&&!n('trade')}),
  e5:{d:1,t:'Ha 3 bygg på nivå 15 eller mer',c:()=>lvC(15)>=3},
  e6:{d:1,t:'Fullfør Steinalder med høyst 30 klikk',c:()=>done('tech_fire')&&(S().qClk||0)<=30,f:()=>!done('tech_fire')&&S().clicks>30,av:()=>S().age==='stone'&&S().clicks<=30},
  e7:{d:1,t:'Opplev fem naturhendelser i én runde',c:()=>(S().qEv||0)>=5},
@@ -2008,42 +2010,42 @@ const Q={
  e19:{d:1,t:'Ha 25 av terrengets første bygg',c:()=>n('x_'+S().terrain+'0')>=25},
  e20:{d:1,t:'Nå Middelalder',c:()=>reached('medieval'),av:()=>!reached('medieval')},
  m1:{d:2,t:'Slå din rekord for å nå en tidsalder med 10 %',c:()=>AGES.slice(1).some(a=>at(a)!=null&&best(a)>0&&at(a)<=best(a)*0.9),av:()=>AGES.slice(1).some(a=>best(a)>0&&!reached(a))},
- m2:{d:2,t:'Ha 10 bygg på nivå 25 eller mer',c:()=>lvC(25)>=10},
+ m2:{d:2,t:'Ha 10 bygg på nivå 50 eller mer',c:()=>lvC(50)>=10},
  m3:Object.assign({d:2,t:'Fullfør Middelalder uten Vindmølle'},without('windmill','medieval')),
  m4:{d:2,t:'Fullfør begge monumentene i to tidsaldre',c:()=>AGES.filter(a=>C.ages[a].goals.filter(g=>g.type==='monument').length>1&&both(a)).length>=2,av:()=>AO(S().age)<=AO('industry')},
- m5:{d:2,t:'Ha 500 av ett bygg',c:()=>maxN()>=500},
+ m5:{d:2,t:'Ha 250 av ett bygg',c:()=>maxN()>=250},
  m6:Object.assign({d:2,t:'Fullfør Antikken uten Akvedukt'},without('aqueduct','antique')),
  m7:{d:2,t:'Ingen klikk fra Antikken til Renessansen',c:()=>reached('renaissance')&&S().clkAt&&S().clkAt.antique!=null&&S().clicks<=S().clkAt.antique,f:()=>reached('antique')&&S().clkAt&&S().clkAt.antique!=null&&S().clicks>S().clkAt.antique,av:()=>!reached('antique')},
- m8:{d:2,t:'Ha 50 av ett verksted',c:()=>maxN(b=>b.ws)>=50},
+ m8:{d:2,t:'Ha 150 av ett verksted',c:()=>maxN(b=>b.ws)>=150},
  m9:{d:2,t:'Fullfør Renessansen',c:()=>done('tech_renaissance'),av:()=>!done('tech_renaissance')},
- m10:{d:2,t:'Bygg tre monumenttrinn mens naturhendelser pågår',c:()=>(S().qMonEvN||0)>=3},
- m11:{d:2,t:'Fullfør en tidsalder uten å oppgradere byggene i den',c:()=>(S().qNoLv||0)>=1},
+ m10:{d:2,t:'Bygg fem monumenttrinn mens naturhendelser pågår',c:()=>(S().qMonEvN||0)>=5},
+ m11:{d:2,t:'Fullfør en tidsalder etter Steinalder uten å oppgradere byggene i den',c:()=>(S().qNoLv||0)>=1,av:()=>!hjelp('up')&&AO(S().age)<=AO('antique')},
  m12:{d:2,t:'Ha 5 000 bygg totalt',c:()=>tot()>=5000},
  m13:timeQ('industry',1.25,'Nå Industri innen din beste tid + 25 %'),
- m14:Object.assign({d:2,t:'Fullfør Middelalder uten Kloster'},without('abbey','medieval')),
- m15:{d:2,t:'Ha 25 bygg på nivå 15 eller mer',c:()=>lvC(15)>=25},
- m16:{d:2,t:'Ha 100 av ett foredlingsbygg',c:()=>maxN(b=>b.proc)>=100},
- m17:{d:2,t:'Ha 1 milliard av en ressurs samtidig',c:()=>maxRes()>=1e9},
+ m14:Object.assign({d:2,t:'Fullfør Middelalder uten Gildehall'},without('guild','medieval')),
+ m15:{d:2,t:'Ha 25 bygg på nivå 25 eller mer',c:()=>lvC(25)>=25},
+ m16:{d:2,t:'Ha 150 av ett foredlingsbygg',c:()=>maxN(b=>b.proc)>=150},
+ m17:{d:2,t:'Ha 100T av en ressurs samtidig',c:()=>maxRes()>=1e14},
  m18:Object.assign({d:2,t:'Fullfør Renessansen uten Trykkeri'},without('press','renaissance')),
- m19:{d:2,t:'Fullfør to tidsaldre uten å bygge forsterkeren deres',c:()=>(S().qNoAmp||0)>=2,av:()=>AO(S().age)<=AO('medieval')},
+ m19:{d:2,t:'Fullfør to tidsaldre uten å bygge forsterkeren deres',c:()=>(S().qNoAmp||0)>=2,av:()=>!hjelp('buy')&&AO(S().age)<=AO('medieval')},
  m20:{d:2,t:'Bygg minst ett av hvert bygg i en tidsalder etter Steinalder',c:()=>AGES.slice(1).some(a=>reached(a)&&C.ages[a].buildings.filter(b=>!b.terr).every(b=>n(b.id)>0))},
  h1:{d:3,t:'Fullfør Romalderen',c:()=>done('tech_space'),av:()=>!done('tech_space')},
  h2:{d:3,t:'Slå din rekord for en hel runde',c:()=>done('tech_space')&&rt()<=(S().best||{}).run,f:()=>!done('tech_space')&&rt()>(S().best||{}).run,av:()=>(S().best||{}).run>0&&!done('tech_space')},
  h3:{d:3,t:'Ingen klikk fra Bronsealder til Industri',c:()=>reached('industry')&&S().clkAt&&S().clkAt.bronze!=null&&S().clicks<=S().clkAt.bronze,f:()=>reached('bronze')&&S().clkAt&&S().clkAt.bronze!=null&&S().clicks>S().clkAt.bronze,av:()=>!reached('bronze')},
- h4:{d:3,t:'Fullfør tre tidsaldre uten å bygge forsterkeren deres',c:()=>(S().qNoAmp||0)>=3,av:()=>AO(S().age)<=AO('bronze')},
+ h4:{d:3,t:'Fullfør tre tidsaldre uten å bygge forsterkeren deres',c:()=>(S().qNoAmp||0)>=3,av:()=>!hjelp('buy')&&AO(S().age)<=AO('bronze')},
  h5:{d:3,t:'Fullfør begge monumentene i alle tidsaldre til og med Industri',c:()=>['medieval','renaissance','industry'].every(both)&&['stone','bronze','antique'].every(both),av:()=>AO(S().age)<=AO('medieval')},
- h6:{d:3,t:'Ha 25 bygg på nivå 25 eller mer',c:()=>lvC(25)>=25},
+ h6:{d:3,t:'Ha 35 bygg på nivå 50 eller mer',c:()=>lvC(50)>=35},
  h7:timeQ('modern',1,'Nå Moderne tid innen din beste tid'),
  h8:Object.assign({d:3,t:'Fullfør Industri uten Dampmaskin'},without('steam','industry')),
- h9:{d:3,t:'Ha 1 000 av ett bygg',c:()=>maxN()>=1000},
+ h9:{d:3,t:'Ha 280 av ett bygg',c:()=>maxN()>=280},
  h10:Object.assign({d:3,t:'Fullfør Moderne tid uten Kraftverk'},without('powerplant','modern')),
  h11:{d:3,t:'Ha 100 av hvert verksted du har låst opp (minst fire)',c:()=>{ const W=wsU(); return W.length>=4&&W.every(b=>n(b.id)>=100); }},
- h12:{d:3,t:'Nå Industri med færre enn 1 500 bygg totalt',c:()=>reached('industry')&&!S().qOver,f:()=>!!S().qOver,av:()=>!reached('industry')&&tot()<1500},
- h13:{d:3,t:'Bygg fem monumenttrinn mens naturhendelser pågår',c:()=>(S().qMonEvN||0)>=5},
+ h12:{d:3,t:'Nå Industri med færre enn 7 000 bygg totalt',c:()=>reached('industry')&&!S().qOver,f:()=>!!S().qOver,av:()=>!reached('industry')&&tot()<7000},
+ h13:{d:3,t:'Bygg ti monumenttrinn mens naturhendelser pågår',c:()=>(S().qMonEvN||0)>=10},
  h14:timeQ('renaissance',0.7,'Nå Renessansen minst 30 % raskere enn din beste tid'),
- h15:{d:3,t:'Ha 25 000 bygg totalt',c:()=>tot()>=25000},
+ h15:{d:3,t:'Ha 14 000 bygg totalt',c:()=>tot()>=14000},
  h16:Object.assign({d:3,t:'Fullfør Renessansen uten Bank'},without('bank','renaissance')),
- h17:{d:3,t:'Fullfør to tidsaldre uten å oppgradere byggene i dem',c:()=>(S().qNoLv||0)>=2},
+ h17:{d:3,t:'Fullfør to tidsaldre etter Steinalder uten å oppgradere byggene i dem',c:()=>(S().qNoLv||0)>=2,av:()=>!hjelp('up')&&AO(S().age)<=AO('antique')},
  h18:{d:3,t:'Nå Romalderen uten Hjelperen',c:()=>reached('space')&&!S().qAuto,f:()=>!!S().qAuto,av:()=>!!E.fx.autoBuy&&!reached('space')},
  h19:{d:3,t:'Fullfør runden med en utfordring',c:()=>!!S().chal&&done('tech_space'),av:()=>!!S().chal&&!done('tech_space')},
  h20:{d:3,t:'Fullfør alle monumentene i runden',c:()=>Object.values(C.goals).filter(g=>g.type==='monument').every(g=>done(g.id)),av:()=>AO(S().age)<=AO('renaissance')}};
@@ -2051,15 +2053,20 @@ const PCT={1:8,2:20,3:40}, DN={1:'Lett',2:'Middels',3:'Vanskelig'};
 for(const k in Q) Q[k].d=Q[k].d||{e:1,m:2,h:3}[k[0]]; // timeQ setter ikke vanskelighet
 C.quests=Q;
 // --- sporing ---
-E.on('buy',d=>{ const s=S(), t=rt(); const L=(s.qBuy=s.qBuy||[]); L.push([t,d.k||1]); while(L.length&&t-L[0][0]>60) L.shift(); if(L.reduce((a,x)=>a+x[1],0)>=100) s.qRush=1; if(!reached('industry')&&tot()>=1500) s.qOver=1; });
+E.on('buy',d=>{ const s=S(), t=rt(); const L=(s.qBuy=s.qBuy||[]); L.push([t,d.k||1]); while(L.length&&t-L[0][0]>60) L.shift(); if(L.reduce((a,x)=>a+x[1],0)>=100) s.qRush=1; if(!reached('industry')&&tot()>=7000) s.qOver=1; });
 E.on('goal',d=>{ const s=S(), g=C.goals[d.id]; if(!g) return; if(s.ev) s.qMonEvN=(s.qMonEvN||0)+(g.stages?1:0);
   if(g.unlocks&&C.ages[g.unlocks]){ (s.clkAt=s.clkAt||{})[g.unlocks]=s.clicks; }
   if(g.type==='tech'){ const a=g.age; if(AO(a)>=2){ if(C.ages[a].buildings.filter(b=>!b.terr).every(b=>!((s.b[b.id]||{}).lv))) s.qNoLv=(s.qNoLv||0)+1; } const am=ampOf(a); if(am&&!n(am.id)) s.qNoAmp=(s.qNoAmp||0)+1; } });
 E.on('stage',()=>{ const s=S(); if(s.ev) s.qMonEvN=(s.qMonEvN||0)+1; });
 setInterval(()=>{ const s=S(); if(s&&E.fx.autoBuy&&(s.auto||{}).buy!==false) s.qAuto=1; },2000);
 // --- trekning og visning ---
-window.newQuests=function(){ const s=S(); if(!s.resets){ s.quests=[]; return; } const K=Object.keys(Q).filter(k=>{ try{ return !Q[k].av||Q[k].av(); }catch(e){ return false; } });
-  for(let i=K.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [K[i],K[j]]=[K[j],K[i]]; } s.quests=K.slice(0,3).map(id=>({id,ok:0,fail:0})); s.qv=12; };
+// QV økes når farten eller oppdragene endres: rekordene fra før gjelder ikke lenger, og uferdige oppdrag trekkes på nytt
+const QV=13;
+const trekk=hold=>{ const s=S(), L=hold.map(q=>q.id), K=Object.keys(Q).filter(k=>{ try{ return !L.includes(k)&&(!Q[k].av||Q[k].av())&&!Q[k].c()&&!(Q[k].f&&Q[k].f()); }catch(e){ return false; } });
+  for(let i=K.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [K[i],K[j]]=[K[j],K[i]]; } s.quests=hold.concat(K.slice(0,3-hold.length).map(id=>({id,ok:0,fail:0}))); s.qv=QV; };
+window.newQuests=function(){ const s=S(); if(!s.resets){ s.quests=[]; s.qv=QV; return; } trekk([]); };
+// Hjelperen lar være å kjøpe det et oppdrag forbyr
+E.spart=b=>(S().quests||[]).some(q=>!q.ok&&!q.fail&&Q[q.id]&&Q[q.id].u===b.id);
 window.questPct=function(){ const s=S(); return (s.quests||[]).filter(q=>q.ok&&Q[q.id]).reduce((a,q)=>a+PCT[Q[q.id].d],0); };
 let sig='';
 window.renderQuests=function(force){ const el=document.querySelector('#quests'), s=S(); if(!el) return; const L=(s.quests||[]).filter(q=>Q[q.id]);
@@ -2067,7 +2074,7 @@ window.renderQuests=function(force){ const el=document.querySelector('#quests'),
   if(!L.length){ el.innerHTML=''; return; } const p=questPct();
   el.innerHTML='<div class="qh">Oppdrag i runden · '+L.filter(q=>q.ok).length+' av 3'+(p?' · +'+p+' % Arv ved nullstilling':'')+'</div>'+L.map(q=>{ const D=Q[q.id];
     return '<div class="q d'+D.d+(q.ok?' ok':'')+(q.fail?' fail':'')+'"><span class="qd" title="'+DN[D.d]+'">'+'●'.repeat(D.d)+'○'.repeat(3-D.d)+' <small>'+DN[D.d]+'</small></span><span class="qt">'+D.t+'</span><em>'+(q.ok?'✓ +'+PCT[D.d]+' %':q.fail?'ikke mulig':'+'+PCT[D.d]+' %')+'</em></div>'; }).join(''); };
-window.questCheck=function(){ const s=S(); if(!s) return; if(!s.quests||s.qv!==12||(s.resets&&!s.quests.length)) newQuests(); let ch=false;
+window.questCheck=function(){ const s=S(); if(!s) return; if(!s.quests||(s.resets&&!s.quests.length)) newQuests(); else if(s.qv!==QV){ s.best={}; s.qv=QV; if(s.resets) trekk(s.quests.filter(q=>q.ok&&Q[q.id]).slice(0,3)); } let ch=false;
   s.quests.forEach(q=>{ const D=Q[q.id]; if(!D||q.ok||q.fail) return; try{ if(D.c()){ q.ok=1; ch=true; s.qDoneAll=(s.qDoneAll||0)+1; toast('Oppdrag fullført: '+D.t+'. +'+PCT[D.d]+' % Arv ved nullstilling.',6000); window.sfx&&sfx('ms'); } else if(D.f&&D.f()){ q.fail=1; ch=true; } }catch(e){} });
   renderQuests(ch); };
 // Arv fra oppdrag legges på ved nullstilling

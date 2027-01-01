@@ -9,15 +9,16 @@
 ## Slik
 1. Rett en feil? Skriv testen først, og se at den er rød.
 2. Kjør testene som gjelder mens du jobber.
-3. Kjør alle ti før du publiserer. `<mappe>` er en mappe utenfor repoet der bildene havner.
+3. Kjør alle elleve før du publiserer. `<mappe>` er en mappe utenfor repoet der bildene havner.
 
 ```
 M=<mappe>; for t in ui app story late niva; do node tools/$t.js $M | tail -1 & done; wait
 for t in varde terreng stille arv ro; do node tools/$t.js $M | tail -1 & done; wait
+node tools/oppdrag.js | tail -1
 ```
 
 ## Sjekk
-Alle ti skriver «Alt grønt». Ser du `FEIL` eller `STOPP`, er den ikke grønn. Chromium er ikke en iPhone, så si fra når noe ikke er prøvd der.
+Alle elleve skriver «Alt grønt». Ser du `FEIL` eller `STOPP`, er den ikke grønn. Chromium er ikke en iPhone, så si fra når noe ikke er prøvd der.
 
 ## Tester
 - `node tools/app.js <mappe>` tester appen på hjemskjermen, sikkerhetskopier og oppdatering.
@@ -30,6 +31,7 @@ Alle ti skriver «Alt grønt». Ser du `FEIL` eller `STOPP`, er den ikke grønn.
 - `node tools/terreng.js <mappe>` tester at hvert terreng har alt innhold, og de fire nye rytmene.
 - `node tools/stille.js <mappe>` tester Stillhetens tid. Tester som laster siden på nytt, må bruke http: nettleseren mister av og til lageret for `file://`, også uten spillet.
 - `node tools/ro.js` tester at ingenting hopper, raden med tidsaldre og kontrasten mot himmelen. Kort utenfor skjermen fylles sent (`__skipCard`), så høyden må ligge i CSS, ikke i innholdet. Meldinger og hint legges i `#over`, over bunnlinjen.
+- `node tools/oppdrag.js [vis]` spiller runder og tester at alle oppdragene kan nås. `vis` skriver når hvert av dem blir klart.
 
 ## Målinger
 - `node tools/tempo.js index.html [0 | sek mellom besøk] [antall tidsaldre] [runder]` måler tempo.

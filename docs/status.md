@@ -3,7 +3,7 @@
 Oppdatert 1. januar 2027. Rett denne filen før økten slutter og ved hver publisering. Skriv over det gamle; historien ligger i `git log` og [design.md](design.md).
 
 **Ute nå:** v0.34, smal ressurslinje når man ruller, tryggere lagring og opprydding.
-**Under arbeid:** v0.35, oppdrag som passer farten i spillet. Eieren ba om det: noen ble umulige da farten ble balansert.
+**Under arbeid:** v0.35, oppdrag som passer farten. Bygget og testet på arbeidsgrenen, venter på ja fra eieren.
 
 ## Venter på eieren
 - Går det for fort når man bare er innom av og til? Eieren prøver noen dager. Hvis ja, må alle prisene opp, og da blir det også lengre for den som spiller aktivt.
@@ -12,7 +12,7 @@ Oppdatert 1. januar 2027. Rett denne filen før økten slutter og ved hver publi
 - Er prikkene på tidsaldrene til hjelp, eller lyser de for ofte?
 
 ## Neste steg
-Foreslått, ikke bestemt: oppdrag og prestasjoner for de nye terrengene og Stillhetens tid. Lag plan først.
+Foreslått, ikke bestemt: nye oppdrag og prestasjoner for de nye terrengene og Stillhetens tid. De 60 oppdragene som finnes, er målt og rettet i v0.35. Lag plan først.
 
 Senere: evner som endrer måten å spille på, angre kjøp i Arv-treet, sterkere bygg med egen rolle, «mens du var borte» i nytt utseende.
 
