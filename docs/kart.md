@@ -23,7 +23,7 @@ Delene `1. INNHOLD`, `2. MOTOR`, `3. UI` og `4. OPPSTART` er grunnspillet. Etter
 | `rates()`, `buildingMult()`, `ampMult()` | `sigOf` må se alt som endrer farten, ellers vises gamle tall. `_amp` gjelder bare mens `rates()` kjører | `niva`, `stille` |
 | byggkortet | høyden ligger i CSS, fordi kort utenfor skjermen fylles sent (`__skipCard`). `.dyr` har mer enn to varer i prisen, `.rolle` har ingen nivåer | `ro`, `niva`, `varde` |
 | hvilken tidsalder som vises | `velgAlder(a)` er eneste vei inn. Den setter `s.va` og fyller kortene. Skjulte kort oppdateres ikke. `hoppKlar` styrer prikkene | `ro`, `ui` |
-| ressurslinjen ved rulling | `#mini` og `--mh`. Rutene i `#res` ruller bort | `ro`, `ui` |
+| ressurslinjen ved rulling | `#mini`, `--mh` og panelet `#resp`. De leser tallene fra `els.res`. Rutene i `#res` ruller bort | `ro`, `ui` |
 | himmelen, tekstfarger | `renderBg` demper himmelen til teksten har kontrast 4,5 | `ro` |
 | meldinger, hint, bunnlinje | `#over` ligger oppå innholdet. `#dock` har fast høyde | `ro`, `ui` |
 | rulling | bare `#page` ruller, aldri `window`. Bruk aldri `scrollIntoView`, den skyver hele siden på iPhone | `ui`, `ro` |

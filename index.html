@@ -142,7 +142,7 @@ body{background:var(--bg)!important}
 .tgt.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 #target{display:flex;align-items:center;gap:8px;margin:4px 0 2px;padding:5px 10px;background:color-mix(in srgb,var(--acc) 12%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line));border-radius:10px;font-size:13px;cursor:pointer}
 #target .tg{color:var(--acc);font-weight:700}#target .tgn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#target .tge{color:var(--mute);white-space:nowrap;font-size:12px}#target .tx{border:none;background:none;padding:0 2px;color:var(--mute)}
-.r.tneed{box-shadow:inset 0 -3px 0 var(--acc)}#res .r{cursor:pointer}
+.r.tneed{box-shadow:inset 0 -3px 0 var(--acc)}:is(#res,#resp) .r{cursor:pointer}
 /* ressurskort */
 #rcard{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center}#rcard.on{display:flex}
 #rcard .rcb{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:78vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.25);animation:hk-kort .25s ease}
@@ -229,7 +229,7 @@ body{background:var(--bg)!important}
 :root{--agec:var(--acc)}
 #goUnder:disabled{background:none;border:none;color:var(--mute);font-size:13px;padding:4px 0;box-shadow:none}
 #res.res{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible!important}
-#res .r{flex:none!important;min-width:0}#res .r span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#res .r b{font-size:13px}
+:is(#res,#resp) .r{flex:none!important;min-width:0}:is(#res,#resp) .r span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}:is(#res,#resp) .r b{font-size:13px}
 /* siden selv ruller aldri, bare #page. Da kan ikke bunnlinjen løsne på iPhone */
 html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column}#page{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scroll-padding-top:env(safe-area-inset-top,0px)}#page main{padding-bottom:16px}
 #blds .card:not(.goal) .row button small{font-size:11px;line-height:13px}
@@ -292,14 +292,14 @@ body:has(#modal[style*="block"]) #tabbar{display:none}
 h2,.cat,#quests .qh,#mb h4,#rcard h4,.kapw small{text-transform:none;letter-spacing:0}
 h2{font-size:15px;margin:24px 0 8px}#mb h4,#rcard h4,#quests .qh,.cat{font-size:13px}.hk-epoch h2,.kapw h2{font-size:30px}
 .lk{width:12px;height:12px;vertical-align:-1px}
-#res .r{padding:2px 6px;line-height:1.25;border-radius:min(var(--rad,10px),10px)}#res .r span{font-size:11px}
+:is(#res,#resp) .r{padding:2px 6px;line-height:1.25;border-radius:min(var(--rad,10px),10px)}:is(#res,#resp) .r span{font-size:11px}
 .tab button:not(.tgt),#modal button,#dock .hk-hint button{min-height:44px}
 #blds .card:not(.goal){padding:12px;row-gap:4px}#blds .bi+b,.card.goal .gn{font-weight:600}
 #blds .card:not(.goal) .top>div{display:grid;width:100%;column-gap:4px;grid-template-columns:auto minmax(0,1fr) auto}
 #blds .card:not(.goal) .top .bi{grid-row:1/3;margin:0 4px 0 0}#blds .card:not(.goal) .tgt{width:32px}#blds .card:not(.goal) .top>div>b{max-width:none;align-self:end;white-space:normal;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere;line-height:1.2}#blds .card:not(.goal) .top>div>.n{grid-area:2/2;align-self:start;margin:0;font-size:12px}#blds .card:not(.goal) .top .tgw{grid-area:1/3/3/4;margin:0}
 .tgt,.tgt.on{width:44px;height:44px;margin:0;padding:0;border:0;background:none}.tgt.on{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--agec)}
 .card.goal .top{align-items:center!important}.card.goal .top .st{margin-left:auto}
-@media(max-width:360px){.hv{display:none}#res .r{padding:6px 4px}#res .r span{font-size:11px}#blds .card:not(.goal){grid-template-columns:minmax(0,1fr) 104px;padding:8px}#blds .card:not(.goal) .row,#blds .card:not(.goal) .row button{width:104px}#blds .card:not(.goal) .bi{width:32px}#blds .card:not(.goal) .top>div>b{font-size:13px}}
+@media(max-width:360px){.hv{display:none}:is(#res,#resp) .r{padding:6px 4px}:is(#res,#resp) .r span{font-size:11px}#blds .card:not(.goal){grid-template-columns:minmax(0,1fr) 104px;padding:8px}#blds .card:not(.goal) .row,#blds .card:not(.goal) .row button{width:104px}#blds .card:not(.goal) .bi{width:32px}#blds .card:not(.goal) .top>div>b{font-size:13px}}
 /* v0.21 */
 #valbox .card{padding:16px;margin:16px 0 0;border-left:4px solid var(--ember)}#valbox p{margin:0 0 12px;line-height:1.5}#valbox button{display:block;width:100%;text-align:left;margin-top:8px;min-height:52px}
 /* v0.23 */
@@ -310,8 +310,9 @@ h2{font-size:15px;margin:24px 0 8px}#mb h4,#rcard h4,#quests .qh,.cat{font-size:
 body:has(.hk-hint) #page main{padding-bottom:180px}#terrst{line-height:18px;height:18px;overflow:hidden}#terrst.to{height:36px}
 #guide b,#guide small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:360px){#guide{font-size:12px}#guide small{font-size:11px}}
 /* v0.33 */
-#res.res{position:static}#page main{--mh:calc(env(safe-area-inset-top,0px) + 32px)}@media(display-mode:standalone){body{position:fixed;top:0;left:0;right:0;height:100vh}}
-#mini{position:sticky;top:0;z-index:5;height:var(--mh);margin:0 -12px calc(-1*var(--mh));box-sizing:border-box;padding:env(safe-area-inset-top,0px) 12px 0;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;background:var(--card);border-bottom:1px solid var(--line);visibility:hidden;font-size:11px;font-weight:600;cursor:pointer}#mini::-webkit-scrollbar{display:none}#mini.on{visibility:visible}#mini span{flex:1 0 auto;max-width:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;height:31px;line-height:13px;white-space:nowrap}
+#res.res{position:static}#page main{--mh:calc(env(safe-area-inset-top,0px) + 46px)}@media(display-mode:standalone){body{position:fixed;top:0;left:0;right:0;height:100vh}}
+#mini{position:sticky;top:0;z-index:5;height:var(--mh);margin:0 -12px calc(-1*var(--mh));box-sizing:border-box;padding:env(safe-area-inset-top,0px) 12px 0;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;background:var(--card);border-bottom:1px solid var(--line);visibility:hidden;font-size:11px;font-weight:600;cursor:pointer}#mini::-webkit-scrollbar{display:none}#mini.on{visibility:visible}#mini span{flex:1 0 auto;max-width:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;height:43px;line-height:13px;white-space:nowrap;border-radius:8px;padding:0 2px}#mini small{font-size:11px;font-weight:400;color:var(--mute)}#mini .lim{background:color-mix(in srgb,var(--ember) 18%,transparent)}#mini .ned small{color:var(--bad,#c0463a)}
+#resp{position:fixed;inset:0;z-index:6;background:rgba(0,0,0,.35);display:none}#resp.on{display:block}#resp>div{background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px 10px;max-height:60%;overflow:hidden auto;overscroll-behavior:contain}#resp .rg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:560px;margin:0 auto}#resp .rf{display:flex;justify-content:space-between;align-items:center;max-width:560px;margin:8px auto 0}
 #abar{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -12px 8px;padding:4px 12px;position:sticky;top:var(--mh);z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}#abar::-webkit-scrollbar{display:none}
 #abar button{flex:0 0 60px;margin:0;height:44px;min-height:44px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;line-height:13px;background:none;border:1px solid transparent;border-radius:10px;box-shadow:none;color:var(--mute);position:relative}
 #abar button.on{color:var(--ink);font-weight:600;border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card))}#abar i{position:absolute;right:8px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--ember);display:none}#abar .dot i{display:block}
@@ -1231,7 +1232,8 @@ function update(){
   for(const id in els.g){ const g=Content.goals[id], d=els.g[id], done=s.done.includes(id), lock=(g.requires||[]).some(x=>!s.done.includes(x)); if(!V['g_'+id]&&!lock&&half(g.stages?Engine.stageInfo(g).cost:Engine.goalCost(g))) V['g_'+id]=1; d.style.display=(done||V['g_'+id]||!lock)?'':'none';
     d.querySelector('.st').textContent=done?'Fullført':lock?'Låst':''; d.querySelector('.c').innerHTML=done?'':g.stages?stageHtml(g):'Pris: '+costHtml(Engine.goalCost(g));
     d.querySelector('.go').style.display=done?'none':''; d.classList.toggle('gdone',done); if(g.stages) mFill(g,d,done); d.querySelector('.go').disabled=lock||(g.stages?!Engine.stageInfo(g).ok:!Engine.canPay(Engine.goalCost(g))); }
-  { let lim=null, worst=2; const gl=Content.ages[s.age].goals.find(g=>!s.done.includes(g.id)&&!(g.requires||[]).some(x=>!s.done.includes(x))); if(gl){ const c=gl.stages?Engine.stageInfo(gl).cost:Engine.goalCost(gl); for(const r in c){ const q=s.res[r]/c[r]; if(q<worst){ worst=q; lim=r; } } } for(const k in els.res) els.res[k].style.outline=(k===lim&&worst<1)?'2px solid var(--acc)':''; }
+  { let lim=null, worst=0; const gl=Content.ages[s.age].goals.find(g=>!s.done.includes(g.id)&&!(g.requires||[]).some(x=>!s.done.includes(x))); if(gl){ const c=gl.stages?Engine.stageInfo(gl).cost:Engine.goalCost(gl); const ps=Engine.rates(); for(const r in c){ const q=c[r]>s.res[r]?(ps[r]>0?(c[r]-s.res[r])/ps[r]:Infinity):0; if(q>worst){ worst=q; lim=r; } } } // den du venter lengst på, som i «Neste steg»
+    for(const k in els.res) els.res[k].style.outline=k===lim?'2px solid var(--acc)':''; }
   $('#terrst').textContent=Engine.terrStatus(); $('#terrst').classList.toggle('to',(Engine.fx.wx||0)>0); $('#stat').textContent='Husk'+(Content.versions?' v'+Content.versions[0].v:'')+(s.clown?' · 🤡 Klovnerunde':'')+' · Global ×'+Engine.globalMult().toFixed(2).replace('.',',')+' · Offline '+Math.round(Math.min(1,Engine.OFFLINE.rate+Engine.fx.offRate)*100)+' % i opptil '+Math.round(Engine.OFFLINE.capSec/3600+Engine.fx.offCap)+' t'+' · Spilletid '+fmtT(s.pAll||0)+' · Klikk '+(s.cAll||0);
 }
 
@@ -1463,6 +1465,7 @@ Engine.on('stage',d=>{ const g=Content.goals[d.id]; if(g&&!g.m2&&d.k===2) tell('
 
 /* ===== Versjonsliste ===== */
 Content.versions=[
+ {v:'0.36',n:'Finn ressursene',l:['Ressurslinjen øverst viser nå hvor mye du får i sekundet. Det «Neste steg» krever, står først, og det du venter lengst på, er markert.','Trykk på linjen for å se alle ressursene med navn, uten å rulle opp.']},
  {v:'0.35',n:'Oppdrag som går an',l:['Oppdragene er tilpasset farten i spillet. Noen var blitt umulige, andre altfor lette. Uferdige oppdrag er trukket på nytt, og de du har klart, beholder du.','Rekordene som oppdragene måler mot, begynner på nytt.','Hjelperen lar være å kjøpe et bygg når et oppdrag går ut på å klare seg uten.']},
  {v:'0.34.1',n:'Linjene øverst ligger fast',l:['Rettet: linjene øverst kunne bli skjøvet opp og delvis skjult.','Ressurslinjen har fått et tydelig skille mot tidsaldrene.']},
  {v:'0.34',n:'Mer plass til byggene',l:['Når du ruller ned, blir ressursene til én smal linje med det tidsalderen bruker. Rull opp for å se alle.','Byggene som foredler, viser nå først hva de lager, og hva som eventuelt mangler.','En ødelagt lagring kan ikke lenger låse spillet, og du får beskjed hvis det ikke får lagret.']},
@@ -2686,12 +2689,20 @@ function mst(){ const s=S(); $$('.mgrp').forEach(g=>{ const G=C.ages[g.dataset.a
 const KN={stone:'Stein',bronze:'Bronse',antique:'Antikk',medieval:'Middel',renaissance:'Reness.',industry:'Industri',modern:'Moderne',space:'Romald.',still:'Stillhet'};
 const bar=document.createElement('nav'); bar.id='abar'; bar.setAttribute('aria-label','Tidsaldre'); $('#blds').before(bar);
 // --- ressurslinje: når rutene er rullet bort, står det tidsalderen bruker på én linje ---
-const mini=document.createElement('div'); mini.id='mini'; $('#resall').after(mini); let mk='';
-const miniK=()=>{ const s=S(), K=new Set(), add=c=>{ for(const k in c||{}) K.add(k); }; if(tab==='bygg') C.ages[s.va].buildings.forEach(b=>{ if(s.vis['b_'+b.id]){ add(b.cost); add(b.upg); } }); else C.ages[s.age].goals.forEach(g=>{ if(!s.done.includes(g.id)) add(g.stages?E.stageInfo(g).cost:g.cost); }); return Object.keys(els.res).filter(k=>K.has(k)); };
-const miniVis=()=>{ const R=$('#res').getBoundingClientRect(), on=R.height>0&&R.bottom<mini.offsetHeight; if(mini.classList.contains('on')!==on) mini.classList.toggle('on',on); if(!on) return;
-  const L=miniK(), sg=L.join(); if(sg!==mk){ mk=sg; mini.innerHTML=L.map(k=>'<span data-k="'+k+'" aria-label="'+C.resources[k].name+'">'+rico(k,11)+'<b></b></span>').join(''); mini.scrollLeft=0; }
-  for(const e of mini.children){ const t=fmt(S().res[e.dataset.k]).replace(/(\d{3}),\d+|(,\d)\d/,'$1$2'), b=e.lastElementChild; if(b.textContent!==t) b.textContent=t; } };
-mini.onclick=e=>{ const d=e.target.closest('[data-k]'); if(d) els.res[d.dataset.k].onclick(); }; $('#page').addEventListener('scroll',miniVis,{passive:true});
+const mini=document.createElement('div'); mini.id='mini'; $('#resall').after(mini); let mk='', pk='', ptab='';
+const miniK=()=>{ const s=S(), K=new Set(), add=c=>{ for(const k in c||{}) K.add(k); }; const g=C.ages[s.age].goals.find(x=>!s.done.includes(x.id)&&!(x.requires||[]).some(q=>!s.done.includes(q))); if(g) add(g.stages?E.stageInfo(g).cost:E.goalCost(g)); const forst=new Set(K); if(tab==='bygg') C.ages[s.va].buildings.forEach(b=>{ if(s.vis['b_'+b.id]){ add(b.cost); add(b.upg); } }); else C.ages[s.age].goals.forEach(g=>{ if(!s.done.includes(g.id)) add(g.stages?E.stageInfo(g).cost:g.cost); }); const L=Object.keys(els.res).filter(k=>K.has(k)); return L.filter(k=>forst.has(k)).concat(L.filter(k=>!forst.has(k))); }; // det «Neste steg» krever, står først
+const kort=t=>t.replace(/(\d{3}),\d+|(,\d)\d/,'$1$2');
+const miniVis=()=>{ const R=$('#res').getBoundingClientRect(), on=R.height>0&&R.bottom<mini.offsetHeight; if(mini.classList.contains('on')!==on) mini.classList.toggle('on',on); if(panel.classList.contains('on')&&(!on||ptab!==tab)) lukkP(); if(!on) return;
+  const L=miniK(), sg=L.join(); if(sg!==mk){ mk=sg; mini.innerHTML=L.map(k=>'<span data-k="'+k+'" aria-label="'+C.resources[k].name+'">'+rico(k,11)+'<b></b><small></small></span>').join(''); mini.scrollLeft=0; }
+  for(const e of mini.children){ const R=els.res[e.dataset.k], b=e.children[e.children.length-2], d=e.lastElementChild, t=kort(fmt(S().res[e.dataset.k])), v=kort(R.lastElementChild.textContent.replace('/s','')); if(b.textContent!==t) b.textContent=t; if(d.textContent!==v) d.textContent=v; e.classList.toggle('lim',!!R.style.outline); e.classList.toggle('ned',v[0]==='−'); }
+  if(panel.classList.contains('on')) fyllP(); };
+// trykk på linjen: alle ressursene med navn og endring, oppå siden
+const panel=document.createElement('div'); panel.id='resp'; panel.innerHTML='<div><div class="rg"></div><div class="rf"><button data-alle></button><button data-lukk>Lukk</button></div></div>'; document.body.append(panel);
+const fyllP=()=>{ const g=panel.querySelector('.rg'), L=Object.keys(els.res).filter(k=>els.res[k].style.display!=='none'), sg=L.join(); if(sg!==pk){ pk=sg; g.innerHTML=L.map(k=>els.res[k].outerHTML.replace('<div','<div data-k="'+k+'"')).join(''); }
+  for(const e of g.children){ const R=els.res[e.dataset.k]; [1,2].forEach(i=>{ const t=R.children[i].textContent; if(e.children[i].textContent!==t) e.children[i].textContent=t; }); e.style.outline=R.style.outline; } const a=panel.querySelector('[data-alle]'), t=$('#resall').textContent; a.style.display=t?'':'none'; if(a.textContent!==t) a.textContent=t; };
+const lukkP=()=>panel.classList.remove('on');
+panel.onclick=e=>{ const d=e.target.closest('[data-k]'); if(d){ els.res[d.dataset.k].onclick(); return; } if(e.target.closest('[data-alle]')){ $('#resall').click(); return; } if(e.target===panel||e.target.closest('[data-lukk]')) lukkP(); };
+mini.setAttribute('role','button'); mini.setAttribute('aria-label','Vis alle ressursene'); mini.onclick=()=>{ ptab=tab; fyllP(); panel.style.paddingTop=mini.getBoundingClientRect().bottom+'px'; panel.classList.add('on'); }; $('#page').addEventListener('scroll',miniVis,{passive:true});
 const um=update; update=function(){ um(); miniVis(); };
 // har du råd til å nå neste hopp i antall eller nivå?
 const hoppKlar=b=>{ const s=S(), o=s.b[b.id]; if(!o||!o.n||b.role||(b.terr&&b.terr!==s.terrain)||E.isLocked(b)) return false; const nm=E.nextMilestone(o.n), nl=E.LVMS.find(([a])=>o.lv<a); return !!nm&&E.canPay(E.bulkCost(b,o.n,nm-o.n))||!!nl&&E.canPay(E.upgCost(b,nl[0]-o.lv)); };

@@ -3,7 +3,7 @@
 Oppdatert 2. januar 2027. Rett denne filen før økten slutter og ved hver publisering. Skriv over det gamle; historien ligger i `git log` og [design.md](design.md).
 
 **Ute nå:** v0.35, oppdrag som passer farten i spillet.
-**Under arbeid:** ingenting.
+**Under arbeid:** v0.36, ressurslinje med endring per sekund og panel med alle ressursene. Eieren strevde med å finne ressursene i den smale linjen. Bygget på arbeidsgrenen, venter på ja.
 
 ## Venter på eieren
 - Er stripen under bunnmenyen fortsatt borte etter v0.34.1? (Linjene øverst ligger fast, bekreftet.)
