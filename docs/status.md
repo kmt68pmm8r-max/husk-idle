@@ -2,11 +2,12 @@
 
 Oppdatert 2. januar 2027. Rett denne filen før økten slutter og ved hver publisering. Skriv over det gamle; historien ligger i `git log` og [design.md](design.md).
 
-**Ute nå:** v0.34.1, siden kan ikke skyves opp på iPhone, og skille under ressurslinjen.
-**Under arbeid:** v0.35 på arbeidsgrenen: oppdrag som passer farten. Eieren har sagt nei til å publisere den ennå.
+**Ute nå:** v0.35, oppdrag som passer farten i spillet.
+**Under arbeid:** ingenting.
 
 ## Venter på eieren
-- Ligger linjene øverst fast etter «Neste steg», og er stripen under bunnmenyen fortsatt borte (v0.34.1)?
+- Er stripen under bunnmenyen fortsatt borte etter v0.34.1? (Linjene øverst ligger fast, bekreftet.)
+- Passer de nye oppdragene, eller er noen for lette eller for vanskelige?
 - Går det for fort når man bare er innom av og til? Eieren prøver noen dager. Hvis ja, må alle prisene opp, og da blir det også lengre for den som spiller aktivt.
 - Er skillet mellom ressurslinjen og tidsaldrene bra? (Linjen og menyen ellers er godkjent i v0.34.)
 - Føles spillet rolig på iPhone, uten hakking?
