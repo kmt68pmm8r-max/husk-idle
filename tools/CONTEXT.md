@@ -16,6 +16,8 @@ M=<mappe>; for t in ui app story late niva; do node tools/$t.js $M | tail -1 & d
 for t in varde terreng stille arv ro; do node tools/$t.js $M | tail -1 & done; wait
 node tools/oppdrag.js vanlige | tail -1
 node tools/oppdrag.js terreng | tail -1
+node tools/oppdrag.js flere | tail -1
+node tools/oppdrag.js alene | tail -1
 ```
 
 ## Sjekk
@@ -32,7 +34,7 @@ Alle elleve skriver «Alt grønt». Ser du `FEIL` eller `STOPP`, er den ikke gr�
 - `node tools/terreng.js <mappe>` tester at hvert terreng har alt innhold, og de fire nye rytmene.
 - `node tools/stille.js <mappe>` tester Stillhetens tid. Tester som laster siden på nytt, må bruke http: nettleseren mister av og til lageret for `file://`, også uten spillet.
 - `node tools/ro.js` tester at ingenting hopper, raden med tidsaldre og kontrasten mot himmelen. Kort utenfor skjermen fylles sent (`__skipCard`), så høyden må ligge i CSS, ikke i innholdet. Meldinger og hint legges i `#over`, over bunnlinjen.
-- `node tools/oppdrag.js [vanlige|terreng] [vis]` spiller runder og tester at alle oppdragene kan nås. `vis` skriver når hvert av dem blir klart.
+- `node tools/oppdrag.js [vanlige|terreng|flere|alene] [vis]` spiller runder og tester at alle oppdragene kan nås. `alene` sjekker at Hjelperen ikke klarer oppdragene med frist uten spilleren. `vis` skriver når hvert av dem blir klart.
 - Sett `Engine.s.quests=[]` før du måler med `sim.js`. Et oppdrag som forbyr et bygg, får Hjelperen til å hoppe over det, og da blir målingen feil.
 
 ## Målinger

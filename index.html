@@ -1465,6 +1465,7 @@ Engine.on('stage',d=>{ const g=Content.goals[d.id]; if(g&&!g.m2&&d.k===2) tell('
 
 /* ===== Versjonsliste ===== */
 Content.versions=[
+ {v:'0.38',n:'Oppdrag i alle terreng',l:['Alle 15 terreng har nå egne oppdrag, og ett av rundens tre er alltid terrengets eget. Noen ber deg bygge monumenttrinn under flom, skattefunn og andre hendelser.','Jungel, Terrasseland og Stormland: det vanskelige oppdraget er byttet. Det gamle kunne klares uten å gjøre noe.','Myrland: det vanskelige oppdraget har fått frist.']},
  {v:'0.37.1',n:'To oppdrag med frist',l:['Oppdragene om Myrmalmovnen og Krydderhuset må nå klares før Renessansen. Før klarte Hjelperen dem alene.']},
  {v:'0.37',n:'Terrengets oppdrag',l:['Myrland, Jungel, Terrasseland og Stormland har fått egne oppdrag. Ett av de tre oppdragene i runden er alltid terrengets eget.','Fire oppdrag i Stillhetens tid. De kan komme når forrige runde nådde dit.','Ni nye prestasjoner.']},
  {v:'0.36',n:'Finn ressursene',l:['Ressurslinjen øverst viser nå hvor mye du får i sekundet. Det «Neste steg» krever, står først, og det du venter lengst på, er markert.','Trykk på linjen for å se alle ressursene med navn, uten å rulle opp.']},
@@ -2059,18 +2060,34 @@ const Q={
 // terrengets egne oppdrag: trekk() gir alltid ett av dem i et terreng som har noen
 const TQ=(terr,L)=>L.forEach(([id,D])=>{ const a=D.av; Q[id]=Object.assign(D,{terr,av:()=>S().terrain===terr&&(!a||a())}); ['c','f'].forEach(k=>{ const g=D[k]; if(g) D[k]=()=>S().terrain===terr&&g(); }); });
 const trinn=x=>E.stepN()>=x-1e-9;
+const hver=(t,x)=>({d:3,t:'Ha '+x+' av hvert av terrengets tre bygg før Moderne tid',c:()=>[0,1,2].every(i=>n('x_'+t+i)>=x)&&!reached('modern'),f:()=>reached('modern'),av:()=>!reached('modern')});
+const frist=(a,txt,c)=>({d:2,t:txt+' før '+(a==='renaissance'?'Renessansen':C.ages[a].name),c:()=>c()&&!reached(a),f:()=>reached(a),av:()=>!reached(a)});
 TQ('bog',[['bog1',{d:1,t:'Vær borte i to timer til sammen',c:()=>(S().qAway||0)>=7200}],
- ['bog2',{d:2,t:'Ha 75 av Myrmalmovnen før Renessansen',c:()=>n('x_bog1')>=75&&!reached('renaissance'),f:()=>reached('renaissance'),av:()=>!reached('renaissance')}],
- ['bog3',{d:3,t:'Ha 100 av hvert av Myrlands tre egne bygg',c:()=>[0,1,2].every(i=>n('x_bog'+i)>=100)}]]);
+ ['bog2',frist('renaissance','Ha 75 av Myrmalmovnen',()=>n('x_bog1')>=75)],
+ ['bog3',hver('bog',100)]]);
 TQ('jungle',[['jungle1',{d:1,t:'Få stiene opp i +50 % i Middelalder eller senere',c:()=>(S().sti||0)>=.499&&reached('medieval'),av:()=>S().chal!=='quiet'}],
- ['jungle2',{d:2,t:'Ha 75 av Krydderhuset før Renessansen',c:()=>n('x_jungle1')>=75&&!reached('renaissance'),f:()=>reached('renaissance'),av:()=>!reached('renaissance')}],
- ['jungle3',Object.assign({d:3,t:'Fullfør Industri uten Gummiplantasjen'},without('x_jungle2','industry'))]]);
+ ['jungle2',frist('renaissance','Ha 75 av Krydderhuset',()=>n('x_jungle1')>=75)],
+ ['jungle3',hver('jungle',100)]]);
 TQ('terrace',[['terrace1',{d:1,t:'Få trinnene opp i +40 %',c:()=>trinn(.4)}],
  ['terrace2',{d:2,t:'Få trinnene opp i +100 % før Renessansen',c:()=>trinn(1)&&!reached('renaissance'),f:()=>reached('renaissance'),av:()=>!reached('renaissance')}],
- ['terrace3',Object.assign({d:3,t:'Fullfør Industri uten Taubanen'},without('x_terrace2','industry'))]]);
+ ['terrace3',hver('terrace',100)]]);
 TQ('storm',[['storm1',{d:1,t:'Opplev 10 naturhendelser i runden',c:()=>(S().qEv||0)>=10}],
  ['storm2',{d:2,t:'Opplev 50 naturhendelser i runden',c:()=>(S().qEv||0)>=50}],
- ['storm3',Object.assign({d:3,t:'Fullfør Industri uten Lynfangeren'},without('x_storm2','industry'))]]);
+ ['storm3',hver('storm',100)]]);
+// monumenttrinn bygget mens en bestemt hendelse pågår
+const under=(t,ev,txt,L)=>L.map((x,i)=>[t+(i+1),{d:i+1,t:'Bygg '+(x===1?'et monumenttrinn ':x+' monumenttrinn ')+txt,p:()=>x>1?' ('+Math.min(x,(S().qTr||{})[ev]||0)+' av '+x+')':'',c:()=>((S().qTr||{})[ev]||0)>=x}]);
+const for3=(min,txt)=>({d:2,t:txt,c:()=>at('antique')<=min*60,f:()=>at('antique')==null&&rt()>min*60,av:()=>!reached('antique')});
+TQ('plains',[['plains1',{d:1,t:'Få åkerbonusen opp i +40 %',c:()=>E.expN()>=.4}],['plains2',frist('renaissance','Ha 75 av Markedsplassen',()=>n('x_plains1')>=75)],['plains3',hver('plains',100)]]);
+TQ('river',under('river','flood','under flom',[1,8,20]));
+TQ('mountain',[['mountain1',{d:1,t:'Få full gruvedybde',c:()=>rt()>=6000}],['mountain2',for3(100,'Nå Antikken før gruvedybden er full')],['mountain3',hver('mountain',100)]]);
+TQ('coast',[...under('coast','ships','mens skip er i havn',[1,8]),['coast3',hver('coast',100)]]);
+TQ('desert',under('desert','treasure','under et skattefunn',[1,8,20]));
+TQ('forest',[['forest1',{d:1,t:'Få skogveksten opp i +30 %',c:()=>rt()>=3600}],['forest2',for3(90,'Nå Antikken før skogveksten når +45 %')],['forest3',hver('forest',100)]]);
+TQ('arctic',[...under('arctic','aurora','under nordlys',[1]),under('arctic','blizzard','under en snøstorm',[1,8])[1],['arctic3',hver('arctic',100)]]);
+TQ('islands',[['islands1',{d:1,t:'Ha 50 av én forsterker',c:()=>maxN(b=>b.amp)>=50,av:()=>S().chal!=='noamp'}],['islands2',frist('renaissance','Ha 65 av Tidevannsmølla',()=>n('x_islands1')>=65)],['islands3',hver('islands',85)]]);
+TQ('volcano',under('volcano','eruption','under et utbrudd',[1,8,20]));
+TQ('steppe',[['steppe1',{d:1,t:'Ha 100 av Teltleiren',c:()=>n('x_steppe0')>=100}],['steppe2',frist('renaissance','Ha 250 av Teltleiren',()=>n('x_steppe0')>=250)],['steppe3',hver('steppe',125)]]);
+TQ('ruins',under('ruins','quakeR','under jordskjelv i ruinene',[2,12,25]));
 // Stillhetens tid: trekkes bare når forrige runde kom dit
 const stj=()=>(S().slukk||[]).length, sist=()=>((S().hist||[]).slice(-1)[0]||{}).age==='still';
 Object.assign(Q,{still1:{d:2,t:'Slukk fire stjerner',c:()=>stj()>=4,av:sist},
@@ -2087,6 +2104,7 @@ E.on('goal',d=>{ const s=S(), g=C.goals[d.id]; if(!g) return; if(s.ev) s.qMonEvN
   if(g.type==='tech'){ const a=g.age; if(AO(a)>=2){ if(C.ages[a].buildings.filter(b=>!b.terr).every(b=>!((s.b[b.id]||{}).lv))) s.qNoLv=(s.qNoLv||0)+1; } const am=ampOf(a); if(am&&!n(am.id)) s.qNoAmp=(s.qNoAmp||0)+1; } });
 E.on('stage',()=>{ const s=S(); if(s.ev) s.qMonEvN=(s.qMonEvN||0)+1; });
 setInterval(()=>{ const s=S(); if(s&&E.fx.autoBuy&&(s.auto||{}).buy!==false) s.qAuto=1; },2000);
+['goal','stage'].forEach(e=>E.on(e,d=>{ const s=S(), g=C.goals[d.id]; if(s.ev&&g&&g.stages){ const q=s.qTr=s.qTr||{}; q[s.ev.id]=(q[s.ev.id]||0)+1; } }));
 // --- trekning og visning ---
 // QV økes når farten eller oppdragene endres: rekordene fra før gjelder ikke lenger, og uferdige oppdrag trekkes på nytt
 const QV=13;
@@ -2098,10 +2116,10 @@ E.spart=b=>(S().quests||[]).some(q=>!q.ok&&!q.fail&&Q[q.id]&&Q[q.id].u===b.id);
 window.questPct=function(){ const s=S(); return (s.quests||[]).filter(q=>q.ok&&Q[q.id]).reduce((a,q)=>a+PCT[Q[q.id].d],0); };
 let sig='';
 window.renderQuests=function(force){ const el=document.querySelector('#quests'), s=S(); if(!el) return; const L=(s.quests||[]).filter(q=>Q[q.id]);
-  const g=s.resets+'|'+L.map(q=>q.id+q.ok+q.fail).join(','); if(g===sig&&!force) return; sig=g;
+  const pr=q=>!q.ok&&!q.fail&&Q[q.id].p?Q[q.id].p():'', g=s.resets+'|'+L.map(q=>q.id+q.ok+q.fail+pr(q)).join(','); if(g===sig&&!force) return; sig=g;
   if(!L.length){ el.innerHTML=''; return; } const p=questPct();
   el.innerHTML='<div class="qh">Oppdrag i runden · '+L.filter(q=>q.ok).length+' av 3'+(p?' · +'+p+' % Arv ved nullstilling':'')+'</div>'+L.map(q=>{ const D=Q[q.id];
-    return '<div class="q d'+D.d+(q.ok?' ok':'')+(q.fail?' fail':'')+'"><span class="qd" title="'+DN[D.d]+'">'+'●'.repeat(D.d)+'○'.repeat(3-D.d)+' <small>'+DN[D.d]+'</small></span><span class="qt">'+D.t+'</span><em>'+(q.ok?'✓ +'+PCT[D.d]+' %':q.fail?'ikke mulig':'+'+PCT[D.d]+' %')+'</em></div>'; }).join(''); };
+    return '<div class="q d'+D.d+(q.ok?' ok':'')+(q.fail?' fail':'')+'"><span class="qd" title="'+DN[D.d]+'">'+'●'.repeat(D.d)+'○'.repeat(3-D.d)+' <small>'+DN[D.d]+'</small></span><span class="qt">'+D.t+pr(q)+'</span><em>'+(q.ok?'✓ +'+PCT[D.d]+' %':q.fail?'ikke mulig':'+'+PCT[D.d]+' %')+'</em></div>'; }).join(''); };
 window.questCheck=function(){ const s=S(); if(!s) return; if(!s.quests||(s.resets&&!s.quests.length)) newQuests(); else if(s.qv!==QV){ s.best={}; s.qv=QV; if(s.resets) trekk(s.quests.filter(q=>q.ok&&Q[q.id]).slice(0,3)); } let ch=false;
   s.quests.forEach(q=>{ const D=Q[q.id]; if(!D||q.ok||q.fail) return; try{ if(D.c()){ q.ok=1; ch=true; s.qDoneAll=(s.qDoneAll||0)+1; toast('Oppdrag fullført: '+D.t+'. +'+PCT[D.d]+' % Arv ved nullstilling.',6000); window.sfx&&sfx('ms'); } else if(D.f&&D.f()){ q.fail=1; ch=true; } }catch(e){} });
   renderQuests(ch); };
