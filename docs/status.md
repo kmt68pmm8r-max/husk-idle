@@ -2,8 +2,8 @@
 
 Oppdatert 1. januar 2027. Rett denne filen før økten slutter og ved hver publisering. Skriv over det gamle; historien ligger i `git log` og [design.md](design.md).
 
-**Ute nå:** v0.34, smal ressurslinje når man ruller, tryggere lagring og opprydding.
-**Under arbeid:** v0.35, oppdrag som passer farten i spillet. Eieren ba om det: noen ble umulige da farten ble balansert.
+**Ute nå:** v0.34.1, linjene øverst ligger fast, og skille under ressurslinjen.
+**Under arbeid:** v0.35 på arbeidsgrenen: oppdrag som passer farten. Eieren har sagt nei til å publisere den ennå.
 
 ## Venter på eieren
 - Går det for fort når man bare er innom av og til? Eieren prøver noen dager. Hvis ja, må alle prisene opp, og da blir det også lengre for den som spiller aktivt.
