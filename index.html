@@ -1465,6 +1465,7 @@ Engine.on('stage',d=>{ const g=Content.goals[d.id]; if(g&&!g.m2&&d.k===2) tell('
 
 /* ===== Versjonsliste ===== */
 Content.versions=[
+ {v:'0.37.1',n:'To oppdrag med frist',l:['Oppdragene om Myrmalmovnen og Krydderhuset må nå klares før Renessansen. Før klarte Hjelperen dem alene.']},
  {v:'0.37',n:'Terrengets oppdrag',l:['Myrland, Jungel, Terrasseland og Stormland har fått egne oppdrag. Ett av de tre oppdragene i runden er alltid terrengets eget.','Fire oppdrag i Stillhetens tid. De kan komme når forrige runde nådde dit.','Ni nye prestasjoner.']},
  {v:'0.36',n:'Finn ressursene',l:['Ressurslinjen øverst viser nå hvor mye du får i sekundet. Det «Neste steg» krever, står først, og det du venter lengst på, er markert.','Trykk på linjen for å se alle ressursene med navn, uten å rulle opp.']},
  {v:'0.35.1',n:'Menyen er tilbake',l:['Rettet: menyen nederst kunne havne utenfor skjermen.']},
@@ -2059,10 +2060,10 @@ const Q={
 const TQ=(terr,L)=>L.forEach(([id,D])=>{ const a=D.av; Q[id]=Object.assign(D,{terr,av:()=>S().terrain===terr&&(!a||a())}); ['c','f'].forEach(k=>{ const g=D[k]; if(g) D[k]=()=>S().terrain===terr&&g(); }); });
 const trinn=x=>E.stepN()>=x-1e-9;
 TQ('bog',[['bog1',{d:1,t:'Vær borte i to timer til sammen',c:()=>(S().qAway||0)>=7200}],
- ['bog2',{d:2,t:'Ha 75 av Myrmalmovnen',c:()=>n('x_bog1')>=75}],
+ ['bog2',{d:2,t:'Ha 75 av Myrmalmovnen før Renessansen',c:()=>n('x_bog1')>=75&&!reached('renaissance'),f:()=>reached('renaissance'),av:()=>!reached('renaissance')}],
  ['bog3',{d:3,t:'Ha 100 av hvert av Myrlands tre egne bygg',c:()=>[0,1,2].every(i=>n('x_bog'+i)>=100)}]]);
 TQ('jungle',[['jungle1',{d:1,t:'Få stiene opp i +50 % i Middelalder eller senere',c:()=>(S().sti||0)>=.499&&reached('medieval'),av:()=>S().chal!=='quiet'}],
- ['jungle2',{d:2,t:'Ha 75 av Krydderhuset',c:()=>n('x_jungle1')>=75}],
+ ['jungle2',{d:2,t:'Ha 75 av Krydderhuset før Renessansen',c:()=>n('x_jungle1')>=75&&!reached('renaissance'),f:()=>reached('renaissance'),av:()=>!reached('renaissance')}],
  ['jungle3',Object.assign({d:3,t:'Fullfør Industri uten Gummiplantasjen'},without('x_jungle2','industry'))]]);
 TQ('terrace',[['terrace1',{d:1,t:'Få trinnene opp i +40 %',c:()=>trinn(.4)}],
  ['terrace2',{d:2,t:'Få trinnene opp i +100 % før Renessansen',c:()=>trinn(1)&&!reached('renaissance'),f:()=>reached('renaissance'),av:()=>!reached('renaissance')}],

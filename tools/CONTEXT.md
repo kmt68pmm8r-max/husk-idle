@@ -33,6 +33,7 @@ Alle elleve skriver «Alt grønt». Ser du `FEIL` eller `STOPP`, er den ikke gr�
 - `node tools/stille.js <mappe>` tester Stillhetens tid. Tester som laster siden på nytt, må bruke http: nettleseren mister av og til lageret for `file://`, også uten spillet.
 - `node tools/ro.js` tester at ingenting hopper, raden med tidsaldre og kontrasten mot himmelen. Kort utenfor skjermen fylles sent (`__skipCard`), så høyden må ligge i CSS, ikke i innholdet. Meldinger og hint legges i `#over`, over bunnlinjen.
 - `node tools/oppdrag.js [vanlige|terreng] [vis]` spiller runder og tester at alle oppdragene kan nås. `vis` skriver når hvert av dem blir klart.
+- Sett `Engine.s.quests=[]` før du måler med `sim.js`. Et oppdrag som forbyr et bygg, får Hjelperen til å hoppe over det, og da blir målingen feil.
 
 ## Målinger
 - `node tools/tempo.js index.html [0 | sek mellom besøk] [antall tidsaldre] [runder]` måler tempo.
