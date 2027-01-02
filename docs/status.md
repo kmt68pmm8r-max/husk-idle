@@ -2,8 +2,8 @@
 
 Oppdatert 2. januar 2027. Rett denne filen før økten slutter og ved hver publisering. Skriv over det gamle; historien ligger i `git log` og [design.md](design.md).
 
-**Ute nå:** v0.36, ressurslinje med endring per sekund og panel med alle ressursene.
-**Under arbeid:** v0.37, 16 oppdrag for de fire nye terrengene og Stillhetens tid, og ni prestasjoner. Bygget på arbeidsgrenen, venter på ja.
+**Ute nå:** v0.37, oppdrag for de fire nye terrengene og Stillhetens tid, og ni prestasjoner.
+**Under arbeid:** ingenting.
 
 ## Venter på eieren
 - Er det lett nok å finne ressursene i v0.36? (Bunnmenyen er på plass etter v0.35.1, bekreftet.)
@@ -13,6 +13,8 @@ Oppdatert 2. januar 2027. Rett denne filen før økten slutter og ved hver publi
 - Er prikkene på tidsaldrene til hjelp, eller lyser de for ofte?
 
 ## Neste steg
+Foreslått, venter på svar: gjør Myrmalmovnen og Krydderhuset verdt å kjøpe, og mål farten i Myrland og Jungel på nytt.
+
 Mulig, ikke bestemt: egne oppdrag for de elleve andre terrengene, hvis eieren liker v0.37.
 
 Senere: evner som endrer måten å spille på, angre kjøp i Arv-treet, sterkere bygg med egen rolle, «mens du var borte» i nytt utseende.
