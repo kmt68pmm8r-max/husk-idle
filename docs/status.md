@@ -2,11 +2,11 @@
 
 Oppdatert 2. januar 2027. Rett denne filen før økten slutter og ved hver publisering. Skriv over det gamle; historien ligger i `git log` og [design.md](design.md).
 
-**Ute nå:** v0.35, oppdrag som passer farten i spillet.
+**Ute nå:** v0.35.1, bunnmenyen følger det som synes på skjermen, og oppdrag som passer farten.
 **Under arbeid:** v0.36, ressurslinje med endring per sekund og panel med alle ressursene. Eieren strevde med å finne ressursene i den smale linjen. Bygget på arbeidsgrenen, venter på ja.
 
 ## Venter på eieren
-- Er stripen under bunnmenyen fortsatt borte etter v0.34.1? (Linjene øverst ligger fast, bekreftet.)
+- Er bunnmenyen alltid synlig i v0.35.1, også etter at appen er åpnet på nytt? Ligger linjene øverst fast, og er det ingen stripe under menyen?
 - Passer de nye oppdragene, eller er noen for lette eller for vanskelige?
 - Går det for fort når man bare er innom av og til? Eieren prøver noen dager. Hvis ja, må alle prisene opp, og da blir det også lengre for den som spiller aktivt.
 - Er skillet mellom ressurslinjen og tidsaldrene bra? (Linjen og menyen ellers er godkjent i v0.34.)
