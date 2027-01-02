@@ -310,7 +310,7 @@ h2{font-size:15px;margin:24px 0 8px}#mb h4,#rcard h4,#quests .qh,.cat{font-size:
 body:has(.hk-hint) #page main{padding-bottom:180px}#terrst{line-height:18px;height:18px;overflow:hidden}#terrst.to{height:36px}
 #guide b,#guide small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:360px){#guide{font-size:12px}#guide small{font-size:11px}}
 /* v0.33 */
-#res.res{position:static}#page main{--mh:calc(env(safe-area-inset-top,0px) + 32px)}@media(display-mode:standalone){body{position:fixed;top:0;left:0;right:0;height:100vh}}
+#res.res{position:static}#page main{--mh:calc(env(safe-area-inset-top,0px) + 32px)}@media(display-mode:standalone){html{background:var(--card)}body{position:fixed;inset:0;height:auto}}
 #mini{position:sticky;top:0;z-index:5;height:var(--mh);margin:0 -12px calc(-1*var(--mh));box-sizing:border-box;padding:env(safe-area-inset-top,0px) 12px 0;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;background:var(--card);border-bottom:1px solid var(--line);visibility:hidden;font-size:11px;font-weight:600;cursor:pointer}#mini::-webkit-scrollbar{display:none}#mini.on{visibility:visible}#mini span{flex:1 0 auto;max-width:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;height:31px;line-height:13px;white-space:nowrap}
 #abar{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -12px 8px;padding:4px 12px;position:sticky;top:var(--mh);z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}#abar::-webkit-scrollbar{display:none}
 #abar button{flex:0 0 60px;margin:0;height:44px;min-height:44px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;line-height:13px;background:none;border:1px solid transparent;border-radius:10px;box-shadow:none;color:var(--mute);position:relative}
@@ -1463,6 +1463,7 @@ Engine.on('stage',d=>{ const g=Content.goals[d.id]; if(g&&!g.m2&&d.k===2) tell('
 
 /* ===== Versjonsliste ===== */
 Content.versions=[
+ {v:'0.35.1',n:'Menyen er tilbake',l:['Rettet: menyen nederst kunne havne utenfor skjermen.']},
  {v:'0.35',n:'Oppdrag som går an',l:['Oppdragene er tilpasset farten i spillet. Noen var blitt umulige, andre altfor lette. Uferdige oppdrag er trukket på nytt, og de du har klart, beholder du.','Rekordene som oppdragene måler mot, begynner på nytt.','Hjelperen lar være å kjøpe et bygg når et oppdrag går ut på å klare seg uten.']},
  {v:'0.34.1',n:'Linjene øverst ligger fast',l:['Rettet: linjene øverst kunne bli skjøvet opp og delvis skjult.','Ressurslinjen har fått et tydelig skille mot tidsaldrene.']},
  {v:'0.34',n:'Mer plass til byggene',l:['Når du ruller ned, blir ressursene til én smal linje med det tidsalderen bruker. Rull opp for å se alle.','Byggene som foredler, viser nå først hva de lager, og hva som eventuelt mangler.','En ødelagt lagring kan ikke lenger låse spillet, og du får beskjed hvis det ikke får lagret.']},

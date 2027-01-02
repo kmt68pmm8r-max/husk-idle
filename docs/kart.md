@@ -26,7 +26,7 @@ Delene `1. INNHOLD`, `2. MOTOR`, `3. UI` og `4. OPPSTART` er grunnspillet. Etter
 | ressurslinjen ved rulling | `#mini` og `--mh`. Rutene i `#res` ruller bort | `ro`, `ui` |
 | himmelen, tekstfarger | `renderBg` demper himmelen til teksten har kontrast 4,5 | `ro` |
 | meldinger, hint, bunnlinje | `#over` ligger oppå innholdet. `#dock` har fast høyde | `ro`, `ui` |
-| rulling | bare `#page` ruller, aldri `window`. Bruk aldri `scrollIntoView`, den skyver hele siden på iPhone | `ui`, `ro` |
+| rulling | bare `#page` ruller, aldri `window`. Bruk aldri `scrollIntoView`, den skyver hele siden på iPhone. Bruk aldri `100vh` til høyden på siden, da havner bunnmenyen utenfor | `ui`, `ro` |
 | Arv | `nodeVisible`, `Content.arvAt`, `Engine.arvEver()` | `arv` |
 | bygg med egen rolle, Varden | `Content.roles`, `s.varde` | `varde` |
 | terreng | `Content.terrains`, `Engine.evEff`, tekster for hvert terreng | `terreng` |
