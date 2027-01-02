@@ -2,11 +2,11 @@
 
 Oppdatert 2. januar 2027. Rett denne filen før økten slutter og ved hver publisering. Skriv over det gamle; historien ligger i `git log` og [design.md](design.md).
 
-**Ute nå:** v0.34, smal ressurslinje når man ruller, tryggere lagring og opprydding.
-**Venter på ja:** v0.34.1 (`bb2e14d`) retter at siden ble skjøvet opp på iPhone, og har skille under ressurslinjen. Legges ut ved å pushe den til `main`.
+**Ute nå:** v0.34.1, siden kan ikke skyves opp på iPhone, og skille under ressurslinjen.
 **Under arbeid:** v0.35 på arbeidsgrenen: oppdrag som passer farten. Eieren har sagt nei til å publisere den ennå.
 
 ## Venter på eieren
+- Ligger linjene øverst fast etter «Neste steg», og er stripen under bunnmenyen fortsatt borte (v0.34.1)?
 - Går det for fort når man bare er innom av og til? Eieren prøver noen dager. Hvis ja, må alle prisene opp, og da blir det også lengre for den som spiller aktivt.
 - Er skillet mellom ressurslinjen og tidsaldrene bra? (Linjen og menyen ellers er godkjent i v0.34.)
 - Føles spillet rolig på iPhone, uten hakking?
